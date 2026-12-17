@@ -37,4 +37,4 @@ These are recorded here rather than fixed, because each one changes structure or
 
 - **Interface charter:** the Engine & API and Plugins & Adapters docs now link to the shared concern system charter. The Interface (Builder) doc still opens with its own, different version of it.
 - **Conversation leftovers:** several docs end with pasted conversation text. In the Validator doc it follows the "Everything after this is currently unimportant" marker, and the Engine & API tail holds unique determinism material worth keeping.
-- **Escaped code blocks:** headings, lists, tables, bold and dividers typed into the Google Docs now render as Markdown here. Code fences and inline code are still escaped (`\`\`\``), mostly in the Validator doc, because the export wrapped many fences in bold, so fixing them changes formatting, not just backslashes.
+- **Unfenced code and one broken table:** a few JSON and diagram examples in the Interface (Builder) doc were never in code blocks in the Google Doc, so they show as plain text. Its Link Management Rules table is also split by a stray code fence inside the Duplicate Attempt row. Both need a judgment call on layout, not just cleanup.

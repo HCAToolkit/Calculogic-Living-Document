@@ -555,7 +555,7 @@ Structure gives shape to meaning.
 Calculogic is a no-code/low-code visual programming and reasoning system that translates the core principles of programming into a structured, visual, and meta-documented environment.  
  It merges conceptual understanding, logical structure, and practical generation into one unified ecosystem — functioning simultaneously as a builder, engine, and learning aid.
 
-### 🔹 Core Concept
+## 🔹 Core Concept
 
 Calculogic is built on a deterministic encapsulation system that mirrors how programming languages organize logic — but makes that structure visible, modular, and self-explanatory.
 
@@ -568,7 +568,7 @@ Every project is made of:
 
 This structure ensures every piece of data, logic, and presentation remains aligned and traceable across the system — a mirrored architecture of programming's separation of concerns.
 
-### 🔹 Engine Behavior
+## 🔹 Engine Behavior
 
 The Calculogic Engine enforces spatial synchronization between all concerns:
 
@@ -581,7 +581,7 @@ When the engine exports a project, it generates up to six corresponding code fil
 
 **The "Engine" is More Than just Synchronization:** The engine doesn't just enforce ordering; it's a **headless runtime** that can execute the logic defined in the visual builder. It's a sandboxed JavaScript environment that runs the exported code.
 
-### 🔹 Meta-System
+## 🔹 Meta-System
 
 Every entity in Calculogic — from Configurations to atomics — includes meta that describes its:
 
@@ -593,7 +593,7 @@ These meta fields not only organize internal logic but also generate inline docu
 
 **Plugin Architecture:** This is a key part of what makes Calculogic extensible. The system is built around plugins (`plugin-standard-ui`, `plugin-advanced-logic`, etc.) that register components and behaviors.
 
-### 🔹 Educational Value
+## 🔹 Educational Value
 
 Calculogic doubles as a visual learning system for programming and systems thinking:
 
@@ -604,7 +604,7 @@ Calculogic doubles as a visual learning system for programming and systems think
 
 Students and educators can use it as both a hands-on builder and a visual learning aid — bridging the gap between how programmers think and how code is structured.
 
-### 🔹 Philosophy
+## 🔹 Philosophy
 
 > Calculogic is designed to make reasoning visible —  
 >  to show how systems think before they execute.
@@ -612,7 +612,7 @@ Students and educators can use it as both a hands-on builder and a visual learni
 It doesn't replace programming; it reveals programming's inner architecture.  
  It gives non-programmers conceptual fluency and gives programmers structural clarity — a shared visual grammar for logic, creativity, and collaboration.
 
-### 🔹 In Essence
+## 🔹 In Essence
 
 Calculogic is:
 
@@ -954,15 +954,15 @@ Each entry inside a sequence is one of these shapes. Keep visual order.
 * Order is authoritative: the sequence array per concern mirrors the builder's visual order.  
 * Cross-tab sync: the same ref must maintain relative position wherever it appears.
 
-# **Programming Primitives & Constructs Specification**
+# Programming Primitives & Constructs Specification
 
-## **0\. Purpose**
+## 0\. Purpose
 
 Define what Atoms, Containers, and Subcontainers are in Calculogic as first-class Programming Primitives (atoms) and Programming Constructs (containers/scopes), and how they map across concerns, IDs, scope, validation, and export.
 
 ---
 
-## **1\. Terms & Canonical Mapping**
+## 1\. Terms & Canonical Mapping
 
 Atoms (Programming Primitives)
 
@@ -982,7 +982,7 @@ Cross-concern module (Build, BuildStyle, Logic, Knowledge, Results, ResultsStyle
 
 Project (Program); Collection (Package/Ecosystem).
 
-### **Concept Table**
+### Concept Table
 
 | Programming Concept | Calculogic Entity |
 | ----- | ----- |
@@ -995,7 +995,7 @@ Project (Program); Collection (Package/Ecosystem).
 
 ---
 
-## **Concept table addition and adjustment needed**
+## Concept table addition and adjustment needed
 
 Configuration is not like a module in programming. It’s like a **concern-separated component in programming**. In typical form builders it’s like a field except it’s not hardcoded spaghetti code like in typical builders. A project is like a module and not like a program in programming. In typical form builders it’s like a form. 
 
@@ -1017,7 +1017,7 @@ Configuration is not like a module in programming. It’s like a **concern-separ
 
 ---
 
-## **3\. IR Envelope (per Configuration)**
+## 3\. IR Envelope (per Configuration)
 
 {  
   "irVersion": "1.2.0",  
@@ -1030,7 +1030,7 @@ Configuration is not like a module in programming. It’s like a **concern-separ
 }  
 ---
 
-## **4\. IDs, Namespacing, Collisions**
+## 4\. IDs, Namespacing, Collisions
 
 {  
   "idRules": {  
@@ -1048,9 +1048,9 @@ Configuration is not like a module in programming. It’s like a **concern-separ
 }  
 ---
 
-## **5\. Entity Definitions (Normative)**
+## 5\. Entity Definitions (Normative)
 
-### **5.1 Atom (Primitive)**
+### 5.1 Atom (Primitive)
 
 Intent: Indivisible, declarative unit specific to a concern family.
 
@@ -1085,7 +1085,7 @@ Rules
 
 ---
 
-### **5.2 Container (Construct)**
+### 5.2 Container (Construct)
 
 Intent: Structural and semantic scope; owns order and child references.
 
@@ -1111,7 +1111,7 @@ Rules
 
 ---
 
-### **5.3 Subcontainer (Nested Construct)**
+### 5.3 Subcontainer (Nested Construct)
 
 Intent: Inner scope with local overrides; inherits parent bindings.
 
@@ -1133,7 +1133,7 @@ Rules
 
 ---
 
-## **6\. Cross-Concern Organization (per Configuration)**
+## 6\. Cross-Concern Organization (per Configuration)
 
 {  
   "build": {  
@@ -1167,7 +1167,7 @@ Rules
 }  
 ---
 
-## **7\. Cross-Concern Links (Declarative & Bi-Directional)**
+## 7\. Cross-Concern Links (Declarative & Bi-Directional)
 
 Link Contract Example (Required → Validation)
 
@@ -1187,7 +1187,7 @@ Properties
 
 ---
 
-## **8\. Scope, Resolution, & Data Flow**
+## 8\. Scope, Resolution, & Data Flow
 
 * Resolution Rules (inner → outer):
 
@@ -1205,7 +1205,7 @@ Properties
 
 ---
 
-## **9\. Validation (Draft / Strict / Import)**
+## 9\. Validation (Draft / Strict / Import)
 
 {  
   "validation": {  
@@ -1224,7 +1224,7 @@ Properties
 
 ---
 
-## **10\. Performance Budgets**
+## 10\. Performance Budgets
 
 {  
   "complexityLimits": {  
@@ -1239,7 +1239,7 @@ UI shows a live complexity meter; telemetry (opt-in) samples perf beacons.
 
 ---
 
-## **11\. Security & A11y (Baseline)**
+## 11\. Security & A11y (Baseline)
 
 {  
   "security": {  
@@ -1259,7 +1259,7 @@ UI shows a live complexity meter; telemetry (opt-in) samples perf beacons.
 }  
 ---
 
-## **12\. Export Shape (Deterministic)**
+## 12\. Export Shape (Deterministic)
 
 /export/  
   build.tsx         /\* @calc:generated(ir="1.2.0", source="project::cfg::...") \*/  
@@ -1275,7 +1275,7 @@ UI shows a live complexity meter; telemetry (opt-in) samples perf beacons.
 
 ---
 
-## **13\. Testing & Goldens**
+## 13\. Testing & Goldens
 
 {  
   "testSuite": {  
@@ -1296,7 +1296,7 @@ UI shows a live complexity meter; telemetry (opt-in) samples perf beacons.
 
 ---
 
-## **14\. Worked Example (Minimal)**
+## 14\. Worked Example (Minimal)
 
 Build
 
@@ -1324,7 +1324,7 @@ Results
 { "blocks": \[{ "id":"result::summary", "from":"state.empathy", "render":"score" }\] }  
 ---
 
-## **15\. Traceability Matrix (excerpt)**
+## 15\. Traceability Matrix (excerpt)
 
 | Spec Rule | UI Indicator | Test | Export Evidence |
 | ----- | ----- | ----- | ----- |
@@ -1335,7 +1335,7 @@ Results
 
 ---
 
-## **16\. ADR Reference (sample)**
+## 16\. ADR Reference (sample)
 
 ADR-007: Cross-Concern Links are Declarative & Bi-Directional
 
@@ -1537,11 +1537,11 @@ Notes
 
 Below is an **MVP Atomic Catalog** that’s *just* what you need to express an Enneagram project (HTML \+ CSS \+ TS/TSX), plus a **separate list for exporter auto-writes**, and then a final **“extras / niceties”** section.
 
-## **1\. Exporter auto-write layer (TSX / TS / CSS)**
+## 1\. Exporter auto-write layer (TSX / TS / CSS)
 
 These are **not atoms**. The engine just does them automatically based on file type, so you never model them in the catalog.
 
-### **build.tsx**
+### build.tsx
 
 Exporter auto-writes:
 
@@ -1562,7 +1562,7 @@ Top-level component shell, e.g.:
 
 * 
 
-### **results.tsx**
+### results.tsx
 
 * `import React from "react";`
 
@@ -1581,7 +1581,7 @@ Top-level component, e.g.:
 
 * 
 
-### **logic.ts**
+### logic.ts
 
 Module shell, e.g.:
 
@@ -1595,11 +1595,11 @@ export const EnneagramLogic \= {
 *   
 * Type imports if needed (from `knowledge.json` schemas, etc.).
 
-### **knowledge.json**
+### knowledge.json
 
 * Plain JSON file: no extra boilerplate, just the merged `kb.*` atoms.
 
-### **CSS files**
+### CSS files
 
 * `build.css` / `results.css`:
 
@@ -1609,7 +1609,7 @@ export const EnneagramLogic \= {
 
 ---
 
-## **2\. MVP Atomic Catalog – Enneagram Core (v1.0)**
+## 2\. MVP Atomic Catalog – Enneagram Core (v1.0)
 
 This is the **minimal set** you need to represent:
 
@@ -1926,11 +1926,11 @@ That’s the **true MVP**: if you had **only those atoms**, you could implement:
 
 ---
 
-## **3\. Extras / Niceties (can come later, or live at end of catalog)**
+## 3\. Extras / Niceties (can come later, or live at end of catalog)
 
 These are the **“nice-to-have” atoms** you had before. They’re not exporter boilerplate; they’re just not strictly required for the Enneagram MVP:
 
-### **Extra UI / Layout**
+### Extra UI / Layout
 
 * `ui.image` – for logos, illustrations.
 
@@ -1942,7 +1942,7 @@ These are the **“nice-to-have” atoms** you had before. They’re not exporte
 
 * `layout.grid` – responsive grids if you want fancier layouts.
 
-### **Extra Style**
+### Extra Style
 
 * `style.var` – design tokens (`--color-primary`, spacing scale).
 
@@ -1952,7 +1952,7 @@ These are the **“nice-to-have” atoms** you had before. They’re not exporte
 
 * `style.motion` – animation/transition presets for collapsibles.
 
-### **Extra Logic**
+### Extra Logic
 
 * `logic.validate` – field-level validation (required, range, pattern).
 
@@ -1968,7 +1968,7 @@ These are the **“nice-to-have” atoms** you had before. They’re not exporte
 
 * `logic.route` – multi-page routing within a project.
 
-### **Extra Knowledge**
+### Extra Knowledge
 
 * `kb.enum` – named enumerations.
 
@@ -1976,7 +1976,7 @@ These are the **“nice-to-have” atoms** you had before. They’re not exporte
 
 * `kb.ref` – cross-config / cross-project references.
 
-### **Meta / System**
+### Meta / System
 
 * `meta.comment` – human comments per concern (super nice in exports).
 
@@ -2366,20 +2366,21 @@ This maintains **bidirectional integrity** while allowing **manual override** (a
 
 ---
 
-## **3. Container Inheritance Hierarchy**
+## 3. Container Inheritance Hierarchy
 
 All structure within a Configuration follows a predictable **hierarchical model** that mirrors export order and logical containment.
 
 **Diagram:**  
-\`\`\`mermaid  
-graph TD  
-Root\[Form Root Container\]  
-Root \--\> ConfigA\[Configuration A\]  
-Root \--\> ConfigB\[Configuration B\]  
-ConfigA \--\> SubA\[Sub-Container A\]  
-ConfigA \--\> SubB\[Sub-Container B\]  
-SubA \--\> Atomic1\[Text Input\]  
-SubB \--\> Atomic2\[Slider\]
+```mermaid
+graph TD
+Root[Form Root Container]
+Root --> ConfigA[Configuration A]
+Root --> ConfigB[Configuration B]
+ConfigA --> SubA[Sub-Container A]
+ConfigA --> SubB[Sub-Container B]
+SubA --> Atomic1[Text Input]
+SubB --> Atomic2[Slider]
+```
 
 ### Behavioral Rules
 
@@ -2820,7 +2821,7 @@ results.css      // ResultsStyle
 
 # General NL Skeletons
 
-### **1\) General NL Skeleton – Configuration-Level**
+## 1\) General NL Skeleton – Configuration-Level
 
 Use this for things like “Motivations question,” individual sections, etc.
 
@@ -2864,7 +2865,7 @@ Semantic notes
 
 ---
 
-#### **1\. Purpose and Scope**
+### 1\. Purpose and Scope
 
 1.1 This configuration is responsible for \[…\]
 
@@ -2874,7 +2875,7 @@ Semantic notes
 
 ---
 
-#### **2\. Configuration Contracts**
+### 2\. Configuration Contracts
 
 2.1 TypeScript Interfaces
 
@@ -2903,7 +2904,7 @@ interface \[ConfigName\]State { ... }
 
 ---
 
-#### **3\. Build Concern (Structure)**
+### 3\. Build Concern (Structure)
 
 3.0 Dependencies & Hierarchy Notes
 
@@ -2977,7 +2978,7 @@ interface \[ConfigName\]State { ... }
 
 ---
 
-#### **4\. BuildStyle Concern (Visual Styling of Structure)**
+### 4\. BuildStyle Concern (Visual Styling of Structure)
 
 4.0 Dependencies
 
@@ -3007,7 +3008,7 @@ interface \[ConfigName\]State { ... }
 
 ---
 
-#### **5\. Logic Concern (Workflow)**
+### 5\. Logic Concern (Workflow)
 
 5.0 Dependencies
 
@@ -3043,7 +3044,7 @@ interface \[ConfigName\]State { ... }
 
 ---
 
-#### **6\. Knowledge Concern (Reference Data)**
+### 6\. Knowledge Concern (Reference Data)
 
 6.1 Maps / Dictionaries (Primitives – Knowledge)
 
@@ -3061,7 +3062,7 @@ interface \[ConfigName\]State { ... }
 
 ---
 
-#### **7\. Results Concern (Outputs)**
+### 7\. Results Concern (Outputs)
 
 7.1 User-Facing Outputs (Primitives / Containers – Results)
 
@@ -3077,7 +3078,7 @@ interface \[ConfigName\]State { ... }
 
 ---
 
-#### **8\. ResultsStyle Concern (Output Styling)**
+### 8\. ResultsStyle Concern (Output Styling)
 
 8.1 Results Layout Styles (Primitives – ResultsStyle)
 
@@ -3089,7 +3090,7 @@ interface \[ConfigName\]State { ... }
 
 ---
 
-#### **9\. Assembly Pattern**
+### 9\. Assembly Pattern
 
 9.1 File Structure (implementation pattern; configuration still semantic)
 
@@ -3112,7 +3113,7 @@ interface \[ConfigName\]State { ... }
 
 ---
 
-#### **10\. Implementation Passes**
+### 10\. Implementation Passes
 
 10.1 Pass Mapping
 
@@ -3136,7 +3137,7 @@ interface \[ConfigName\]State { ... }
 
 ---
 
-### **2\) General NL Skeleton – ProjectShell-Level (Global Shells)**
+## 2\) General NL Skeleton – ProjectShell-Level (Global Shells)
 
 Use this for things like the Global Header, App Shell, persistent sidebars.
 
@@ -3160,7 +3161,7 @@ Semantic notes
 
 ---
 
-#### **1\. Purpose and Scope**
+### 1\. Purpose and Scope
 
 1.1 This shell provides the global \[header/sidebar/layout\] that persists across all Configuration views.
 
@@ -3170,7 +3171,7 @@ Semantic notes
 
 ---
 
-#### **2\. Configuration Contracts**
+### 2\. Configuration Contracts
 
 2.1 TypeScript Interfaces
 
@@ -3186,7 +3187,7 @@ Semantic notes
 
 ---
 
-#### **3\. Build Concern (Structure)**
+### 3\. Build Concern (Structure)
 
 3.0 Dependencies & Hierarchy Notes
 
@@ -3220,7 +3221,7 @@ Semantic notes
 
 ---
 
-#### **4\. BuildStyle Concern (Visual Styling of Structure)**
+### 4\. BuildStyle Concern (Visual Styling of Structure)
 
 4.0 Dependencies
 
@@ -3244,7 +3245,7 @@ Semantic notes
 
 ---
 
-#### **5\. Logic Concern (Workflow)**
+### 5\. Logic Concern (Workflow)
 
 5.0 Dependencies
 
@@ -3268,7 +3269,7 @@ Semantic notes
 
 ---
 
-#### **6\. Knowledge Concern (Reference Data)**
+### 6\. Knowledge Concern (Reference Data)
 
 6.1 Shell Metadata (often project-global Knowledge atoms)
 
@@ -3284,7 +3285,7 @@ Semantic notes
 
 ---
 
-#### **7\. Results Concern (Outputs)**
+### 7\. Results Concern (Outputs)
 
 7.1 Navigation State Output
 
@@ -3296,7 +3297,7 @@ Semantic notes
 
 ---
 
-#### **8\. ResultsStyle Concern (Output Styling)**
+### 8\. ResultsStyle Concern (Output Styling)
 
 8.1 Debug Overlay Styles
 
@@ -3304,7 +3305,7 @@ Semantic notes
 
 ---
 
-#### **9\. Assembly Pattern**
+### 9\. Assembly Pattern
 
 9.1 File Structure
 
@@ -3327,7 +3328,7 @@ Semantic notes
 
 ---
 
-#### **10\. Implementation Passes**
+### 10\. Implementation Passes
 
 10.1 Pass Mapping
 
@@ -3525,7 +3526,7 @@ Header Navigation Goal; NL
 
 ---
 
-### **Pass 0 – Global Header Frame**
+### Pass 0 – Global Header Frame
 
 0.1 Header shell
 
@@ -3585,7 +3586,7 @@ No user configuration or theme is allowed to reorder these four.
 
 ---
 
-### **Pass 1 – Left: Calculogic Brand Block**
+### Pass 1 – Left: Calculogic Brand Block
 
 1.1 Visual
 
@@ -3615,7 +3616,7 @@ Responsiveness:
 
 ---
 
-### **Pass 2 – Center: Build Tab (with Build/Style modes)**
+### Pass 2 – Center: Build Tab (with Build/Style modes)
 
 Header tab: Build
 
@@ -3699,7 +3700,7 @@ Examples:
 
 ---
 
-### **Pass 3 – Center: Logic Tab (single view)**
+### Pass 3 – Center: Logic Tab (single view)
 
 Header tab: Logic
 
@@ -3729,7 +3730,7 @@ Single view: Logic/
 
 ---
 
-### **Pass 4 – Center: Knowledge Tab (single view)**
+### Pass 4 – Center: Knowledge Tab (single view)
 
 Header tab: Knowledge
 
@@ -3757,7 +3758,7 @@ Single view: Knowledge/
 
 ---
 
-### **Pass 5 – Center: Results Tab (with Results/Style modes)**
+### Pass 5 – Center: Results Tab (with Results/Style modes)
 
 Header tab: Results
 
@@ -3835,7 +3836,7 @@ Interpretation:
 
 ---
 
-### **Pass 6 – Right: Publish Area**
+### Pass 6 – Right: Publish Area
 
 6.1 Visual
 
@@ -3857,7 +3858,7 @@ Responsive:
 
 ---
 
-### **Pass 7 – Docs Modal (outline only)**
+### Pass 7 – Docs Modal (outline only)
 
 7.1 Results/ResultsStyle semantics for docs
 
@@ -3910,7 +3911,7 @@ Project: Calculogic Interface Builder (proj-calculogicInterface)
 
 ---
 
-## **1\. Purpose and Scope**
+## 1\. Purpose and Scope
 
 1.1 This shell provides the persistent global header for the Calculogic interface, including brand, primary concern tabs (Build, Logic, Knowledge, Results), and the publish action.  
  1.2 It appears at the top of all builder views and remains visible as users switch between configurations and concerns.  
@@ -3989,16 +3990,16 @@ URL patterns must be able to reflect which tab (concern) is active.
 
 ---
 
-## **3\. Build Concern (Structure)**
+## 3\. Build Concern (Structure)
 
-### **3.0 Dependencies & Hierarchy Notes**
+### 3.0 Dependencies & Hierarchy Notes
 
 Parent: top-level app shell / root layout.  
  Requires routing and configuration providers to sit above it.  
  Build has one primary Container for the header shell, with three main Subcontainers: left, center, right.  
  The center zone contains the tab strip and the Build/Results mode menus.
 
-### **3.1 Atomic Components — Container (Build)**
+### 3.1 Atomic Components — Container (Build)
 
 Container name: “Global Header Shell”.  
  Hierarchical type: Container (root of Build for this shell).  
@@ -4152,7 +4153,7 @@ Children:
 
 Uses global theme tokens for colors, typography, spacing, and breakpoints.
 
-### **4.1 Base Layout Styles**
+### 4.1 Base Layout Styles
 
 Shell container:
 
@@ -4250,7 +4251,7 @@ Router for syncing active concern with URL (future pass).
  Viewport detection or resize observer to derive breakpoint.  
  Config context for knowing which configuration is currently “current” for Publish.
 
-### **5.1 Global State Management**
+### 5.1 Global State Management
 
 * `activeTab: HeaderTabId` – which concern tab is currently active.
 
@@ -4472,7 +4473,7 @@ Optional debug output structure:
 
 May be surfaced as a small dev-only panel anchored inside the header shell or a separate debug overlay.
 
-### **7.2 Accessibility Announcements**
+### 7.2 Accessibility Announcements
 
 Result data for ARIA live-region messages:
 
@@ -4498,7 +4499,7 @@ Result data for ARIA live-region messages:
 
 Header-level ARIA outputs are derived from `activeTab` and `activeModeByTab`.
 
-### **7.3 Docs Modal Semantics (outline only)**
+### 7.3 Docs Modal Semantics (outline only)
 
 * Resolved documentation payload for a given `docId` is modeled as Results data, e.g.:
 
@@ -4876,9 +4877,9 @@ Reserved for basic documentation modal styling when the docs configuration is in
 
   * `openDoc` / `closeDoc` actions are defined and header info icons call `openDoc(docId)`; actual modal UI is deferred to a separate docs configuration/shell.
 
-### **Builder Documentation Modal**
+### Builder Documentation Modal
 
-### **1\. Treat Documentation as its own tiny cross-cutting concern**
+### 1\. Treat Documentation as its own tiny cross-cutting concern
 
 Make a small “Documentation” layer that every UI element can tap into:
 
@@ -4938,7 +4939,7 @@ In other words: Results \= “doc data ready to render”, ResultsStyle \= “ho
 
 ---
 
-### **2\. Implementation order (matching your left→down path)**
+### 2\. Implementation order (matching your left→down path)
 
 You can implement the docs system in a way that lines up with how you described scanning the UI:
 
@@ -5012,7 +5013,7 @@ Even if the builder doesn’t do much yet, the entire frame – header, left col
 
 ---
 
-### **3\. Why putting docs first helps**
+### 3\. Why putting docs first helps
 
 * You get a single, reusable Results/ResultsStyle pattern for documentation.
 
@@ -5024,7 +5025,7 @@ Even if the builder doesn’t do much yet, the entire frame – header, left col
 
   * A place for the explanation to render
 
-### **Interface/Builder doc: define the skeleton**
+### Interface/Builder doc: define the skeleton
 
 Keep it light but explicit:
 
@@ -5062,7 +5063,7 @@ Keep it light but explicit:
 
 That’s enough to keep it charter-aligned and let you wire the header \+ shells.
 
-### **2\. Later: separate “Documentation Engine” living doc**
+### 2\. Later: separate “Documentation Engine” living doc
 
 Once the builder frame is real, make a small dedicated doc (and eventually its own repo or package) that:
 
@@ -5094,7 +5095,7 @@ Once the builder frame is real, make a small dedicated doc (and eventually its o
 
 This is where the dogfooding really kicks in: the docs engine becomes a Calculogic-powered app that the builder just consumes.
 
-### **3\. Practical sequence**
+### 3\. Practical sequence
 
 1. Now, in the Interface doc:
 
@@ -5126,7 +5127,7 @@ That way:
 
 # MVP Enneagram Goal: NL view
 
-## **Configuration 1: `cfg-intro` (Build-owned)**
+## Configuration 1: `cfg-intro` (Build-owned)
 
 **Meta**
 
@@ -5182,7 +5183,7 @@ That way:
 
 ---
 
-## **Configuration 2: `cfg-q-motivations` (Build-owned)**
+## Configuration 2: `cfg-q-motivations` (Build-owned)
 
 **Meta**
 
@@ -5270,13 +5271,13 @@ That way:
 
 * empty
 
-## **Configurations 3–6: `cfg-q-fears`, `cfg-q-desires`, `cfg-q-weaknesses`, `cfg-q-strengths` (Build-owned)**
+## Configurations 3–6: `cfg-q-fears`, `cfg-q-desires`, `cfg-q-weaknesses`, `cfg-q-strengths` (Build-owned)
 
 Each follows the **same structure** as `cfg-q-motivations`, with only group/type specifics changed.
 
 ---
 
-### **Configuration 3: `cfg-q-fears`**
+### Configuration 3: `cfg-q-fears`
 
 **Meta**
 
@@ -5324,7 +5325,7 @@ Each follows the **same structure** as `cfg-q-motivations`, with only group/type
 
 ---
 
-### **Configuration 4: `cfg-q-desires`**
+### Configuration 4: `cfg-q-desires`
 
 * Same pattern, with:
 
@@ -5338,7 +5339,7 @@ Each follows the **same structure** as `cfg-q-motivations`, with only group/type
 
 ---
 
-### **Configuration 5: `cfg-q-weaknesses`**
+### Configuration 5: `cfg-q-weaknesses`
 
 * Same pattern, with:
 
@@ -5352,7 +5353,7 @@ Each follows the **same structure** as `cfg-q-motivations`, with only group/type
 
 ---
 
-### **Configuration 6: `cfg-q-strengths`**
+### Configuration 6: `cfg-q-strengths`
 
 * Same pattern, with:
 
@@ -5364,7 +5365,7 @@ Each follows the **same structure** as `cfg-q-motivations`, with only group/type
 
   * `knowledge_strengths.options`
 
-## **Configuration 7: `cfg-calculateButton` (Build-owned)**
+## Configuration 7: `cfg-calculateButton` (Build-owned)
 
 **Meta**
 
@@ -5416,11 +5417,11 @@ Each follows the **same structure** as `cfg-q-motivations`, with only group/type
 
 * empty
 
-### **Now: Workflow-owned configurations (logic only)**
+### Now: Workflow-owned configurations (logic only)
 
 These come **after** the Build-owned ones.
 
-## **Configuration 8: `cfg-enneagramEngine` (Workflow-owned)**
+## Configuration 8: `cfg-enneagramEngine` (Workflow-owned)
 
 **Meta**
 
@@ -5476,7 +5477,7 @@ These come **after** the Build-owned ones.
 
 * empty
 
-## **Configuration 9: `cfg-collapsibleBehavior` (Workflow-owned, optional)**
+## Configuration 9: `cfg-collapsibleBehavior` (Workflow-owned, optional)
 
 **Meta**
 
@@ -5520,7 +5521,7 @@ These come **after** the Build-owned ones.
 
 ---
 
-## **Configuration 10: `knowledge_questionsAndCores` (Knowledge-owned)**
+## Configuration 10: `knowledge_questionsAndCores` (Knowledge-owned)
 
 **Meta**
 
@@ -5568,31 +5569,31 @@ These come **after** the Build-owned ones.
 
 ---
 
-## **Configurations 11–17 (Knowledge-owned)**
+## Configurations 11–17 (Knowledge-owned)
 
 All follow the same meta-pattern: only **Knowledge.sequence** is populated.
 
-### **Configuration 11: `knowledge_motivations`**
+### Configuration 11: `knowledge_motivations`
 
 * Knowledge: M1–M9 motivation options (description, enneagram type \+ name, Jungian function \+ name)
 
-### **Configuration 12: `knowledge_fears`**
+### Configuration 12: `knowledge_fears`
 
 * Knowledge: F1–F9 fear options
 
-### **Configuration 13: `knowledge_desires`**
+### Configuration 13: `knowledge_desires`
 
 * Knowledge: D1–D9 desire options
 
-### **Configuration 14: `knowledge_weaknesses`**
+### Configuration 14: `knowledge_weaknesses`
 
 * Knowledge: W1–W9 weakness options
 
-### **Configuration 15: `knowledge_strengths`**
+### Configuration 15: `knowledge_strengths`
 
 * Knowledge: S1–S9 strength options
 
-### **Configuration 16: `knowledge_enneagramTypes`**
+### Configuration 16: `knowledge_enneagramTypes`
 
 * Knowledge: types 1–9 with:
 
@@ -5604,7 +5605,7 @@ All follow the same meta-pattern: only **Knowledge.sequence** is populated.
 
   * Jungian function list
 
-### **Configuration 17: `knowledge_jungianFunctions` \+ `knowledge_introCopy`**
+### Configuration 17: `knowledge_jungianFunctions` \+ `knowledge_introCopy`
 
 * `knowledge_jungianFunctions`: function keys (Te, Ti, Fe, Fi, Se, Si, Ne, Ni) with name \+ description
 
@@ -5626,7 +5627,7 @@ All seven:
 
 ---
 
-## **Configuration 18: `cfg-results_header` (Results-owned)**
+## Configuration 18: `cfg-results_header` (Results-owned)
 
 **Meta**
 
@@ -5824,11 +5825,11 @@ I’ll show representative configs fully and indicate “same pattern” where i
 
 ---
 
-### **Project: Enneagram Test (Conceptual Project JSON in Prose)**
+## Project: Enneagram Test (Conceptual Project JSON in Prose)
 
 ---
 
-#### **Configuration 1 – `cfg-intro` (Build-owned)**
+### Configuration 1 – `cfg-intro` (Build-owned)
 
 {
 
@@ -5916,7 +5917,7 @@ I’ll show representative configs fully and indicate “same pattern” where i
 
 ---
 
-#### **Configuration 2 – `cfg-q-motivations` (Build-owned)**
+### Configuration 2 – `cfg-q-motivations` (Build-owned)
 
 {
 
@@ -6082,7 +6083,7 @@ I’ll show representative configs fully and indicate “same pattern” where i
 
 ---
 
-#### **Configurations 3–6 – `cfg-q-fears`, `cfg-q-desires`, `cfg-q-weaknesses`, `cfg-q-strengths` (Build-owned)**
+### Configurations 3–6 – `cfg-q-fears`, `cfg-q-desires`, `cfg-q-weaknesses`, `cfg-q-strengths` (Build-owned)
 
 Each looks like `cfg-q-motivations` with:
 
@@ -6158,7 +6159,7 @@ I’ll show one compactly; the others are “same pattern”.
 
 ---
 
-#### **Configuration 7 – `cfg-calculateButton` (Build-owned)**
+### Configuration 7 – `cfg-calculateButton` (Build-owned)
 
 {
 
@@ -6246,13 +6247,13 @@ I’ll show one compactly; the others are “same pattern”.
 
 ---
 
-### **Now: Workflow-owned configurations (logic only)**
+## Now: Workflow-owned configurations (logic only)
 
 These come **after** the Build-owned ones.
 
 ---
 
-#### **Configuration 8 – `cfg-enneagramEngine` (Workflow-owned)**
+### Configuration 8 – `cfg-enneagramEngine` (Workflow-owned)
 
 {
 
@@ -6340,7 +6341,7 @@ These come **after** the Build-owned ones.
 
 ---
 
-#### **Configuration 9 – `cfg-collapsibleBehavior` (Workflow-owned, optional)**
+### Configuration 9 – `cfg-collapsibleBehavior` (Workflow-owned, optional)
 
 {
 
@@ -6390,7 +6391,7 @@ These come **after** the Build-owned ones.
 
 ---
 
-### **Knowledge-owned configurations**
+## Knowledge-owned configurations
 
 After Workflow-owned configs.
 
@@ -6398,7 +6399,7 @@ After Workflow-owned configs.
 
 ---
 
-#### **Configuration 10 – `knowledge_questionsAndCores` (Knowledge-owned)**
+### Configuration 10 – `knowledge_questionsAndCores` (Knowledge-owned)
 
 {
 
@@ -6450,7 +6451,7 @@ After Workflow-owned configs.
 
 ---
 
-#### **Configuration 11 – `knowledge_motivations` (Knowledge-owned)**
+### Configuration 11 – `knowledge_motivations` (Knowledge-owned)
 
 {
 
@@ -6502,13 +6503,13 @@ After Workflow-owned configs.
 
 ---
 
-### **Results-owned configurations**
+## Results-owned configurations
 
 These come last in the project.
 
 ---
 
-#### **Configuration 18 – `cfg-results_header` (Results-owned)**
+### Configuration 18 – `cfg-results_header` (Results-owned)
 
 {
 
@@ -6564,7 +6565,7 @@ These come last in the project.
 
 ---
 
-#### **Configuration 19 – `cfg-results_enneagramSummary` (Results-owned)**
+### Configuration 19 – `cfg-results_enneagramSummary` (Results-owned)
 
 {
 
@@ -6638,7 +6639,7 @@ These come last in the project.
 
 ---
 
-#### **Configuration 20 – `cfg-results_deepBreakdown` (Results-owned)**
+### Configuration 20 – `cfg-results_deepBreakdown` (Results-owned)
 
 {
 
@@ -6754,9 +6755,9 @@ Below is how I’d patch the Build Surface skeleton so it matches exactly what y
 
 ---
 
-## **Build Surface – Data Source Clarification (for the NL Skeleton)**
+## Build Surface – Data Source Clarification (for the NL Skeleton)
 
-### **Project Header (how to label it)**
+### Project Header (how to label it)
 
 At the very top of the NL skeleton, use language like:
 
@@ -6769,7 +6770,7 @@ So the skeleton is clearly a project-level host UI, not a Configuration.
 
 ---
 
-### **1\. Purpose and Scope – with DB/Plugin roles**
+### 1\. Purpose and Scope – with DB/Plugin roles
 
 Add this under 1.2 / 1.3:
 
@@ -6809,7 +6810,7 @@ The Build Surface owns slots and anchors for these three sections; the database 
 
 ---
 
-### **3\. Build Concern – make the slots explicit**
+### 3\. Build Concern – make the slots explicit
 
 In the left panel description, make the slot role clear instead of implying hardcoded content.
 
@@ -6849,7 +6850,7 @@ The NL skeleton’s job here:
 
 ---
 
-### **6\. Knowledge Concern – spell out the sources**
+### 6\. Knowledge Concern – spell out the sources
 
 In the Build Surface skeleton, give each slot a data source in Knowledge:
 
@@ -6859,7 +6860,7 @@ In the Build Surface skeleton, give each slot a data source in Knowledge:
 
   - Data source: DB
 
-  - Semantic: list/search of JSON \`Configuration\` records (cfg-\*)
+  - Semantic: list/search of JSON `Configuration` records (cfg-\*)
 
   - Actions: select, clone, favorite, nominate
 
@@ -6867,7 +6868,7 @@ In the Build Surface skeleton, give each slot a data source in Knowledge:
 
   - Data source: Plugin registry
 
-  - Semantic: palette of \`Atomic\` templates defined in plugin code (atomic::\*)
+  - Semantic: palette of `Atomic` templates defined in plugin code (atomic::\*)
 
   - Actions: browse, drag/tap to clone into active Configuration
 
@@ -6895,7 +6896,7 @@ This keeps the “everything is JSON” principle intact:
 
 ---
 
-### **7\. Sync with the JSON manifest**
+### 7\. Sync with the JSON manifest
 
 You can also drop a one-liner into the skeleton’s intro to tie it back to your core principle:
 

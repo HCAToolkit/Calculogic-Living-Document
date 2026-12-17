@@ -2,7 +2,7 @@
 
 The shared concern charter (Universal Foundation §0 through the Foundational Consistency Clause §11) that used to open this doc now lives in one file: [Concern system charter](shared/concern-system-charter.md). This doc's own guidance starts below.
 
-### **A) Engine & API (Living)**
+## A) Engine & API (Living)
 
 * 1\. Manifest & AST: Catalog vs. Composition; invariants; idempotence.
 
@@ -21,7 +21,7 @@ The shared concern charter (Universal Foundation §0 through the Foundational Co
 
 ---
 
-## **Boundaries between the docs**
+## Boundaries between the docs
 
 * Interface doc \= how authors build and what the editor guarantees.
 
@@ -33,9 +33,9 @@ The shared concern charter (Universal Foundation §0 through the Foundational Co
 
 The MVP engine runtime interprets Calculogic IR (serialized as JSON) using the Atomic Catalog and plugin registries, producing a safe view model the Interface can render with atomic components, while executing logic in a capability-restricted sandbox during published form/quiz runs and results viewing.
 
-## **Calculogic Engine & Builder – Implementation Overview**
+## Calculogic Engine & Builder – Implementation Overview
 
-### **0\. Relationship: Builder Interface ↔ Engine**
+### 0\. Relationship: Builder Interface ↔ Engine
 
 * Builder Interface
 
@@ -61,7 +61,7 @@ In short: the Builder is the IR editor, and the Engine is the IR validator \+ ru
 
 ---
 
-## **Phase 1 – Data Model: JSON Intermediate Representation (IR)**
+## Phase 1 – Data Model: JSON Intermediate Representation (IR)
 
 The first step is to encode Calculogic’s logic as a strict, machine-checkable data model.
 
@@ -127,7 +127,7 @@ The first step is to encode Calculogic’s logic as a strict, machine-checkable 
 
 ---
 
-## **Phase 2 – Core Primitives: MVP Atomic Catalog**
+## Phase 2 – Core Primitives: MVP Atomic Catalog
 
 The engine needs to understand a minimal, expressive set of atomic primitives that cover UI, Logic, and Knowledge.
 
@@ -173,7 +173,7 @@ The engine needs to understand a minimal, expressive set of atomic primitives th
 
 ---
 
-## **Phase 3 – Engine Invariants & Sandbox**
+## Phase 3 – Engine Invariants & Sandbox
 
 This phase encodes the non-negotiable rules of how Calculogic works internally.
 
@@ -233,7 +233,7 @@ This phase encodes the non-negotiable rules of how Calculogic works internally.
 
 ---
 
-## **Phase 4 – Exporter / Compiler**
+## Phase 4 – Exporter / Compiler
 
 Finally, the engine needs to turn the IR into useful artifacts for storage and execution.
 
@@ -309,7 +309,7 @@ This gives you a clear, Calculogic-aligned engine plan:
 
 # Cost & Tiering (Operational Contract)
 
-### **8.0 Purpose**
+## 8.0 Purpose
 
 This section defines how the Engine/API surface classifies and controls resource usage (compute, storage, bandwidth) in a way that:
 
@@ -323,7 +323,7 @@ This is a normative operational contract: it defines what the Engine/API MUST en
 
 ---
 
-### **8.1 Cost Classes (Relative)**
+## 8.1 Cost Classes (Relative)
 
 All Engine/API operations MUST be tagged with a **Cost Class**. Cost Classes are relative (no dollars) and exist solely to support quotas, scheduling, and observability.
 
@@ -355,7 +355,7 @@ All Engine/API operations MUST be tagged with a **Cost Class**. Cost Classes are
 
 ---
 
-### **8.2 Units and Quotas (Plan-Agnostic)**
+## 8.2 Units and Quotas (Plan-Agnostic)
 
 The Engine/API MUST enforce usage limits via **Units**, which are an abstract accounting mechanism independent of pricing.
 
@@ -381,11 +381,11 @@ The Engine/API MUST enforce usage limits via **Units**, which are an abstract ac
 
 ---
 
-### **8.3 Validation Modes and When They Apply**
+## 8.3 Validation Modes and When They Apply
 
 The Interface may run soft validation locally, but the Engine remains authoritative for publish/export.
 
-**8.3.1 Draft Validation (Non-blocking)**
+### 8.3.1 Draft Validation (Non-blocking)
 
 * The engine SHOULD support two validation modes:  
   1. **Quick Validate**: schema \+ direct invariants \+ local reference integrity.  
@@ -393,7 +393,7 @@ The Interface may run soft validation locally, but the Engine remains authoritat
       Engine & API Living Doc \- Calcu…  
 * Draft validation MUST return structured diagnostics (see §8.6).
 
-**8.3.2 Publish/Export Gate (Blocking)**  
+### 8.3.2 Publish/Export Gate (Blocking)
 A final validation gate MUST be enforced before publish or export.
 
 Engine & API Living Doc \- Calcu…
@@ -409,11 +409,11 @@ Engine & API Living Doc \- Calcu…
 
 ---
 
-### **8.4 Job Model and Priority Lanes (For Cost Class D)**
+## 8.4 Job Model and Priority Lanes (For Cost Class D)
 
 Export/Compile operations SHOULD be executed through a job system.
 
-**8.4.1 Job Requirements**
+### 8.4.1 Job Requirements
 
 * A Cost Class D request MUST be representable as a job with:  
   * `jobId`  
@@ -424,20 +424,20 @@ Export/Compile operations SHOULD be executed through a job system.
   * `status` (queued/running/succeeded/failed/canceled)  
   * `artifactRefs` (on success)
 
-**8.4.2 Priority Lanes**
+### 8.4.2 Priority Lanes
 
 * The engine MAY support multiple lanes (e.g., standard vs priority).  
 * Lane assignment MUST NOT change determinism; it only changes scheduling.  
 * Concurrency MUST be bounded per account and per lane.
 
-**8.4.3 Determinism Clause**  
+### 8.4.3 Determinism Clause
 Exports MUST remain pure functions of validated IR, independent of lane, timing, or host.
 
 Engine & API Living Doc \- Calcu…
 
 ---
 
-### **8.5 Artifact Retention (Storage Cost Control)**
+## 8.5 Artifact Retention (Storage Cost Control)
 
 Because exports can generate large artifacts, retention MUST be specified.
 
@@ -450,7 +450,7 @@ Because exports can generate large artifacts, retention MUST be specified.
 
 ---
 
-### **8.6 Diagnostics Contract (Shared UI \+ Engine Language)**
+## 8.6 Diagnostics Contract (Shared UI \+ Engine Language)
 
 The engine MUST return diagnostics in a stable, structured form suitable for:
 
@@ -474,23 +474,23 @@ Engine & API Living Doc \- Calcu…
 
 ---
 
-### **8.7 Caching and “Gets Cheaper Over Time”**
+## 8.7 Caching and “Gets Cheaper Over Time”
 
 The Engine/API SHOULD get cheaper per user over time through deterministic reuse.
 
-**8.7.1 Cache Keys**
+### 8.7.1 Cache Keys
 
 * Anything derived from immutable inputs SHOULD be cacheable by:  
   * `versionId`, or  
   * `canonicalHash` of normalized IR
 
-**8.7.2 Recommended Cache Targets**
+### 8.7.2 Recommended Cache Targets
 
 * compiled view models for rendering (Class A/B boundary)  
 * compiled evaluation graphs / resolved dependency graphs (Class C)  
 * export outputs/artifacts (Class D) where legal and safe
 
-**8.7.3 Publish-time Precompute**  
+### 8.7.3 Publish-time Precompute
 Since publish is already gated by final validation, the engine MAY precompute and cache:
 
 * render models  
@@ -501,7 +501,7 @@ Since publish is already gated by final validation, the engine MAY precompute an
 
 ---
 
-### **8.8 Cross-References (How the Engine Works)**
+## 8.8 Cross-References (How the Engine Works)
 
 This section is operational; the engine behaviors it depends on are defined elsewhere:
 
@@ -542,7 +542,7 @@ What you’re describing is not “just good docs.” It’s spec-first determin
 
 That is the correct foundation for Calculogic.
 
-## **Why your concern is the right one**
+## Why your concern is the right one
 
 If documentation is ambiguous, then:
 
@@ -568,15 +568,15 @@ If documentation is deterministic, then:
 
 That’s the force multiplier.
 
-## **The key shift (and you’re already moving this way)**
+## The key shift (and you’re already moving this way)
 
 Treat docs as having two layers:
 
-### **1\) Explanatory layer (human-readable)**
+### 1\) Explanatory layer (human-readable)
 
 Why this exists, intent, examples, rationale.
 
-### **2\) Normative layer (machine-enforceable)**
+### 2\) Normative layer (machine-enforceable)
 
 Exact grammar, ordering rules, allowed values, invariants, required fields, conflict rules.
 
@@ -596,7 +596,7 @@ Your CCPP direction already shows this mindset (especially the parts that:
 
 That is deterministic thinking.
 
-## **What “deterministic documentation” means in practice**
+## What “deterministic documentation” means in practice
 
 To make docs validator-ready and engine-ready, each rule should answer these without interpretation:
 
@@ -620,9 +620,9 @@ If a human reviewer has to “infer intent,” the validator will eventually nee
 
 ---
 
-## **The 5 determinism layers you’ll want locked down**
+## The 5 determinism layers you’ll want locked down
 
-## **1\) Lexical determinism (tokens / naming / casing)**
+## 1\) Lexical determinism (tokens / naming / casing)
 
 Make strings parseable and unambiguous.
 
@@ -644,7 +644,7 @@ This is the easiest validator win and high ROI.
 
 ---
 
-## **2\) Structural determinism (order / hierarchy / addressing)**
+## 2\) Structural determinism (order / hierarchy / addressing)
 
 This is the big one for Calculogic.
 
@@ -674,7 +674,7 @@ This directly powers:
 
 ---
 
-## **3\) Semantic determinism (meaning / constraints / invariants)**
+## 3\) Semantic determinism (meaning / constraints / invariants)
 
 This is where “looks valid” becomes “is valid.”
 
@@ -696,7 +696,7 @@ This is what makes the headless engine trustworthy.
 
 ---
 
-## **4\) Process determinism (workflow / update order)**
+## 4\) Process determinism (workflow / update order)
 
 You’re already doing this well.
 
@@ -718,7 +718,7 @@ This prevents drift between spec and implementation.
 
 ---
 
-## **5\) Serialization determinism (import/export / canonicalization)**
+## 5\) Serialization determinism (import/export / canonicalization)
 
 This is the future engine-critical layer.
 
@@ -744,9 +744,9 @@ This is what makes “same artifact → same export” true.
 
 ---
 
-## **What I’d consider the core deterministic pipeline for your future headless engine**
+## What I’d consider the core deterministic pipeline for your future headless engine
 
-### **Import pipeline (deterministic)**
+### Import pipeline (deterministic)
 
 1. Parse
 
@@ -764,7 +764,7 @@ This is what makes “same artifact → same export” true.
 
 8. Emit canonical internal representation
 
-### **Export pipeline (deterministic)**
+### Export pipeline (deterministic)
 
 1. Start from canonical internal representation
 
@@ -788,7 +788,7 @@ That gives you:
 
 ---
 
-## **The most important thing to prevent ambiguity in docs**
+## The most important thing to prevent ambiguity in docs
 
 Use normative language consistently:
 
@@ -816,7 +816,7 @@ You’ve already started doing this kind of boundary protection, which is excell
 
 ---
 
-## **A subtle but huge win in your current approach**
+## A subtle but huge win in your current approach
 
 Your instinct to eliminate ambiguity in documentation before validators is exactly what makes this bigger than a codebase routine.
 
@@ -842,7 +842,7 @@ Same logic, different surfaces.
 
 ---
 
-## **What this becomes (and why it matters)**
+## What this becomes (and why it matters)
 
 If you keep pushing this the way you’re describing, Calculogic ends up with:
 
