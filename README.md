@@ -6,15 +6,15 @@ The implemented documentation lives in each product repository (for example `cal
 
 ## Documents
 
-| File | What it covers | Google Doc baseline |
+| Document | What it covers | Google Doc baseline |
 |---|---|---|
-| `Interface (Builder) Living Doc - Calculogic  (1).md` | The Builder interface: concerns, tabs, configurations, docs surface and generated code shape | Interface (Builder) Living Doc, last edited Oct 27, 2026 |
-| `Engine & API Living Doc - Calculogic  (1).md` | The headless engine and its API | Engine & API Living Doc, last edited Feb 27, 2026 |
-| `Plugins & Adapters Living Doc - Calculogic  (1).md` | Plugins, adapters and how they extend the engine | Plugins & Adapters Living Doc, last edited Feb 10, 2026 |
-| `Calculogic Living Doc_ Documentation Engine + Governed Search Ecosystem (Non-AI) (1).md` | The documentation engine, glossary and governed search | Documentation Engine + Governed Search Living Doc, last edited Feb 10, 2026 |
-| `Calculogic Database Living Document (1).md` | Currently the Community Knowledge & Domain Panel System (community content, domain panels, moderation) | Calculogic Database Living Document, last edited Nov 21, 2025 |
-| `Calculogic Validator Living document (2).md` | The Validator: slices, structural addressing, naming, tree and linguistic foundation | Calculogic Validator Living document |
-| `Calculogic Validator — Vision, Architecture, and Development Strategy Summary.md` | A consolidated summary of the Validator's vision and development strategy | None (repository only) |
+| [Interface (Builder)](./Interface%20%28Builder%29%20Living%20Doc%20-%20Calculogic%20%20%281%29.md) | The Builder interface: concerns, tabs, configurations, docs surface and generated code shape | Interface (Builder) Living Doc, last edited Oct 27, 2026 |
+| [Engine & API](./Engine%20%26%20API%20Living%20Doc%20-%20Calculogic%20%20%281%29.md) | The headless engine and its API | Engine & API Living Doc, last edited Feb 27, 2026 |
+| [Plugins & Adapters](./Plugins%20%26%20Adapters%20Living%20Doc%20-%20Calculogic%20%20%281%29.md) | Plugins, adapters and how they extend the engine | Plugins & Adapters Living Doc, last edited Feb 10, 2026 |
+| [Documentation Engine + Governed Search](./Calculogic%20Living%20Doc_%20Documentation%20Engine%20%2B%20Governed%20Search%20Ecosystem%20%28Non-AI%29%20%281%29.md) | The documentation engine, glossary and governed search | Documentation Engine + Governed Search Living Doc, last edited Feb 10, 2026 |
+| [Database (Community & Domain Panels)](./Calculogic%20Database%20Living%20Document%20%281%29.md) | Currently the Community Knowledge & Domain Panel System (community content, domain panels, moderation) | Calculogic Database Living Document, last edited Nov 21, 2025 |
+| [Validator](./Calculogic%20Validator%20Living%20document%20%282%29.md) | The Validator: slices, structural addressing, naming, tree and linguistic foundation | Calculogic Validator Living document |
+| [Validator vision and strategy summary](./Calculogic%20Validator%20%E2%80%94%20Vision%2C%20Architecture%2C%20and%20Development%20Strategy%20Summary.md) | A consolidated summary of the Validator's vision and development strategy | None (repository only) |
 
 Living documents that are still only in Google Docs: WordPress Integration & Identity Bridge, All forms, All Concepts, the Living AI Session & Development Handoff, and the Other Living Documents plan.
 
