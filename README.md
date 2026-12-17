@@ -21,6 +21,7 @@ Living documents that are still only in Google Docs: WordPress Integration & Ide
 ## Shared files
 
 - [Concern system charter](shared/concern-system-charter.md): the concern-system charter that the Engine & API and Plugins & Adapters docs share and link to.
+- [Diagrams](diagrams/README.md): a picture of where a design decision lives (this repo) and where shipped behavior is checked (the product repos), with the Google Docs as personal baselines.
 
 ## Status notes
 
