@@ -2,7 +2,7 @@
 
 The shared concern charter (Universal Foundation §0 through the Foundational Consistency Clause §11) that used to open this doc now lives in one file: [Concern system charter](shared/concern-system-charter.md). This doc's own guidance starts below.
 
-This doc's copy of the charter called the Logic concern "Logic (Workflow)" throughout. The shared file keeps the Engine & API wording, "Logic".
+This doc's copy of the charter called the Logic concern "Logic (Workflow)" throughout. The shared charter names it "Logic".
 
 ## **Terminology and Boundaries (Contract Vocabulary)**
 

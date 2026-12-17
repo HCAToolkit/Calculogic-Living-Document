@@ -456,5 +456,5 @@ Document Status: Living technical specification — changes to §0 require multi
 
 - **Source:** this is the charter text that opened the Engine & API living doc, moved here unchanged. The Plugins & Adapters doc opened with the same text, and both now link here.
 - **Scope as written:** sections 1 to 10 are scoped to the Interface repository ("Repository: Interface"), exactly as both copies had them.
-- **Logic naming:** the Plugins & Adapters copy called the Logic concern "Logic (Workflow)" throughout. The Engine & API doc also uses "Logic (Workflow)" further down. This file keeps the Engine & API copy's wording, "Logic", until a name is chosen.
+- **Logic naming:** the concern is named "Logic" (decided Dec 17, 2026). The Plugins & Adapters copy had called it "Logic (Workflow)" throughout.
 - **Not the Interface charter:** the Interface (Builder) living doc opens with its own, different version of this charter, which stays in that doc for now.
