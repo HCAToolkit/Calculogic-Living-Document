@@ -3207,6 +3207,9 @@ Intended registry content:
 \#\# Intended Registry: Structural Addressing and get-tree V0  
 This section narrows the intended V0 registry package for Structural Addressing and \`get-tree\`.
 
+> **Status update (Dec 2026):** `get-tree` is implemented in the calculogic-validator repo as `npm run addressing:get-tree` (with `report:addressing:get-tree:validator` for captured reports).
+
+
 The goal is not to make \`get-tree\` its own addressing authority.
 
 Core rule:  
@@ -4474,6 +4477,9 @@ Within this section:
   \- Naming does not perform in-file interpretation, and Lexical Coherence does not duplicate Naming's filename reasoning.  
 \- A shared Linguistic Foundation (§4.6) remains an exploratory direction. It could give Naming, Lexical Coherence and Narrative common linguistic identities, while each slice keeps its own interpretation.
 
+> **Status update (Dec 2026):** the Linguistic Foundation is no longer only exploratory. Its runtime and the `english` profile are current in the calculogic-validator repo since #148, and #150 added the Naming bridge. The repo's `doc/ValidatorSpecs/linguistic-foundation-shared-contract.spec.md` is the authority for what is implemented.
+
+
 \#\#\# 2\. Profiles and namespaces (established intent)  
 \- One shared address foundation serves several profiles, and each profile states what its addresses mean:  
   \- \`tree-codebase\`: folders and files.  
@@ -4495,6 +4501,9 @@ Three separate concepts, each owned by the profile (established intent):
 
 \- Ordering authority differs by profile, and is more than a sort function (established intent):  
   \- \`tree-codebase\`: intended deterministic name ordering, but the implemented unpinned \`localeCompare\` is environment-dependent; Lithuanian default locale changed generated addresses, deviating from shared contract §6.1. Ordering authority and compatibility/versioning are undecided. Code-unit order, fixed-locale collation, and fixed-locale collation with a code-unit tiebreaker remain candidates. Policy should be decided before accepting \#128's implementation plan, without assuming its implementation must land first. As implemented at the time of writing, folders and files are counted separately (folders \`A, B, …\`, files \`1, 2, …\`).  
+
+> **Status update (Dec 2026):** this ordering question is settled. C1 (calculogic-validator #190) pins `tree-codebase` ordering to UTF-16 code-unit order (name, then occurrence type, then path) and emits `tree-codebase@1`. The `localeCompare` behavior above is now historical. See `doc/ValidatorSpecs/structural-addressing-shared-contract.spec.md` in that repo.
+
   \- code-file: must preserve the meaningful order and nesting of occurrences within a file. The order of statements and blocks carries meaning.  
   \- NL-document: declared document order.  
   \- Builder (future): the canonical authored sequence.  
@@ -7770,8 +7779,8 @@ If you hand this to ChatGPT later, the concrete hooks are:
 Would you rather have this inserted as its own numbered section (e.g., “19) Lexical signal families”) or woven into 9, 12, and 17 where you already talk about signal types and non-goals?
 
 Sources  
-\[1\] Calculogic-Validator-Living-document.pdf https\://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/142915313/d4f63c3c-2409-443d-be47-978e549d6c19/Calculogic-Validator-Living-document.pdf  
-\[2\] Engine-API-Living-Doc-Calculogic.pdf https\://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/142915313/8eb6a2fa-e614-4da8-8e39-cb4607a79a97/Engine-API-Living-Doc-Calculogic.pdf
+\[1\] Calculogic-Validator-Living-document.pdf  
+\[2\] Engine-API-Living-Doc-Calculogic.pdf
 
 Yes, it fits, and your existing draft already has a natural place for it.
 

@@ -4330,6 +4330,8 @@ This yields:
 
     ### **5.4 Shell-Specific Workflows**
 
+> **Status update (Dec 2026):** in the Calculogic_React_App repo, the docs surface shipped as a content drawer, not a modal. The global actions are `openContent({contentId, anchorId})` and `closeContent()`, and published content resolves through content providers. The names in this section are the original design terms.
+
 * `openDoc(docId)` and `closeDoc()` exist as global actions:
 
   * Defined at shell level, but in this pass they are not yet wired to a rendered modal.
@@ -6735,10 +6737,6 @@ That’s the Enneagram Test project laid out in your **Project JSON meta-pattern
 3. Then **Knowledge-owned** data configs.
 
 4. Then **Results-owned** configs with Results \+ ResultsStyle filled, other concerns empty.
-
-[Configuration translation summary](https://chatgpt.com/c/6916d8f7-3a54-8327-940b-2e97c99cf000)
-
-[https\://chatgpt.com/s/t\_691e240e9d80819181c3e030de91ffcf](https://chatgpt.com/s/t_691e240e9d80819181c3e030de91ffcf)
 
 Perfect, that’s the missing puzzle piece: where the data comes from and who “owns” what.
 
