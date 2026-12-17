@@ -1,6 +1,3 @@
-Here’s a first pass at that living doc, structured so you can keep evolving it.
-
----
 
 # **Community Knowledge & Domain Panel System**
 
@@ -573,7 +570,7 @@ This allows:
 
 ---
 
-You can treat this as v0.1 of the “Community & Domain Panel System” doc and iterate: add concrete examples, UI sketches, or JSON schemas alongside each section as you refine the implementation.
+## Follow-up notes (from a design conversation, not yet folded into the sections above)
 
 Yeah, that makes sense—“good faith failing” sounds like you’re waiting for people to mess up. It’s harsher and more blame-y than what you’re actually trying to do.
 

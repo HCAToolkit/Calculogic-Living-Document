@@ -557,6 +557,8 @@ To enable â€œfind a story/game form that contains step-by-step problem-solving,â
 
 ## **16\. Appendix: Suggested Minimal API Surface**
 
+> **Status update (Dec 2026):** in the Calculogic_React_App repo, the docs surface shipped as a content drawer, not a modal. The global actions are `openContent({contentId, anchorId})` and `closeContent()`, and published content resolves through content providers. The names in this section are the original design terms.
+
 ### **Doc system**
 
 * `openDoc({docId, anchorId?, context?})`

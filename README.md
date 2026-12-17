@@ -1,0 +1,33 @@
+# Calculogic Living Documents
+
+This repository holds the working, professional copies of the Calculogic living documents. Each one began as a Google Doc. The Google Docs stay unchanged as the personal baselines, and edits happen here, where Git history makes every change easy to review and revert.
+
+The implemented documentation lives in each product repository (for example `calculogic-validator/doc` and `Calculogic_React_App/doc`). When a living document and an implemented doc disagree about what exists today, the product repository is the authority for current behavior, and the living document keeps the design intent.
+
+## Documents
+
+| File | What it covers | Google Doc baseline |
+|---|---|---|
+| `Interface (Builder) Living Doc - Calculogic  (1).md` | The Builder interface: concerns, tabs, configurations, docs surface and generated code shape | Interface (Builder) Living Doc, last edited Oct 27, 2026 |
+| `Engine & API Living Doc - Calculogic  (1).md` | The headless engine and its API | Engine & API Living Doc, last edited Feb 27, 2026 |
+| `Plugins & Adapters Living Doc - Calculogic  (1).md` | Plugins, adapters and how they extend the engine | Plugins & Adapters Living Doc, last edited Feb 10, 2026 |
+| `Calculogic Living Doc_ Documentation Engine + Governed Search Ecosystem (Non-AI) (1).md` | The documentation engine, glossary and governed search | Documentation Engine + Governed Search Living Doc, last edited Feb 10, 2026 |
+| `Calculogic Database Living Document (1).md` | Currently the Community Knowledge & Domain Panel System (community content, domain panels, moderation) | Calculogic Database Living Document, last edited Nov 21, 2025 |
+| `Calculogic Validator Living document (2).md` | The Validator: slices, structural addressing, naming, tree and linguistic foundation | Calculogic Validator Living document |
+| `Calculogic Validator — Vision, Architecture, and Development Strategy Summary.md` | A consolidated summary of the Validator's vision and development strategy | None (repository only) |
+
+Living documents that are still only in Google Docs: WordPress Integration & Identity Bridge, All forms, All Concepts, the Living AI Session & Development Handoff, and the Other Living Documents plan.
+
+## Status notes
+
+Short blockquotes that start with **Status update (Dec 2026)** mark places where a product repository has moved past what a section describes. They point to the current authority and leave the original wording in place.
+
+## Known issues for later passes
+
+These are recorded here rather than fixed, because each one changes structure or wording:
+
+- **Copied charter:** the Engine & API and Plugins & Adapters docs each open with a copy of the Interface doc's concern-system charter, including the line "Repository: Interface". The copies have drifted from the Interface version.
+- **Database doc title:** the file is named for the database, but its content is the Community Knowledge & Domain Panel System.
+- **Conversation leftovers:** several docs end with pasted conversation text. In the Validator doc it follows the "Everything after this is currently unimportant" marker, and the Engine & API tail holds unique determinism material worth keeping.
+- **Escaped Markdown:** the Validator doc, and parts of the Interface and Plugins docs, contain Markdown that was typed into Google Docs, so the export escaped it (`\#\#`, `` \`\`\` ``) and GitHub shows it as plain text.
+- **File names:** names carry export suffixes such as `(1)` and `(2)` and double spaces.

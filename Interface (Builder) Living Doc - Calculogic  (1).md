@@ -4330,6 +4330,8 @@ This yields:
 
     ### **5.4 Shell-Specific Workflows**
 
+> **Status update (Dec 2026):** in the Calculogic_React_App repo, the docs surface shipped as a content drawer, not a modal. The global actions are `openContent({contentId, anchorId})` and `closeContent()`, and published content resolves through content providers. The names in this section are the original design terms.
+
 * `openDoc(docId)` and `closeDoc()` exist as global actions:
 
   * Defined at shell level, but in this pass they are not yet wired to a rendered modal.
