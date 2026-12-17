@@ -7779,8 +7779,8 @@ If you hand this to ChatGPT later, the concrete hooks are:
 Would you rather have this inserted as its own numbered section (e.g., “19) Lexical signal families”) or woven into 9, 12, and 17 where you already talk about signal types and non-goals?
 
 Sources  
-\[1\] Calculogic-Validator-Living-document.pdf https\://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/142915313/d4f63c3c-2409-443d-be47-978e549d6c19/Calculogic-Validator-Living-document.pdf  
-\[2\] Engine-API-Living-Doc-Calculogic.pdf https\://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/142915313/8eb6a2fa-e614-4da8-8e39-cb4607a79a97/Engine-API-Living-Doc-Calculogic.pdf
+\[1\] Calculogic-Validator-Living-document.pdf  
+\[2\] Engine-API-Living-Doc-Calculogic.pdf
 
 Yes, it fits, and your existing draft already has a natural place for it.
 
