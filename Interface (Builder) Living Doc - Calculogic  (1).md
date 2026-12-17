@@ -6738,10 +6738,6 @@ That’s the Enneagram Test project laid out in your **Project JSON meta-pattern
 
 4. Then **Results-owned** configs with Results \+ ResultsStyle filled, other concerns empty.
 
-[Configuration translation summary](https://chatgpt.com/c/6916d8f7-3a54-8327-940b-2e97c99cf000)
-
-[https\://chatgpt.com/s/t\_691e240e9d80819181c3e030de91ffcf](https://chatgpt.com/s/t_691e240e9d80819181c3e030de91ffcf)
-
 Perfect, that’s the missing puzzle piece: where the data comes from and who “owns” what.
 
 Let me re-anchor the Build Surface NL skeleton around that:
