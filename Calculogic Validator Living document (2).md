@@ -248,23 +248,23 @@ These helpers should prevent each consuming slice from reimplementing address lo
 
 Structural Addressing may own helpers such as:
 
-\- building addressed occurrence lookups
+- building addressed occurrence lookups
 
-\- matching addressed occurrences by path and occurrence type
+- matching addressed occurrences by path and occurrence type
 
-\- comparing occurrence identity
+- comparing occurrence identity
 
-\- resolving parent occurrences
+- resolving parent occurrences
 
-\- resolving child occurrences
+- resolving child occurrences
 
-\- resolving sibling occurrences
+- resolving sibling occurrences
 
-\- joining slice-owned evidence to addressed occurrences
+- joining slice-owned evidence to addressed occurrences
 
-\- parsing or validating address paths
+- parsing or validating address paths
 
-\- preserving deterministic occurrence ordering
+- preserving deterministic occurrence ordering
 
 These helpers are suite-consumable because they operate on neutral addressed evidence. They must not decide Tree placement correctness, Naming semantic-family interpretation, lexical coherence, whole-placement confidence, or final diagnostic severity.
 
@@ -274,35 +274,35 @@ Example helper boundary:
 
 Structural Addressing owns:
 
-\- occurrence identity helpers
+- occurrence identity helpers
 
-\- address lookup helpers
+- address lookup helpers
 
-\- parent/child/sibling traversal helpers
+- parent/child/sibling traversal helpers
 
-\- addressed evidence join helpers
+- addressed evidence join helpers
 
 Naming owns:
 
-\- filename parsing
+- filename parsing
 
-\- semantic-name interpretation
+- semantic-name interpretation
 
-\- semantic-family interpretation
+- semantic-family interpretation
 
-\- ambiguity and split-family interpretation
+- ambiguity and split-family interpretation
 
 Tree owns:
 
-\- folder-kind interpretation
+- folder-kind interpretation
 
-\- structural-home interpretation
+- structural-home interpretation
 
-\- semantic-home interpretation
+- semantic-home interpretation
 
-\- placement confidence
+- placement confidence
 
-\- Tree advisor findings
+- Tree advisor findings
 
 \`\`\`
 
@@ -2792,9 +2792,9 @@ Observed truth does not become registry truth automatically.
 * explanation of why shared semantic family does not automatically imply grouping  
 * explanation of policy truth vs. observed semantic-family truth
 
-\# 4.5 Structural Addressing Slice / Layer
+# 4.5 Structural Addressing Slice / Layer
 
-\#\# Registry Purpose
+## Registry Purpose
 
 Defines the validator’s shared structural-addressing model.
 
@@ -2804,15 +2804,15 @@ Structural Addressing is not limited to repository folder trees.
 
 It may address:
 
-\- codebase folder/file trees;  
-\- natural-language documentation structure;  
-\- internal code-file structure;  
-\- NL-to-code comparison structure;  
-\- future validator-compatible platform-exported code structures.
+- codebase folder/file trees;  
+- natural-language documentation structure;  
+- internal code-file structure;  
+- NL-to-code comparison structure;  
+- future validator-compatible platform-exported code structures.
 
 Structural Addressing provides pre-reasoning evidence. It prepares stable coordinates and addressed snapshots. It does not, by itself, decide placement correctness, semantic correctness, implementation correctness, whole-placement confidence, or final diagnostic severity.
 
-\#\# Authority / Implementation Status  
+## Authority / Implementation Status  
 This section uses concrete registry shapes to harden intended direction, but those shapes do not automatically mean the runtime already implements them.
 
 Status labels for this section:  
@@ -2832,7 +2832,7 @@ Do not describe current Tree-owned files as final shared Structural Addressing o
 Do not treat future command names as existing command surfaces.  
 \`\`\`
 
-\#\# Ownership
+## Ownership
 
 Structural Addressing slice / shared validator layer.
 
@@ -2842,7 +2842,7 @@ Tree, Naming, Documentation/NL, Code, Lexical, Reporting, and future platform-fa
 
 Consuming slices must not silently redefine structural-addressing rules.
 
-\#\# Core Principle
+## Core Principle
 
 Structural Addressing uses one shared address grammar with profile-specific rules.
 
@@ -2874,7 +2874,7 @@ document scope → first major section → first list item or content block
 
 Therefore, structural addresses must always be interpreted through their active profile and domain context.
 
-\#\# Structural Address Grammar
+## Structural Address Grammar
 
 A full structural address may use this general conceptual shape:
 
@@ -2906,7 +2906,7 @@ A.A.1.a.01
 
 Address profiles define which marker styles are valid at each level.
 
-\#\# Domain Prefixes
+## Domain Prefixes
 
 Initial planned domain prefixes:
 
@@ -2919,16 +2919,16 @@ N:  possible future Naming-owned address surface, only if needed
 
 Rules:
 
-\- \`T:\` is for codebase tree snapshots.  
-\- \`NL:\` is for addressed natural-language/document content.  
-\- \`C:\` is for addressed code-file/internal code content.  
-\- \`N:\` is reserved for possible future Naming-facing structural outputs if they become useful.  
-\- Platform-exported code does not automatically use \`T:\` unless the exported artifact is being inspected as a codebase tree.  
-\- Platform export may reuse structural-addressing rules without reusing a specific namespace.
+- \`T:\` is for codebase tree snapshots.  
+- \`NL:\` is for addressed natural-language/document content.  
+- \`C:\` is for addressed code-file/internal code content.  
+- \`N:\` is reserved for possible future Naming-facing structural outputs if they become useful.  
+- Platform-exported code does not automatically use \`T:\` unless the exported artifact is being inspected as a codebase tree.  
+- Platform export may reuse structural-addressing rules without reusing a specific namespace.
 
-\#\# Definitions
+## Definitions
 
-\#\#\# Structural Address
+### Structural Address
 
 A deterministic coordinate assigned to an observed occurrence inside an ordered structure.
 
@@ -2936,22 +2936,22 @@ A structural address identifies where something is within a profile-specific str
 
 It does not, by itself, define what that thing means.
 
-\#\#\# Address Domain
+### Address Domain
 
 The kind of structure being addressed.
 
 Examples:
 
-\- tree / codebase folder-file structure;  
-\- NL/document structure;  
-\- code-file/internal code structure;  
-\- NL-to-code comparison structure.
+- tree / codebase folder-file structure;  
+- NL/document structure;  
+- code-file/internal code structure;  
+- NL-to-code comparison structure.
 
-\#\#\# Domain Prefix
+### Domain Prefix
 
 Short namespace prefix used to identify an address domain, such as \`T:\`, \`NL:\`, or \`C:\`.
 
-\#\#\# Semantic or Source Namespace
+### Semantic or Source Namespace
 
 The name or source identity that scopes an address.
 
@@ -2966,7 +2966,7 @@ character-sheet
 
 A semantic or source namespace may come from a filename, document name, semantic name, project unit, or other stable source context.
 
-\#\#\# Address Path
+### Address Path
 
 The segment chain after the namespace.
 
@@ -2979,7 +2979,7 @@ A.2.b.i
 A.A.1.a.01  
 \`\`\`
 
-\#\#\# Address Segment
+### Address Segment
 
 One marker in an address path.
 
@@ -2993,59 +2993,59 @@ i
 01  
 \`\`\`
 
-\#\#\# Marker Strategy
+### Marker Strategy
 
 A rule for generating address segments.
 
 Potential marker strategies:
 
-\- upper-alpha: \`A\`, \`B\`, \`C\`  
-\- lower-alpha: \`a\`, \`b\`, \`c\`  
-\- arabic-number: \`1\`, \`2\`, \`3\`  
-\- zero-padded-number: \`01\`, \`02\`, \`03\`  
-\- upper-roman: \`I\`, \`II\`, \`III\`, \`IV\`  
-\- lower-roman: \`i\`, \`ii\`, \`iii\`, \`iv\`  
-\- named-segment: stable literal segment when the profile explicitly allows it  
-\- legal-decimal: \`1.1\`, \`1.2\`, \`1.2.1\`  
-\- typed-label: \`Figure 1\`, \`Table 1\`, or similar profile-owned typed markers
+- upper-alpha: \`A\`, \`B\`, \`C\`  
+- lower-alpha: \`a\`, \`b\`, \`c\`  
+- arabic-number: \`1\`, \`2\`, \`3\`  
+- zero-padded-number: \`01\`, \`02\`, \`03\`  
+- upper-roman: \`I\`, \`II\`, \`III\`, \`IV\`  
+- lower-roman: \`i\`, \`ii\`, \`iii\`, \`iv\`  
+- named-segment: stable literal segment when the profile explicitly allows it  
+- legal-decimal: \`1.1\`, \`1.2\`, \`1.2.1\`  
+- typed-label: \`Figure 1\`, \`Table 1\`, or similar profile-owned typed markers
 
-\#\#\# Address Profile
+### Address Profile
 
 A profile-specific set of rules that defines how a domain assigns structural addresses.
 
 An address profile defines:
 
-\- allowed domain prefix;  
-\- addressed occurrence types;  
-\- valid marker strategies by level;  
-\- counter reset rules;  
-\- lineage separator;  
-\- scope-root behavior;  
-\- target behavior;  
-\- declared \`snapshotOutputId\` reference.
+- allowed domain prefix;  
+- addressed occurrence types;  
+- valid marker strategies by level;  
+- counter reset rules;  
+- lineage separator;  
+- scope-root behavior;  
+- target behavior;  
+- declared \`snapshotOutputId\` reference.
 
 The profile may reference a bridge output id, but the bridge output contract itself belongs to the bridge outputs registry.
 
-\#\#\# Occurrence
+### Occurrence
 
 An observed structural item that can receive an address.
 
 Examples:
 
-\- folder;  
-\- file;  
-\- document heading;  
-\- paragraph block;  
-\- list item;  
-\- table;  
-\- code fence;  
-\- module;  
-\- class;  
-\- function;  
-\- export;  
-\- internal code block.
+- folder;  
+- file;  
+- document heading;  
+- paragraph block;  
+- list item;  
+- table;  
+- code fence;  
+- module;  
+- class;  
+- function;  
+- export;  
+- internal code block.
 
-\#\#\# Addressed Snapshot
+### Addressed Snapshot
 
 A neutral output containing addressed occurrences for a given scope/source/profile.
 
@@ -3053,18 +3053,18 @@ Addressed snapshots are pre-reasoning evidence.
 
 They may be consumed by Tree, NL/document tooling, code tooling, comparison tooling, reporting, or future slices, but they do not become final validation truth by themselves.
 
-\#\#\# Domain Adapter
+### Domain Adapter
 
 A profile-specific adapter that turns a domain structure into addressable occurrences.
 
 Examples:
 
-\- Tree adapter: folder/file occurrences.  
-\- NL adapter: document headings, sections, lists, tables, prose blocks, code fences.  
-\- Code adapter: modules, classes, functions, exports, internal blocks.  
-\- Comparison adapter: relationships between addressed NL and addressed code.
+- Tree adapter: folder/file occurrences.  
+- NL adapter: document headings, sections, lists, tables, prose blocks, code fences.  
+- Code adapter: modules, classes, functions, exports, internal blocks.  
+- Comparison adapter: relationships between addressed NL and addressed code.
 
-\#\#\# Bridge Output
+### Bridge Output
 
 A prepared structural-addressing output that another slice may consume through an explicit contract.
 
@@ -3075,9 +3075,9 @@ Structural Addressing provides addressed tree snapshot to Tree.
 Tree consumes addressed tree snapshot but owns placement interpretation.  
 \`\`\`
 
-\#\# Intended Registry Content
+## Intended Registry Content
 
-\#\#\# structural-addressing-marker-strategies.registry.json
+### structural-addressing-marker-strategies.registry.json
 
 Marker strategy records own marker strategy identity, status, and definition.
 
@@ -3126,7 +3126,7 @@ Intended registry content:
 }  
 \`\`\`
 
-\#\#\# structural-addressing-profiles.registry.json
+### structural-addressing-profiles.registry.json
 
 Address profile records own domain-specific address rules.
 
@@ -3204,7 +3204,7 @@ Intended registry content:
 }  
 \`\`\`
 
-\#\# Intended Registry: Structural Addressing and get-tree V0  
+## Intended Registry: Structural Addressing and get-tree V0  
 This section narrows the intended V0 registry package for Structural Addressing and \`get-tree\`.
 
 > **Status update (Dec 2026):** `get-tree` is implemented in the calculogic-validator repo as `npm run addressing:get-tree` (with `report:addressing:get-tree:validator` for captured reports).
@@ -3217,7 +3217,7 @@ Core rule:
 get-tree is a render/inspection view over the active tree-codebase Structural Addressing profile and the addressedTreeSnapshot bridge output.  
 \`\`\`
 
-\#\#\# V0 Registry Package  
+### V0 Registry Package  
 The intended V0 registry package is:  
 \`\`\`text  
 structural-addressing-marker-strategies.registry.json  
@@ -3228,7 +3228,7 @@ structural-addressing-render-views.registry.json
 
 These registries separate reusable marker identity, profile-owned address rules, machine-readable bridge outputs, and human-readable render views.
 
-\#\#\# Registry Responsibility Split  
+### Registry Responsibility Split  
 \`\`\`text  
 marker strategies registry \= how marker segments are generated  
 profiles registry \= how a domain/profile assigns deterministic addresses  
@@ -3238,7 +3238,7 @@ render views registry \= how addressed evidence may be presented for inspection
 
 This split prevents CLI, rendering, Tree adapter code, or Tree advisor code from becoming the hidden source of address rules.
 
-\#\#\# Registry Authority Map  
+### Registry Authority Map  
 Use these authority boundaries when reading or implementing the intended registry package:  
 \`\`\`text  
 structural-addressing-marker-strategies.registry.json  
@@ -3265,7 +3265,7 @@ Use renderViewId for named inspection/render views.
 Use snapshotOutputId inside profile records only as the profile's declared output id reference.  
 \`\`\`
 
-\#\#\# structural-addressing-bridge-outputs.registry.json  
+### structural-addressing-bridge-outputs.registry.json  
 Bridge output records describe named machine-readable outputs prepared by Structural Addressing for consuming slices or tools.
 
 Intended V0 registry content:  
@@ -3326,7 +3326,7 @@ whole-placement confidence
 final diagnostics  
 \`\`\`
 
-\#\#\# structural-addressing-render-views.registry.json  
+### structural-addressing-render-views.registry.json  
 Render view records describe human-facing inspection views over existing addressed evidence.
 
 Intended V0 registry content:  
@@ -3371,7 +3371,7 @@ What semantic family a filename belongs to
 What Tree should report as a finding  
 \`\`\`
 
-\#\#\# get-tree Authority Boundary  
+### get-tree Authority Boundary  
 \`get-tree\` is not a separate addressing source.
 
 \`get-tree\` may present:  
@@ -3398,7 +3398,7 @@ structural-home interpretation
 final report severity  
 \`\`\`
 
-\#\#\# V0 Non-Goals  
+### V0 Non-Goals  
 V0 does not implement full NL structural addressing.  
 V0 does not implement code-internal structural addressing.  
 V0 does not implement NL-to-code comparison.  
@@ -3408,12 +3408,12 @@ V0 does not derive Naming semantic families.
 V0 does not require the full future registry loader to exist before behavior can be aligned.  
 V0 does not treat current Tree runtime file names as final Structural Addressing registry truth.
 
-\#\#\# Implementation-Planning Guardrail  
+### Implementation-Planning Guardrail  
 The intended registries may be written before the full runtime registry loader exists.
 
 V0 implementation may temporarily centralize the \`tree-codebase\`, \`addressedTreeSnapshot\`, and \`get-tree\` shapes in code, but the code should remain registry-compatible and should not scatter those assumptions across unrelated command, rendering, adapter, or advisor logic.
 
-\#\# Target Command Implementation: get-tree V0  
+## Target Command Implementation: get-tree V0  
 This section defines the target command implementation for V0 \`get-tree\` before code is changed.
 
 Authority status:  
@@ -3430,7 +3430,7 @@ Do not describe get-tree as a validation command.
 Do not route get-tree through Tree advisor findings or Naming semantic-family derivation.  
 \`\`\`
 
-\#\#\# Command Namespace Rule  
+### Command Namespace Rule  
 \`addressing:\*\` commands prepare, inspect, or render addressed evidence.
 
 \`validate:addressing\*\` commands evaluate addressed evidence against declared contracts, profile rules, comparison rules, expected alignment rules, or validation policy.
@@ -3441,7 +3441,7 @@ get-\* commands prepare or render addressed evidence.
 validate:\* commands evaluate addressed evidence against rules.  
 \`\`\`
 
-\#\#\# Canonical V0 get-tree Commands  
+### Canonical V0 get-tree Commands  
 Canonical V0 inspection command:  
 \`\`\`bash  
 npm run addressing:get-tree \-- \--scope=validator  
@@ -3454,7 +3454,7 @@ npm run report:addressing:get-tree:validator
 
 \`get-tree\` is not named \`validate:addressing\` because V0 \`get-tree\` is an inspection/render command, not a validation command.
 
-\#\#\# NPM Argument Forwarding Rule  
+### NPM Argument Forwarding Rule  
 Commands that accept validator/addressing flags must use npm's argument-forwarding separator.
 
 Correct:  
@@ -3469,7 +3469,7 @@ npm run addressing:get-tree \--scope=validator
 
 This should follow the existing validator command convention that script flags are passed after the extra \`--\`.
 
-\#\#\# Target Package Script Shape  
+### Target Package Script Shape  
 Root package target scripts should follow the existing npm command style.
 
 Target direct script:  
@@ -3495,7 +3495,7 @@ report:addressing:get-tree:validator
 report:addressing:get-tree:system  
 \`\`\`
 
-\#\#\# get-tree V0 Concrete Address Decisions  
+### get-tree V0 Concrete Address Decisions  
 V0 \`get-tree\` should use these concrete decisions unless implementation review finds an existing runtime contract that requires a different documented choice.
 
 \`\`\`text  
@@ -3529,7 +3529,7 @@ Reason:
 Making the scope root addressable preserves root occurrence evidence and makes multi-root snapshots easier to reason about deterministically.  
 \`\`\`
 
-\#\#\# get-tree V0 Output Contract  
+### get-tree V0 Output Contract  
 V0 \`get-tree\` should produce two related outputs:  
 \`\`\`text  
 renderedTree  
@@ -3567,7 +3567,7 @@ renderedTree and addressedTreeSnapshot must be derived from the same occurrenceR
 There should not be a separate text-only walker that can drift from the machine-readable snapshot.  
 \`\`\`
 
-\#\#\# get-tree V0 Command Boundaries  
+### get-tree V0 Command Boundaries  
 \`get-tree\` may:  
 \`\`\`text  
 use scope resolution  
@@ -3592,7 +3592,7 @@ claim placement correctness
 behave as validate:addressing  
 \`\`\`
 
-\#\#\# Target and Empty Selection Behavior  
+### Target and Empty Selection Behavior  
 Target behavior should be explicit in the implementation task and tests.
 
 Preferred V0 behavior:  
@@ -3606,7 +3606,7 @@ folder target \= addressed folder occurrence plus selected descendants when sele
 
 If current suite-core target behavior already has a stricter established rule, the implementation task should preserve that current rule and document the reason.
 
-\#\#\# Target Implementation Placement  
+### Target Implementation Placement  
 Preferred V0 implementation shape:  
 \`\`\`text  
 Structural Addressing owns profile-shaped constants, registry-shaped config, or future registry loading.  
@@ -3619,7 +3619,7 @@ Avoid making \`get-tree\` a Tree advisor subcommand.
 
 Avoid scattering \`tree-codebase\`, \`addressedTreeSnapshot\`, marker strategy choices, counter reset behavior, format choices, or report prefix assumptions across unrelated files.
 
-\#\#\# Future Validation Command Namespace  
+### Future Validation Command Namespace  
 Future commands may use \`validate:\*\` when they produce findings, severities, invalid states, validation reports, or validation-style exit behavior.
 
 Possible future validation commands:  
@@ -3651,7 +3651,7 @@ Keep \`get-tree\` separate from those validation commands:
 npm run report:addressing:get-tree:validator  
 \`\`\`
 
-\#\#\# Future Inspection Command Namespace  
+### Future Inspection Command Namespace  
 Future inspection/evidence-preparation commands should remain under \`addressing:\*\` unless they become validation passes.
 
 Possible future inspection commands:  
@@ -3672,10 +3672,10 @@ addressing:compare-nl-code \= prepare comparison evidence between addressed NL a
 
 If a future command evaluates correctness instead of preparing evidence, move it to the \`validate:addressing\*\` namespace.
 
-\#\# Target Implementation Details: Addressing Slice V0  
+## Target Implementation Details: Addressing Slice V0  
 This section records the implementation details that should be settled before coding the V0 Structural Addressing / \`get-tree\` slice.
 
-\#\#\# Non-Validation CLI Path  
+### Non-Validation CLI Path  
 \`get-tree\` should share command conventions with validator scripts, but it should not become a validator runner command.
 
 Target rule:  
@@ -3694,7 +3694,7 @@ or a suite-core inspection-command helper if reuse pressure justifies it.
 
 The helper should exist to share CLI convention, not to turn addressing inspection commands into validator runs.
 
-\#\#\# Supported V0 Flags  
+### Supported V0 Flags  
 Supported V0 \`get-tree\` flags:  
 \`\`\`text  
 \--scope=\<scope\>  
@@ -3724,7 +3724,7 @@ Reason:
 get-tree is an inspection/evidence-preparation command for V0.  
 \`\`\`
 
-\#\#\# Format Behavior  
+### Format Behavior  
 V0 \`--format\` behavior should be deterministic:  
 \`\`\`text  
 \--format=text \= human-readable renderedTree on stdout  
@@ -3744,7 +3744,7 @@ text
 
 Invalid format values should produce a usage/error result with nonzero exit.
 
-\#\#\# NPM Forwarding Guard Support  
+### NPM Forwarding Guard Support  
 Because \`get-tree\` accepts \`--format\`, the npm argument-forwarding guard should recognize \`format\` as a supported flag for this command.
 
 The guard should catch the same class of mistake as existing validator scripts:  
@@ -3759,7 +3759,7 @@ npm run addressing:get-tree \-- \--format=json
 
 V0 implementation should update or extend guard support so command-specific flags beyond \`scope\`, \`target\`, \`config\`, \`strict\`, and \`validators\` can be detected without broadening unrelated validator command behavior.
 
-\#\#\# Root Script vs Package Binary  
+### Root Script vs Package Binary  
 V0 should start as root npm scripts, not a package-level binary, unless implementation review finds a clear immediate need for external package-style invocation.
 
 Target root scripts:  
@@ -3775,7 +3775,7 @@ calculogic-get-tree
 
 Do not add a package bin in V0 just to mirror validator binaries.
 
-\#\#\# Report Capture Compatibility  
+### Report Capture Compatibility  
 \`get-tree\` does not need to produce a validator-style report in order to be captured.
 
 The report-capture wrapper can capture any stdout/stderr output from the wrapped command.
@@ -3790,7 +3790,7 @@ Report prefix convention:
 addressing-get-tree-validator  
 \`\`\`
 
-\#\#\# Preferred File Layout  
+### Preferred File Layout  
 Preferred V0 structural-addressing file layout:  
 \`\`\`text  
 calculogic-validator/structural-addressing/  
@@ -3811,7 +3811,7 @@ The root script may delegate into the Structural Addressing slice.
 
 This keeps repo-root npm workflow conventions aligned with current validator scripts while keeping the addressing implementation out of Tree advisor ownership.
 
-\#\#\# Implementation Reuse Rules  
+### Implementation Reuse Rules  
 Reuse these existing behaviors where applicable:  
 \`\`\`text  
 repository root resolution  
@@ -3825,7 +3825,7 @@ report-capture wrapper convention
 
 Do not reimplement these behaviors independently unless the existing helper is validator-runner-specific and would incorrectly route get-tree into validation semantics.
 
-\#\#\# Required V0 Test Coverage  
+### Required V0 Test Coverage  
 The implementation task should include tests for:  
 \`\`\`text  
 valid \--scope  
@@ -3857,7 +3857,7 @@ Testing rule:
 Tests should prove get-tree is deterministic inspection/evidence preparation, not validation.  
 \`\`\`
 
-\#\#\# Implementation Anti-Drift Rule  
+### Implementation Anti-Drift Rule  
 The main implementation risk is accidentally making get-tree either:  
 \`\`\`text  
 1\. a Tree advisor subcommand, or  
@@ -3870,9 +3870,9 @@ Guardrail:
 get-tree needs a non-validation CLI path that shares conventions with validator commands without becoming a validator command.  
 \`\`\`
 
-\#\# Address Profile Rules
+## Address Profile Rules
 
-\#\#\# Tree-Codebase Profile
+### Tree-Codebase Profile
 
 Tree-codebase addressing is the simplest initial profile.
 
@@ -3901,21 +3901,21 @@ codebase tree scope → first folder → first file
 
 This is structural evidence only. Tree still owns folder-kind interpretation, structural-home interpretation, semantic-home interpretation, placement evidence, and whole-placement confidence.
 
-\#\#\# NL-Document Profile
+### NL-Document Profile
 
 NL-document addressing addresses internal natural-language/document structure.
 
 It may address:
 
-\- document root;  
-\- headings;  
-\- numbered sections;  
-\- paragraphs;  
-\- list groups;  
-\- list items;  
-\- tables;  
-\- figures;  
-\- code fences.
+- document root;  
+- headings;  
+- numbered sections;  
+- paragraphs;  
+- list groups;  
+- list items;  
+- tables;  
+- figures;  
+- code fences.
 
 NL-document addressing may use additional marker strategies beyond the tree-codebase profile.
 
@@ -3938,27 +3938,27 @@ Appendix A
 
 NL-document addressing should preserve deterministic order and nesting without claiming that matching address shape means semantic correctness.
 
-\#\#\# Code-File Profile
+### Code-File Profile
 
 Code-file addressing addresses internal structure inside a code file.
 
 It may address:
 
-\- module root;  
-\- imports;  
-\- exports;  
-\- classes;  
-\- functions;  
-\- methods;  
-\- object sections;  
-\- internal blocks;  
-\- generated sections.
+- module root;  
+- imports;  
+- exports;  
+- classes;  
+- functions;  
+- methods;  
+- object sections;  
+- internal blocks;  
+- generated sections.
 
 Code-file addressing may require language-specific or language-light adapters later.
 
 V0 may remain language-light if full code parsing is not yet justified.
 
-\#\#\# NL-to-Code Comparison Profile
+### NL-to-Code Comparison Profile
 
 NL-to-code comparison consumes addressed NL snapshots and addressed code snapshots.
 
@@ -3966,18 +3966,18 @@ It prepares comparison evidence between natural-language instructions/specificat
 
 It may compare by:
 
-\- shared semantic or source namespace;  
-\- matching document/code subject;  
-\- role lane when available from filenames;  
-\- structural address;  
-\- explicit comparison rules;  
-\- future bridge metadata if implemented.
+- shared semantic or source namespace;  
+- matching document/code subject;  
+- role lane when available from filenames;  
+- structural address;  
+- explicit comparison rules;  
+- future bridge metadata if implemented.
 
 NL-to-code comparison evidence does not prove implementation correctness by itself.
 
 It should be treated as prepared comparison evidence for later diagnostics, reports, or developer review.
 
-\#\# Role Handling Rule
+## Role Handling Rule
 
 Roles may participate in platform export planning, exported filename generation, expected file ordering, Naming validation, and NL-to-code comparison.
 
@@ -4007,17 +4007,17 @@ Filename and Naming metadata identify semantic name and dominant role.
 Tree/Naming/Reporting interpretation decides what that position means.  
 \`\`\`
 
-\#\# Platform Export Compatibility Guardrail
+## Platform Export Compatibility Guardrail
 
 The validator should remain compatible with future platform-exported code without depending on platform engine internals.
 
 If a future platform engine exports code, that export should normalize platform-side structure into validator-compatible codebase artifacts such as:
 
-\- canonical filenames;  
-\- dominant role suffixes;  
-\- expected folder/file layout;  
-\- validator-supported structural-address profiles;  
-\- ordinary scope and target behavior.
+- canonical filenames;  
+- dominant role suffixes;  
+- expected folder/file layout;  
+- validator-supported structural-address profiles;  
+- ordinary scope and target behavior.
 
 The validator should not require platform IR, engine runtime state, or platform-only export data in order to validate exported code.
 
@@ -4025,7 +4025,7 @@ The purpose of this guardrail is to avoid designing validator structural-address
 
 The reverse direction, where future platform tooling may import existing code into a platform interface, is only a deferred compatibility consideration. It is not part of the current validator planning target.
 
-\#\# Relationships
+## Relationships
 
 Structural Addressing may provide outputs to other slices.
 
@@ -4064,22 +4064,22 @@ structural-addressing → nl-code-compare
 structural-addressing → reporting  
 \`\`\`
 
-\#\# Perspective Views  
+## Perspective Views  
 Structural Addressing perspective views may include:  
-\- address profiles by domain prefix;  
-\- marker strategies by profile;  
-\- occurrence types by profile;  
-\- bridge outputs by consuming slice;  
-\- render views by input bridge output;  
-\- addressed snapshots by source namespace;  
-\- structural-address evidence by target/scope;  
-\- NL/code comparison pairs by semantic namespace;  
-\- profile compatibility notes;  
-\- generated address trace views.
+- address profiles by domain prefix;  
+- marker strategies by profile;  
+- occurrence types by profile;  
+- bridge outputs by consuming slice;  
+- render views by input bridge output;  
+- addressed snapshots by source namespace;  
+- structural-address evidence by target/scope;  
+- NL/code comparison pairs by semantic namespace;  
+- profile compatibility notes;  
+- generated address trace views.
 
 Generated structural-addressing views must remain traceable to their profile registry, source adapter, observed evidence, bridge output contract, and any relationship record that declares producer/consumer linkage.
 
-\#\# Current vs Target Name Alignment  
+## Current vs Target Name Alignment  
 Current runtime names and target registry names are related, but they are not the same authority status.
 
 Current runtime:  
@@ -4107,27 +4107,27 @@ Current runtime evidence supports the direction.
 It does not prove that tree-codebase, addressedTreeSnapshot, or get-tree currently exist as runtime surfaces.  
 \`\`\`
 
-\#\# Runtime Normalization
+## Runtime Normalization
 
 Runtime Structural Addressing may normalize registry-backed profiles into lookup-ready maps.
 
 Possible normalized views:
 
-\- domain prefix to profile;  
-\- profile to marker strategy by level;  
-\- profile to occurrence type policy;  
-\- profile to snapshot output id;  
-\- profileId to snapshotOutputId;  
-\- bridgeOutputId to bridge output contract;  
-\- renderViewId to inputBridgeOutputId;  
-\- source namespace to addressed snapshot;  
-\- addressed snapshot to consuming slice.
+- domain prefix to profile;  
+- profile to marker strategy by level;  
+- profile to occurrence type policy;  
+- profile to snapshot output id;  
+- profileId to snapshotOutputId;  
+- bridgeOutputId to bridge output contract;  
+- renderViewId to inputBridgeOutputId;  
+- source namespace to addressed snapshot;  
+- addressed snapshot to consuming slice.
 
 Runtime normalization does not create new addressing meaning by itself.
 
 Registry profiles define the address policy. Adapters produce observed addressed evidence. Consuming slices interpret that evidence under their own ownership rules.
 
-\#\# Current Runtime Alignment
+## Current Runtime Alignment
 
 Current runtime implementation already contains the first Tree-owned structural-addressing path.
 
@@ -4157,18 +4157,18 @@ The current Tree structural-address snapshot wraps or reuses that occurrence evi
 
 Current implementation is Tree-first, but the living model should not treat all structural addressing as Tree-owned. Tree is the first concrete consumer/adapter of the broader Structural Addressing slice/layer.
 
-\#\# Active V0 Target: Tree-Codebase Address Preparation  
+## Active V0 Target: Tree-Codebase Address Preparation  
 This is the first active target shape for Structural Addressing planning, not a current standalone runtime surface.
 
 It exists to prepare deterministic addressed tree evidence for a selected validator scope or target.
 
 This target supports two related outputs:  
-\- a human-readable \`get-tree\` rendered tree view;  
-\- a machine-readable \`addressedTreeSnapshot\` bridge output that Tree may consume.
+- a human-readable \`get-tree\` rendered tree view;  
+- a machine-readable \`addressedTreeSnapshot\` bridge output that Tree may consume.
 
 \`get-tree\` should be understood as an inspection/addressing view over prepared tree evidence. It is not a Tree validation command by itself.
 
-\#\#\# Registry-Backed Inputs  
+### Registry-Backed Inputs  
 V0 tree-codebase address preparation should use the registry model already defined in this section.
 
 Relevant intended registry inputs:  
@@ -4197,7 +4197,7 @@ status \= active
 
 The purpose of using registry-backed profile data is to avoid scattering these addressing assumptions through CLI, rendering, adapter, or Tree advisor code.
 
-\#\#\# Rendered Tree View  
+### Rendered Tree View  
 The rendered tree view is the human-readable inspection artifact.
 
 It should look like an addressed tree/listing view, where folder and file markers come from the active \`tree-codebase\` profile.
@@ -4223,15 +4223,15 @@ They should be derivable from the same occurrence evidence used to prepare the a
 
 Rendered comments may explain known folder purpose, but they should not become placement findings or policy truth by themselves.
 
-\#\#\# addressedTreeSnapshot Bridge Output  
+### addressedTreeSnapshot Bridge Output  
 The \`addressedTreeSnapshot\` is the machine-readable companion output.
 
 It should preserve enough neutral evidence to:  
-\- reconstruct the rendered tree view;  
-\- trace each occurrence back to a repository path;  
-\- preserve deterministic ordering;  
-\- preserve parent/child containment;  
-\- let Tree reason over placement later without re-owning address assignment.
+- reconstruct the rendered tree view;  
+- trace each occurrence back to a repository path;  
+- preserve deterministic ordering;  
+- preserve parent/child containment;  
+- let Tree reason over placement later without re-owning address assignment.
 
 Minimum snapshot evidence should include:  
 \`\`\`text  
@@ -4260,7 +4260,7 @@ orderIndex
 
 The exact serialized shape can be finalized during implementation, but the ownership boundary should remain stable: Structural Addressing prepares addressed occurrence evidence; Tree interprets that evidence.
 
-\#\#\# Relationship to Tree  
+### Relationship to Tree  
 Target relationship shape:  
 Structural Addressing provides \`addressedTreeSnapshot\`.  
 Tree consumes \`addressedTreeSnapshot\`.
@@ -4287,7 +4287,7 @@ Tree advisor findings
 final Tree diagnostics  
 \`\`\`
 
-\#\#\# Current Runtime Alignment  
+### Current Runtime Alignment  
 The current runtime already has pieces of this flow.
 
 Current implementation anchors:  
@@ -4301,7 +4301,7 @@ calculogic-validator/tree/src/tree-structure-advisor.wiring.mjs
 The living target is not to invent an unrelated \`get-tree\` system.  
 The living target is to align the current occurrence/snapshot path with the intended registry-backed tree-codebase address preparation model.
 
-\#\# Current Tree Runtime File Awareness / Transitional Inventory
+## Current Tree Runtime File Awareness / Transitional Inventory
 
 The current repo already contains Tree-owned runtime files and registry files that partially express the first tree-codebase addressing path.
 
@@ -4366,73 +4366,73 @@ They do not automatically define target registry truth.
 The living document should use them to plan migration, extraction, registry coverage, and runtime alignment.  
 \`\`\`
 
-\#\# Prose That Should Become Registry Data
+## Prose That Should Become Registry Data
 
 Base registry data represented above:  
-\- structural-addressing marker strategies are represented in \`structural-addressing-marker-strategies.registry.json\`.  
-\- structural-addressing profiles are represented in \`structural-addressing-profiles.registry.json\`.  
-\- domain prefixes, occurrence type policy, counter reset policy, lineage separator policy, snapshot output ids, and planned profile statuses are represented as fields inside \`structural-addressing-profiles.registry.json\`.  
-\- bridge output contracts are represented in \`structural-addressing-bridge-outputs.registry.json\`.  
-\- relationship records may reference \`bridgeOutputId\` values to express producer/consumer relationships.  
-\- render view records are represented in \`structural-addressing-render-views.registry.json\`.
+- structural-addressing marker strategies are represented in \`structural-addressing-marker-strategies.registry.json\`.  
+- structural-addressing profiles are represented in \`structural-addressing-profiles.registry.json\`.  
+- domain prefixes, occurrence type policy, counter reset policy, lineage separator policy, snapshot output ids, and planned profile statuses are represented as fields inside \`structural-addressing-profiles.registry.json\`.  
+- bridge output contracts are represented in \`structural-addressing-bridge-outputs.registry.json\`.  
+- relationship records may reference \`bridgeOutputId\` values to express producer/consumer relationships.  
+- render view records are represented in \`structural-addressing-render-views.registry.json\`.
 
 Remaining registry-hardening notes:  
-\- profile compatibility notes may stay as perspective/reporting metadata until they need a dedicated profile field or registry.  
-\- separate registries for domain prefixes, occurrence types, reset policies, or separators should only be extracted if reuse or validation pressure makes profile fields insufficient.  
-\- additional bridge-output subregistries should only be extracted if \`structural-addressing-bridge-outputs.registry.json\` becomes too broad.
+- profile compatibility notes may stay as perspective/reporting metadata until they need a dedicated profile field or registry.  
+- separate registries for domain prefixes, occurrence types, reset policies, or separators should only be extracted if reuse or validation pressure makes profile fields insufficient.  
+- additional bridge-output subregistries should only be extracted if \`structural-addressing-bridge-outputs.registry.json\` becomes too broad.
 
-\#\# Prose That Should Become Code
+## Prose That Should Become Code
 
-\- load structural-addressing profiles  
-\- validate marker strategies  
-\- validate profile occurrence types  
-\- normalize profiles into runtime lookup maps  
-\- prepare addressed tree snapshot  
-\- prepare addressed NL/document snapshot  
-\- prepare addressed code-file snapshot  
-\- compare addressed NL and addressed code snapshots  
-\- validate that bridge outputs match declared contracts  
-\- prevent consuming slices from redefining structural-addressing rules  
-\- preserve typed target descriptors for address preparation  
-\- ensure occurrence snapshot and structural-address snapshot metadata stay consistent  
-\- support deterministic empty targeted runs when target exists but produces no selected in-scope paths
+- load structural-addressing profiles  
+- validate marker strategies  
+- validate profile occurrence types  
+- normalize profiles into runtime lookup maps  
+- prepare addressed tree snapshot  
+- prepare addressed NL/document snapshot  
+- prepare addressed code-file snapshot  
+- compare addressed NL and addressed code snapshots  
+- validate that bridge outputs match declared contracts  
+- prevent consuming slices from redefining structural-addressing rules  
+- preserve typed target descriptors for address preparation  
+- ensure occurrence snapshot and structural-address snapshot metadata stay consistent  
+- support deterministic empty targeted runs when target exists but produces no selected in-scope paths
 
-\#\# Prose That Should Stay Documentation
+## Prose That Should Stay Documentation
 
-\- why structural addressing is broader than Tree  
-\- why address profiles are profile-relative  
-\- why the same marker shape may mean different things in different domains  
-\- why structural addresses are pre-reasoning evidence  
-\- why roles usually belong in filenames/metadata rather than address path segments  
-\- why future platform export compatibility is a guardrail, not an engine dependency  
-\- why importing code into a future platform interface is deferred
+- why structural addressing is broader than Tree  
+- why address profiles are profile-relative  
+- why the same marker shape may mean different things in different domains  
+- why structural addresses are pre-reasoning evidence  
+- why roles usually belong in filenames/metadata rather than address path segments  
+- why future platform export compatibility is a guardrail, not an engine dependency  
+- why importing code into a future platform interface is deferred
 
-\#\# Does Not Own
+## Does Not Own
 
 Structural Addressing does not own:
 
-\- Tree placement reasoning;  
-\- Tree folder-kind classification;  
-\- Tree structural-home interpretation;  
-\- Tree semantic-home derivation;  
-\- whole-placement confidence;  
-\- Naming semantic-name parsing;  
-\- Naming semantic-family derivation;  
-\- Role identity;  
-\- Category identity;  
-\- Surface identity;  
-\- Agnostic-Core Meaning identity;  
-\- final validation findings;  
-\- final report severity;  
-\- platform engine internals;  
-\- future platform IR;  
-\- platform import/export runtime behavior.
+- Tree placement reasoning;  
+- Tree folder-kind classification;  
+- Tree structural-home interpretation;  
+- Tree semantic-home derivation;  
+- whole-placement confidence;  
+- Naming semantic-name parsing;  
+- Naming semantic-family derivation;  
+- Role identity;  
+- Category identity;  
+- Surface identity;  
+- Agnostic-Core Meaning identity;  
+- final validation findings;  
+- final report severity;  
+- platform engine internals;  
+- future platform IR;  
+- platform import/export runtime behavior.
 
 Structural Addressing prepares deterministic addressed evidence.
 
 Consuming slices decide how to interpret that evidence within their own boundaries.
 
-\#\# Future / Deferred Notes
+## Future / Deferred Notes
 
 Future candidate commands:
 
@@ -4458,89 +4458,89 @@ Future platform export compatibility should remain a guardrail only until the pl
 
 Future import from code into a platform interface is deferred. The validator should avoid blocking that possibility, but it should not design or require import behavior now.
 
-\#\# Cross-Profile Structural Addressing and Downstream Reasoning — Planning Clarification
+## Cross-Profile Structural Addressing and Downstream Reasoning — Planning Clarification
 
-\*\*Status:\*\* Architectural planning clarification (October 2026; ordering and CCPP points reconciled November 2026). These concepts describe intended relationships and future development directions, not runtime authority or commitments to implementation. Consult current repository specifications, tests and source code for actual capabilities. \`tree-codebase\` is the implemented address profile in the reviewed baseline. The Informative \`doc/ValidatorSpecs/cross-cutting/structural-addressing-intent-and-reconciliation.note.md\` expands the shared-foundation and declared-versus-observed positional-evidence framing without replacing the governing shared contract.
+**Status:** Architectural planning clarification (October 2026; ordering and CCPP points reconciled November 2026). These concepts describe intended relationships and future development directions, not runtime authority or commitments to implementation. Consult current repository specifications, tests and source code for actual capabilities. \`tree-codebase\` is the implemented address profile in the reviewed baseline. The Informative \`doc/ValidatorSpecs/cross-cutting/structural-addressing-intent-and-reconciliation.note.md\` expands the shared-foundation and declared-versus-observed positional-evidence framing without replacing the governing shared contract.
 
 Within this section:  
-\- \*\*Established intent:\*\* a decided part of the conceptual model.  
-\- \*\*Proposed:\*\* a likely approach that is not yet decided.  
-\- \*\*Deferred:\*\* a decision that must not be made silently during unrelated work.
+- **Established intent:** a decided part of the conceptual model.  
+- **Proposed:** a likely approach that is not yet decided.  
+- **Deferred:** a decision that must not be made silently during unrelated work.
 
-\#\#\# 1\. Foundations and interpreting slices (established intent)  
-\- Naming, Structural Addressing and Tree prepare evidence. Later slices reason from that evidence; the foundations do not absorb those slices' responsibilities.  
-\- Structural Addressing establishes location, order, containment and structural correspondence. It never decides what an occurrence means, whether its placement is correct, or whether two occurrences express the same thing.  
-\- Tree owns repository-structure interpretation.  
-\- Lexical Coherence owns in-file linguistic interpretation.  
-  \- It can independently interpret terminology and linguistic relationships within addressed file contents: identifiers, comments, and stated responsibilities.  
-  \- Naming may supply filename- and folder-related semantic evidence through an explicit bridge, to refine or contextualize Lexical findings.  
-  \- Naming does not perform in-file interpretation, and Lexical Coherence does not duplicate Naming's filename reasoning.  
-\- A shared Linguistic Foundation (§4.6) remains an exploratory direction. It could give Naming, Lexical Coherence and Narrative common linguistic identities, while each slice keeps its own interpretation.
+### 1\. Foundations and interpreting slices (established intent)  
+- Naming, Structural Addressing and Tree prepare evidence. Later slices reason from that evidence; the foundations do not absorb those slices' responsibilities.  
+- Structural Addressing establishes location, order, containment and structural correspondence. It never decides what an occurrence means, whether its placement is correct, or whether two occurrences express the same thing.  
+- Tree owns repository-structure interpretation.  
+- Lexical Coherence owns in-file linguistic interpretation.  
+  - It can independently interpret terminology and linguistic relationships within addressed file contents: identifiers, comments, and stated responsibilities.  
+  - Naming may supply filename- and folder-related semantic evidence through an explicit bridge, to refine or contextualize Lexical findings.  
+  - Naming does not perform in-file interpretation, and Lexical Coherence does not duplicate Naming's filename reasoning.  
+- A shared Linguistic Foundation (§4.6) remains an exploratory direction. It could give Naming, Lexical Coherence and Narrative common linguistic identities, while each slice keeps its own interpretation.
 
 > **Status update (Dec 2026):** the Linguistic Foundation is no longer only exploratory. Its runtime and the `english` profile are current in the calculogic-validator repo since #148, and #150 added the Naming bridge. The repo's `doc/ValidatorSpecs/linguistic-foundation-shared-contract.spec.md` is the authority for what is implemented.
 
 
-\#\#\# 2\. Profiles and namespaces (established intent)  
-\- One shared address foundation serves several profiles, and each profile states what its addresses mean:  
-  \- \`tree-codebase\`: folders and files.  
-  \- code-file (proposed): occurrences inside a source file, such as top-level declarations, Containers, arbitrarily nested Subcontainers and Atomic Components, at explicitly defined granularity.  
-  \- NL-document (proposed): the structure of a documentation file and its occurrences.  
-\- Code and NL addresses are intended to use distinct domain/source namespaces even where positional coordinates match. The in-file declared-marker corpus investigation found no demonstrated collision requiring a new namespace slice. Serialized cross-domain representation (shared contract D3) remains deferred until a consumer needs to store or print cross-domain addresses; present evidence does not justify namespace implementation work.  
-\- Language adapters supply structure. Structural Addressing produces neutral coordinates from it.  
-\- Comparing NL with code is a comparison capability that consumes two profiles. Whether it also needs its own comparison profile or configuration is deferred.
+### 2\. Profiles and namespaces (established intent)  
+- One shared address foundation serves several profiles, and each profile states what its addresses mean:  
+  - \`tree-codebase\`: folders and files.  
+  - code-file (proposed): occurrences inside a source file, such as top-level declarations, Containers, arbitrarily nested Subcontainers and Atomic Components, at explicitly defined granularity.  
+  - NL-document (proposed): the structure of a documentation file and its occurrences.  
+- Code and NL addresses are intended to use distinct domain/source namespaces even where positional coordinates match. The in-file declared-marker corpus investigation found no demonstrated collision requiring a new namespace slice. Serialized cross-domain representation (shared contract D3) remains deferred until a consumer needs to store or print cross-domain addresses; present evidence does not justify namespace implementation work.  
+- Language adapters supply structure. Structural Addressing produces neutral coordinates from it.  
+- Comparing NL with code is a comparison capability that consumes two profiles. Whether it also needs its own comparison profile or configuration is deferred.
 
-\#\#\# 3\. Ordering, counting and markers
+### 3\. Ordering, counting and markers
 
 Three separate concepts, each owned by the profile (established intent):
 
-\| Concept \| Responsibility \|  
-\|---\|---\|  
-\| Ordering authority \| Determines the sequence of sibling occurrences \|  
-\| Counting rule \| Determines how ordinal positions are assigned within the hierarchy \|  
-\| Marker strategy \| Encodes those positions into the address grammar \|
+| Concept | Responsibility |  
+|---|---|  
+| Ordering authority | Determines the sequence of sibling occurrences |  
+| Counting rule | Determines how ordinal positions are assigned within the hierarchy |  
+| Marker strategy | Encodes those positions into the address grammar |
 
-\- Ordering authority differs by profile, and is more than a sort function (established intent):  
-  \- \`tree-codebase\`: intended deterministic name ordering, but the implemented unpinned \`localeCompare\` is environment-dependent; Lithuanian default locale changed generated addresses, deviating from shared contract §6.1. Ordering authority and compatibility/versioning are undecided. Code-unit order, fixed-locale collation, and fixed-locale collation with a code-unit tiebreaker remain candidates. Policy should be decided before accepting \#128's implementation plan, without assuming its implementation must land first. As implemented at the time of writing, folders and files are counted separately (folders \`A, B, …\`, files \`1, 2, …\`).  
+- Ordering authority differs by profile, and is more than a sort function (established intent):  
+  - \`tree-codebase\`: intended deterministic name ordering, but the implemented unpinned \`localeCompare\` is environment-dependent; Lithuanian default locale changed generated addresses, deviating from shared contract §6.1. Ordering authority and compatibility/versioning are undecided. Code-unit order, fixed-locale collation, and fixed-locale collation with a code-unit tiebreaker remain candidates. Policy should be decided before accepting \#128's implementation plan, without assuming its implementation must land first. As implemented at the time of writing, folders and files are counted separately (folders \`A, B, …\`, files \`1, 2, …\`).  
 
 > **Status update (Dec 2026):** this ordering question is settled. C1 (calculogic-validator #190) pins `tree-codebase` ordering to UTF-16 code-unit order (name, then occurrence type, then path) and emits `tree-codebase@1`. The `localeCompare` behavior above is now historical. See `doc/ValidatorSpecs/structural-addressing-shared-contract.spec.md` in that repo.
 
-  \- code-file: must preserve the meaningful order and nesting of occurrences within a file. The order of statements and blocks carries meaning.  
-  \- NL-document: declared document order.  
-  \- Builder (future): the canonical authored sequence.  
-\- \*\*Proposed:\*\* for code-file, a shared counter across siblings of every occurrence type, which preserves source order in the address itself.  
-\- \*\*Established intent:\*\* canonical sibling position and occurrence type should be available as explicit evidence, not inferred by decoding a rendered marker. \*\*Current implementation:\*\* \`occurrenceType\` and snapshot-wide \`orderIndex\` are recorded, but an explicit sibling-ordinal field is not yet present. In complete addressed snapshots with parent/type/order evidence, same-type and all-sibling ordinals can be reconstructed without decoding \`displayMarker\`; filtered views may lack that evidence (shared contract §4.3). The proposed explicit sibling-ordinal field and its adoption remain deferred.  
-\- \*\*Established intent:\*\* a marker change can be display formatting only, or it can change an address's canonical serialized identity. A change of the second kind invalidates existing addresses and is a versioned change, never presentation.  
-\- \*\*Deferred:\*\*  
-  \- the code-file marker grammar;  
-  \- the meaning of lowercase segments;  
-  \- the numbering policy within files;  
-  \- serialization rules.
+  - code-file: must preserve the meaningful order and nesting of occurrences within a file. The order of statements and blocks carries meaning.  
+  - NL-document: declared document order.  
+  - Builder (future): the canonical authored sequence.  
+- **Proposed:** for code-file, a shared counter across siblings of every occurrence type, which preserves source order in the address itself.  
+- **Established intent:** canonical sibling position and occurrence type should be available as explicit evidence, not inferred by decoding a rendered marker. **Current implementation:** \`occurrenceType\` and snapshot-wide \`orderIndex\` are recorded, but an explicit sibling-ordinal field is not yet present. In complete addressed snapshots with parent/type/order evidence, same-type and all-sibling ordinals can be reconstructed without decoding \`displayMarker\`; filtered views may lack that evidence (shared contract §4.3). The proposed explicit sibling-ordinal field and its adoption remain deferred.  
+- **Established intent:** a marker change can be display formatting only, or it can change an address's canonical serialized identity. A change of the second kind invalidates existing addresses and is a versioned change, never presentation.  
+- **Deferred:**  
+  - the code-file marker grammar;  
+  - the meaning of lowercase segments;  
+  - the numbering policy within files;  
+  - serialization rules.
 
-\#\#\# 4\. Kinds of identity and relationship (established intent)
+### 4\. Kinds of identity and relationship (established intent)
 
 These are related but never interchangeable:  
-\- \*\*Structural position:\*\* where an occurrence is in one addressed snapshot. It changes when the occurrence moves.  
-\- \*\*Persistent identity:\*\* what an occurrence is across edits, where the domain has such a key: for example a repository-relative path, a Builder entity ID, or a doc-engine \`contentId\`/\`anchorId\`.  
-\- \*\*Snapshot identity:\*\* which addressed snapshot a position belongs to. What counts as "the same snapshot" (scope, profile, source, membership) needs a contract before any mechanism, such as a content digest, is chosen. Deferred.  
-\- \*\*Configuration relationships:\*\* these connect encapsulations across files. Matching structural addresses alone do not establish them. Container 1 in one file and Container 1 in another may belong to the same Configuration, but that needs an explicit relationship or identity mechanism. This differs from the NL↔Code comparison, where matching addresses are deliberately used to \*investigate\* correspondence.
+- **Structural position:** where an occurrence is in one addressed snapshot. It changes when the occurrence moves.  
+- **Persistent identity:** what an occurrence is across edits, where the domain has such a key: for example a repository-relative path, a Builder entity ID, or a doc-engine \`contentId\`/\`anchorId\`.  
+- **Snapshot identity:** which addressed snapshot a position belongs to. What counts as "the same snapshot" (scope, profile, source, membership) needs a contract before any mechanism, such as a content digest, is chosen. Deferred.  
+- **Configuration relationships:** these connect encapsulations across files. Matching structural addresses alone do not establish them. Container 1 in one file and Container 1 in another may belong to the same Configuration, but that needs an explicit relationship or identity mechanism. This differs from the NL↔Code comparison, where matching addresses are deliberately used to \*investigate\* correspondence.
 
-\#\#\# 5\. Comparing NL and code (established intent)
+### 5\. Comparing NL and code (established intent)
 
 Four separate checks, each attributable to its owner:  
-\- \*\*Positional alignment:\*\* two occurrences have matching structural coordinates. Owned by Structural Addressing.  
-\- \*\*Correspondence:\*\* evidence establishes that the two occurrences represent related constructs. Owned by the comparison capability, using evidence from the owning slices.  
-\- \*\*Ordering coherence:\*\* corresponding constructs appear in the required sequence. Owned by the comparison capability.  
-\- \*\*Lexical coherence:\*\* their terminology and stated responsibilities agree under the applicable rules. Owned by Lexical Coherence.
+- **Positional alignment:** two occurrences have matching structural coordinates. Owned by Structural Addressing.  
+- **Correspondence:** evidence establishes that the two occurrences represent related constructs. Owned by the comparison capability, using evidence from the owning slices.  
+- **Ordering coherence:** corresponding constructs appear in the required sequence. Owned by the comparison capability.  
+- **Lexical coherence:** their terminology and stated responsibilities agree under the applicable rules. Owned by Lexical Coherence.
 
 Matching source and documentation order is evaluated under the applicable correspondence and ordering contract; not every documentation section or code occurrence requires a one-to-one counterpart.
 
 Matching addresses do not establish matching identities. Example:  
-\- Code: \`…a.1\` "Validate registry", then \`…a.2\` "Generate report".  
-\- Documentation: \`…a.1\` "Generate report", then \`…a.2\` "Validate registry".
+- Code: \`…a.1\` "Validate registry", then \`…a.2\` "Generate report".  
+- Documentation: \`…a.1\` "Generate report", then \`…a.2\` "Validate registry".
 
 The positions align but the order is reversed. That is exactly what the comparison should report.
 
-\#\#\# 6\. Illustrative examples (exploratory direction)
+### 6\. Illustrative examples (exploratory direction)
 
 \`\`\`text  
 naming-projection.logic.md:NL:A.B.1.a.a.a.1  
@@ -4549,7 +4549,7 @@ naming-projection.logic.mjs:C:A.B.1.a.a.a.1
 
 These illustrate continuous structural addressing from a repository occurrence into a file's nested contents, with corresponding coordinates under distinct namespaces. Lowercase markers for internal encapsulations are a candidate. They are illustrative, not a finalized grammar. The exact syntax, the meaning of each segment, and how addresses are embedded in or referenced from files are deferred.
 
-\#\#\# 7\. Existing conventions
+### 7\. Existing conventions
 
 The CCPP provenance markers (for example \`\[5.2.7\] cfg-name · Primitive · "…"\`) already identify numbered NL sections by position and are used in the repositories. These are many-to-one references to NL-section targets, not unique addresses assigned to code occurrences or generated \`tree-codebase\` addresses. Concern sections 3–8 use the leading digit as a concern index, but §2 Configuration Contracts is not a concern index. CCPP §3.3.1 (Informative clarification) distinguishes the NL-section reference, hierarchical type (Container/Subcontainer/Primitive), concern, semantic role or category, and catalog identity as separate dimensions. Some observed legacy annotations place role or concern labels in the hierarchical-type field; no normalization or conformance decision is implied. Catalog vocabulary and ownership remain unresolved. Mapping these existing markers to future Structural Addressing profiles remains deferred; using a marker today does not adopt it as the \`nl-document\` grammar.
 
@@ -7666,11 +7666,11 @@ Additions to add to draft:
 
 You can drop this straight into the draft as a new section (or append to 9/12/17).
 
-\*\*\*
+***
 
-\#\#\# Lexical sub-signals within one slice
+### Lexical sub-signals within one slice
 
-The lexical coherence slice is a \*\*single slice\*\* with multiple specialized signal classes (finding families) inside it, not a set of separate “sub-slices.”
+The lexical coherence slice is a **single slice** with multiple specialized signal classes (finding families) inside it, not a set of separate “sub-slices.”
 
 All lexical coherence findings answer the same core question:
 
@@ -7678,103 +7678,103 @@ All lexical coherence findings answer the same core question:
 
 Within that one slice, different finding families focus on different cross-cutting themes:
 
-\- Generic bucket vocabulary and helper drift  
-\- Determinism and ordering language coherence  
-\- Family-aligned vs family-misaligned vocabulary  
-\- Catch‑all comments and ownership blur
+- Generic bucket vocabulary and helper drift  
+- Determinism and ordering language coherence  
+- Family-aligned vs family-misaligned vocabulary  
+- Catch‑all comments and ownership blur
 
-Each of these is a \*\*lexical signal class\*\*, not its own slice.
+Each of these is a **lexical signal class**, not its own slice.
 
-\#\#\#\# Generic bucket / helper drift signals
+#### Generic bucket / helper drift signals
 
-One lexical signal class focuses on \*\*catch‑all vocabulary and helper drift\*\*, especially where it conflicts with Naming/Tree evidence.
+One lexical signal class focuses on **catch‑all vocabulary and helper drift**, especially where it conflicts with Naming/Tree evidence.
 
 Examples:
 
-\- Identifiers and comments repeatedly using vague terms:  
-  \- \`helpers\`, \`utils\`, \`misc\`, \`common\`, \`temp\`, \`general\`, \`manager\`, \`handler\`  
-  \- \`shared\` used as a generic bucket rather than a specific semantic-family or concern lane  
-\- Files whose semantic family and role (from Naming)\[1\]  
-  \- suggest a narrow, well-defined responsibility  
-  \- but whose in-file vocabulary reads like a shared, cross-cutting dumping ground  
-\- Folders already treated by Tree as \*\*weak or anti-pattern structural-home signals\*\* (e.g. \`utils\`, \`helpers\`, \`misc\`, \`shared\`)\[1\]  
-  \- where in-file vocabulary reinforces the same catch‑all behavior inside individual files
+- Identifiers and comments repeatedly using vague terms:  
+  - \`helpers\`, \`utils\`, \`misc\`, \`common\`, \`temp\`, \`general\`, \`manager\`, \`handler\`  
+  - \`shared\` used as a generic bucket rather than a specific semantic-family or concern lane  
+- Files whose semantic family and role (from Naming)\[1\]  
+  - suggest a narrow, well-defined responsibility  
+  - but whose in-file vocabulary reads like a shared, cross-cutting dumping ground  
+- Folders already treated by Tree as **weak or anti-pattern structural-home signals** (e.g. \`utils\`, \`helpers\`, \`misc\`, \`shared\`)\[1\]  
+  - where in-file vocabulary reinforces the same catch‑all behavior inside individual files
 
-Lexical coherence does \*\*not\*\* decide folder structure or Tree policy on its own. It contributes advisory findings such as:
+Lexical coherence does **not** decide folder structure or Tree policy on its own. It contributes advisory findings such as:
 
-\- “This file’s lexical content behaves like a generic shared helper surface, but Naming and Tree classify it as a narrow semantic family/role.”  
-\- “Generic helper/bucket vocabulary is accumulating in a structurally narrow context.”
+- “This file’s lexical content behaves like a generic shared helper surface, but Naming and Tree classify it as a narrow semantic family/role.”  
+- “Generic helper/bucket vocabulary is accumulating in a structurally narrow context.”
 
-These findings are intended as \*\*candidate refactor signals\*\*, especially when:
+These findings are intended as **candidate refactor signals**, especially when:
 
-\- Naming says the file belongs to semantic family X, role Y.\[1\]  
-\- Tree says the folder has a specific home, not a generic \`shared\` bucket.\[1\]  
-\- Lexical content behaves like a catch‑all helper or shared surface.
+- Naming says the file belongs to semantic family X, role Y.\[1\]  
+- Tree says the folder has a specific home, not a generic \`shared\` bucket.\[1\]  
+- Lexical content behaves like a catch‑all helper or shared surface.
 
-\#\#\#\# Determinism and ordering language coherence
+#### Determinism and ordering language coherence
 
-Another lexical signal class focuses on \*\*deterministic pipeline language\*\*, especially around validation, normalization, and ordering.
+Another lexical signal class focuses on **deterministic pipeline language**, especially around validation, normalization, and ordering.
 
 The validator and engine specs already treat deterministic order, normalization, and validation as foundational:\[2\]\[1\]
 
-\- Import pipelines: parse → validate shape → normalize/canonicalize → validate invariants → compile/resolve → emit canonical internal representation.\[2\]  
-\- Export pipelines: start from canonical IR → normalize (idempotent) → serialize with canonical ordering → emit versioned artifacts.\[2\]  
-\- Core rules: runtime normalization must not create new meaning; registries define policy truth; observed evidence does not become policy automatically.\[2\]\[1\]
+- Import pipelines: parse → validate shape → normalize/canonicalize → validate invariants → compile/resolve → emit canonical internal representation.\[2\]  
+- Export pipelines: start from canonical IR → normalize (idempotent) → serialize with canonical ordering → emit versioned artifacts.\[2\]  
+- Core rules: runtime normalization must not create new meaning; registries define policy truth; observed evidence does not become policy automatically.\[2\]\[1\]
 
 Lexical coherence can surface misaligned language such as:
 
-\- Comments or identifiers that suggest “sort then validate” where the intended pattern is “validate then sort deterministically.”  
-\- Mixed vocabulary around canonical/normalized/deterministic order that contradicts engine/validator pipeline semantics.  
-\- Inconsistent wording for the same deterministic pipeline across files (e.g. \`normalizeThenValidate\` vs \`validateAndNormalize\` vs \`validateThenSortCanonical\`), especially where engine docs define a preferred sequence.\[2\]
+- Comments or identifiers that suggest “sort then validate” where the intended pattern is “validate then sort deterministically.”  
+- Mixed vocabulary around canonical/normalized/deterministic order that contradicts engine/validator pipeline semantics.  
+- Inconsistent wording for the same deterministic pipeline across files (e.g. \`normalizeThenValidate\` vs \`validateAndNormalize\` vs \`validateThenSortCanonical\`), especially where engine docs define a preferred sequence.\[2\]
 
-These findings do \*\*not\*\* enforce behavior themselves. They highlight \*\*lexical drift from the deterministic model\*\*, for example:
+These findings do **not** enforce behavior themselves. They highlight **lexical drift from the deterministic model**, for example:
 
-\- “This comment/identifier sequence suggests a different validate/normalize/sort order than the engine’s canonical pipeline.”  
-\- “Deterministic ordering language is inconsistent with the documented import/export pipeline in this context.”
+- “This comment/identifier sequence suggests a different validate/normalize/sort order than the engine’s canonical pipeline.”  
+- “Deterministic ordering language is inconsistent with the documented import/export pipeline in this context.”
 
-\#\#\#\# Why these remain signals, not sub-slices
+#### Why these remain signals, not sub-slices
 
-Reasons to keep these as \*\*signal families inside one lexical slice\*\* instead of separate sub-slices:
+Reasons to keep these as **signal families inside one lexical slice** instead of separate sub-slices:
 
-\- Ownership clarity:  
-  \- The slice boundary is already a core ownership concept; each slice has its own inputs, registries, commands, and findings.\[1\]  
-  \- Naming owns filename semantics; Tree owns structure; Lexical owns in-file word/token coherence.\[1\]  
-  \- Splitting lexical themes into separate slices would blur that clean boundary.
+- Ownership clarity:  
+  - The slice boundary is already a core ownership concept; each slice has its own inputs, registries, commands, and findings.\[1\]  
+  - Naming owns filename semantics; Tree owns structure; Lexical owns in-file word/token coherence.\[1\]  
+  - Splitting lexical themes into separate slices would blur that clean boundary.
 
-\- Shared policy and evidence:  
-  \- Generic bucket detection and determinism language coherence both rely on the same:  
-    \- Builtin lexical policy registry (bucket vocabulary, determinism phrases, stopwords, etc.).\[1\]  
-    \- Custom lexical registry for repo-specific allowlists and domain terms.\[1\]  
-    \- Generated lexical evidence manifest (token sets, family vocab, role→expected vocabulary hints).\[1\]  
-  \- Keeping them in one slice lets all signals share the same policy/evidence infrastructure.
+- Shared policy and evidence:  
+  - Generic bucket detection and determinism language coherence both rely on the same:  
+    - Builtin lexical policy registry (bucket vocabulary, determinism phrases, stopwords, etc.).\[1\]  
+    - Custom lexical registry for repo-specific allowlists and domain terms.\[1\]  
+    - Generated lexical evidence manifest (token sets, family vocab, role→expected vocabulary hints).\[1\]  
+  - Keeping them in one slice lets all signals share the same policy/evidence infrastructure.
 
-\- Cross-slice context:  
-  \- Both signal classes consume the same Naming and Tree outputs (roles, categories, families, structural homes, weak/anti-pattern signals, whole-placement confidence).\[1\]  
-  \- One lexical slice can reuse those bridges consistently rather than duplicating cross-slice wiring.
+- Cross-slice context:  
+  - Both signal classes consume the same Naming and Tree outputs (roles, categories, families, structural homes, weak/anti-pattern signals, whole-placement confidence).\[1\]  
+  - One lexical slice can reuse those bridges consistently rather than duplicating cross-slice wiring.
 
-\- Report semantics:  
-  \- validate:lexical can remain one command with multiple \`LEXICAL\_\*\` finding codes:  
-    \- \`LEXICAL\_GENERIC\_BUCKET\_VOCABULARY\_PRESENT\`  
-    \- \`LEXICAL\_FAMILY\_MIXED\_SIGNAL\`  
-    \- \`LEXICAL\_ROLE\_BOUNDARY\_BLUR\`  
-    \- \`LEXICAL\_DETERMINISM\_LANGUAGE\_DRIFT\` (or similar)  
-    \- \`LEXICAL\_COMMENT\_CATCHALL\_SIGNAL\`  
-    \- \`LEXICAL\_INTENTIONAL\_MIX\_SUPPRESSED\`\[1\]  
-  \- Deterministic ordering, scope vocabulary, path normalization, and stable codes stay consistent across all lexical findings.\[1\]
+- Report semantics:  
+  - validate:lexical can remain one command with multiple \`LEXICAL\_\*\` finding codes:  
+    - \`LEXICAL\_GENERIC\_BUCKET\_VOCABULARY\_PRESENT\`  
+    - \`LEXICAL\_FAMILY\_MIXED\_SIGNAL\`  
+    - \`LEXICAL\_ROLE\_BOUNDARY\_BLUR\`  
+    - \`LEXICAL\_DETERMINISM\_LANGUAGE\_DRIFT\` (or similar)  
+    - \`LEXICAL\_COMMENT\_CATCHALL\_SIGNAL\`  
+    - \`LEXICAL\_INTENTIONAL\_MIX\_SUPPRESSED\`\[1\]  
+  - Deterministic ordering, scope vocabulary, path normalization, and stable codes stay consistent across all lexical findings.\[1\]
 
-\- Non-goals and maturity:  
-  \- Lexical coherence stays bounded to deterministic lexical signals, not full NLP or semantic analysis, and remains advisory/report-first.\[1\]  
-  \- It complements Tree’s weak/anti-pattern structural-home signals and any future module-shape or “god module” slice, instead of replacing them.\[1\]
+- Non-goals and maturity:  
+  - Lexical coherence stays bounded to deterministic lexical signals, not full NLP or semantic analysis, and remains advisory/report-first.\[1\]  
+  - It complements Tree’s weak/anti-pattern structural-home signals and any future module-shape or “god module” slice, instead of replacing them.\[1\]
 
 In short:
 
-\- \*\*Yes\*\* to multiple lexical signal families (generic helpers, determinism language, family alignment, etc.) in one slice.  
-\- \*\*No\*\* to splitting them into separate lexical sub-slices; the slice boundary remains the unit of ownership and orchestration.
+- **Yes** to multiple lexical signal families (generic helpers, determinism language, family alignment, etc.) in one slice.  
+- **No** to splitting them into separate lexical sub-slices; the slice boundary remains the unit of ownership and orchestration.
 
 If you hand this to ChatGPT later, the concrete hooks are:  
-\- new \`LEXICAL\_\*\` finding families,  
-\- explicit “determinism language coherence” examples tied to the engine pipeline,  
-\- and the “helpers/shared” signals lined up with Tree’s weak/anti-pattern structural-home vocabulary.\[2\]\[1\]
+- new \`LEXICAL\_\*\` finding families,  
+- explicit “determinism language coherence” examples tied to the engine pipeline,  
+- and the “helpers/shared” signals lined up with Tree’s weak/anti-pattern structural-home vocabulary.\[2\]\[1\]
 
 Would you rather have this inserted as its own numbered section (e.g., “19) Lexical signal families”) or woven into 9, 12, and 17 where you already talk about signal types and non-goals?
 
@@ -7784,55 +7784,55 @@ Sources
 
 Yes, it fits, and your existing draft already has a natural place for it.
 
-The behavior you just saw is essentially a \*\*lexical–structural coherence issue in a render view\*\*: the glyphs and bars are lexical tokens that claim one structure, while the underlying \`occurrenceRecords\` encode another. That’s very close in spirit to what your draft already calls “lexical coherence” (word/token signals reinforcing or blurring ownership boundaries).
+The behavior you just saw is essentially a **lexical–structural coherence issue in a render view**: the glyphs and bars are lexical tokens that claim one structure, while the underlying \`occurrenceRecords\` encode another. That’s very close in spirit to what your draft already calls “lexical coherence” (word/token signals reinforcing or blurring ownership boundaries).
 
 Here’s how I’d fold it in.
 
-\#\# How it maps to the current draft
+## How it maps to the current draft
 
 You already define lexical coherence as checking whether “the vocabulary used inside this file reinforces or blurs the ownership boundary already implied by naming and tree.” That vocabulary doesn’t have to be only English words; for Structural Addressing it includes:
 
-\- Branch glyphs (\`├─\`, \`└─\`),    
-\- Continuation bars (\`│\`),    
-\- Address markers (\`A:\`, \`1:\`, etc.).  
+- Branch glyphs (\`├─\`, \`└─\`),    
+- Continuation bars (\`│\`),    
+- Address markers (\`A:\`, \`1:\`, etc.).  
 
 When last‑sibling detection is wrong, those lexical tokens misrepresent structure:
 
-\- The \*\*renderedTree text says\*\* “this is the last sibling” (lexical claim).    
-\- The \*\*\`occurrenceRecords\` say\*\* “this node has later siblings at the same depth” (structural evidence).  
+- The **renderedTree text says** “this is the last sibling” (lexical claim).    
+- The \*\*\`occurrenceRecords\` say\*\* “this node has later siblings at the same depth” (structural evidence).  
 
 That’s exactly the sort of “lexical representation lying about structural truth” that your draft is concerned with.
 
-\#\# A concrete way to add it
+## A concrete way to add it
 
 I’d add a small, self‑contained subsection, something like this:
 
-\*\*\*
+***
 
-\*\*19) Structural-render lexical coherence\*\*
+**19) Structural-render lexical coherence**
 
 Lexical coherence does not apply only to prose identifiers and comments; it also applies to structural renderings such as tree drawings and address markers.
 
 In the Structural Addressing context, branch glyphs, continuation bars, and display markers are lexical tokens that claim a particular parent/child/sibling structure. For example:
 
-\- \`├─\` and \`└─\` communicate whether a node has later siblings.    
-\- Vertical bars communicate whether deeper descendants are still continuing under a given ancestor.  
+- \`├─\` and \`└─\` communicate whether a node has later siblings.    
+- Vertical bars communicate whether deeper descendants are still continuing under a given ancestor.  
 
 If these tokens are derived from incorrect structural assumptions (for example, treating the “next preorder record” as the next sibling instead of respecting subtree boundaries), the rendered tree becomes lexically incoherent with respect to the underlying \`occurrenceRecords\`. The textual tree then misleads developers about:
 
-\- whether siblings still exist at a given depth,    
-\- which branches are “open” or “closed,”    
-\- and how children are grouped under a parent.  
+- whether siblings still exist at a given depth,    
+- which branches are “open” or “closed,”    
+- and how children are grouped under a parent.  
 
 Lexical coherence should treat such cases as signals that:
 
-\- the rendered view is not a faithful inspection of the addressed snapshot;    
-\- branch glyph logic may need correction;    
-\- and any higher‑level conclusions drawn from the rendered tree require caution until the lexical/structural mismatch is resolved.
+- the rendered view is not a faithful inspection of the addressed snapshot;    
+- branch glyph logic may need correction;    
+- and any higher‑level conclusions drawn from the rendered tree require caution until the lexical/structural mismatch is resolved.
 
 This signal class remains advisory: it does not re‑own Structural Addressing or Tree reasoning, but it can flag files or views where lexical representation of structure is likely to mislead refactor planning.
 
-\*\*\*
+***
 
 That keeps it firmly in “lexical evidence about structure,” not in “Tree owns this” or “Structural Addressing owns diagnostics.” It also lines up with your other note about determinism/order language: the rendered tree must be a deterministic, faithful view over the same occurrence data, or its lexical output is suspect.
 
@@ -7846,31 +7846,31 @@ The goal is to determine whether terms are being used consistently, whether they
 
 This matters for the platform semantic search system because search should not only match words. It should resolve concepts, aliases, boundaries, related terms, confidence levels, and architecture-relevant distinctions. A search for “validator,” “validation rule,” “checker,” or “validation result” should understand which terms are equivalent, which are related, and which must remain separate because they imply different ownership, behavior, routing, or outputs.
 
-\#\# Candidate Roles for Consideration
+## Candidate Roles for Consideration
 
-\#\#\# constants  
+### constants  
 Status: candidate / do not activate yet
 
 Reason it came up:  
-\- Structural Addressing V0 needed centralized exported values for profile ids, bridge output ids, render view ids, marker strategies, formats, and defaults.
+- Structural Addressing V0 needed centralized exported values for profile ids, bridge output ids, render view ids, marker strategies, formats, and defaults.
 
 Possible meaning:  
-\- Reusable immutable symbolic values used across implementation files.
+- Reusable immutable symbolic values used across implementation files.
 
 Concern:  
-\- May describe implementation shape rather than dominant responsibility.  
-\- May overlap with \`knowledge\`, \`config\`, \`ids\`, \`tokens\`, \`registry\`, and \`settings\`.  
-\- Could become a dumping-ground role if activated too early.
+- May describe implementation shape rather than dominant responsibility.  
+- May overlap with \`knowledge\`, \`config\`, \`ids\`, \`tokens\`, \`registry\`, and \`settings\`.  
+- Could become a dumping-ground role if activated too early.
 
 Current decision:  
-\- Do not add as active role for now.  
-\- Prefer existing roles when the dominant responsibility is clearer:  
-  \- \`knowledge\` for static/declarative reference data  
-  \- \`config\` for configurable options/setup policy  
-  \- \`ids\` for stable identifiers  
-  \- \`tokens\` for reusable lexical/design/semantic symbols  
-  \- \`registry\` for canonical registered data  
-  \- \`settings\` for behavior-tuning values
+- Do not add as active role for now.  
+- Prefer existing roles when the dominant responsibility is clearer:  
+  - \`knowledge\` for static/declarative reference data  
+  - \`config\` for configurable options/setup policy  
+  - \`ids\` for stable identifiers  
+  - \`tokens\` for reusable lexical/design/semantic symbols  
+  - \`registry\` for canonical registered data  
+  - \`settings\` for behavior-tuning values
 
 # **Unrelated:** 
 

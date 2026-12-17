@@ -2355,22 +2355,22 @@ Principle:
 ▸ Add as exception  
 ▸ Cancel  
 \`\`\` \|  
-\| \*\*Deletion\*\* \| Removing a linked rule or style disables its source property. \| Source checkbox toggles off automatically, preventing stale links. \|
+\| **Deletion** \| Removing a linked rule or style disables its source property. \| Source checkbox toggles off automatically, preventing stale links. \|
 
 **Conflict Priority:**  
 When conflicting edits occur across tabs, the **Build tab** is authoritative for structure.  
 **Logic** and **View** tabs may override functional or visual behavior only when explicitly confirmed by the user.  
 If no **Build** data is present (e.g., for logic-only exports or external integrations), the Logic tab becomes the authoritative structural source, ensuring exportable logic and knowledge consistency.
 
-This maintains \*\*bidirectional integrity\*\* while allowing \*\*manual override\*\* (an Interface §11 principle: "Silent Automation \+ Manual Escape Hatch").
+This maintains **bidirectional integrity** while allowing **manual override** (an Interface §11 principle: "Silent Automation \+ Manual Escape Hatch").
 
-\---
+---
 
-\#\# \*\*3. Container Inheritance Hierarchy\*\*
+## **3. Container Inheritance Hierarchy**
 
-All structure within a Configuration follows a predictable \*\*hierarchical model\*\* that mirrors export order and logical containment.
+All structure within a Configuration follows a predictable **hierarchical model** that mirrors export order and logical containment.
 
-\*\*Diagram:\*\*  
+**Diagram:**  
 \`\`\`mermaid  
 graph TD  
 Root\[Form Root Container\]  
@@ -6855,29 +6855,29 @@ In the Build Surface skeleton, give each slot a data source in Knowledge:
 
 6.1 Slot Metadata (Knowledge)
 
-\- Slot "Configurations" (id: configurations)
+- Slot "Configurations" (id: configurations)
 
-  \- Data source: DB
+  - Data source: DB
 
-  \- Semantic: list/search of JSON \`Configuration\` records (cfg-\*)
+  - Semantic: list/search of JSON \`Configuration\` records (cfg-\*)
 
-  \- Actions: select, clone, favorite, nominate
+  - Actions: select, clone, favorite, nominate
 
-\- Slot "Atomic Components" (id: atomic-components)
+- Slot "Atomic Components" (id: atomic-components)
 
-  \- Data source: Plugin registry
+  - Data source: Plugin registry
 
-  \- Semantic: palette of \`Atomic\` templates defined in plugin code (atomic::\*)
+  - Semantic: palette of \`Atomic\` templates defined in plugin code (atomic::\*)
 
-  \- Actions: browse, drag/tap to clone into active Configuration
+  - Actions: browse, drag/tap to clone into active Configuration
 
-\- Slot "Search Configurations" (id: search-configurations)
+- Slot "Search Configurations" (id: search-configurations)
 
-  \- Data source: DB
+  - Data source: DB
 
-  \- Semantic: filtered/sorted view of Configuration records
+  - Semantic: filtered/sorted view of Configuration records
 
-  \- Actions: refine filters, select a result to make it active
+  - Actions: refine filters, select a result to make it active
 
 This keeps the “everything is JSON” principle intact:
 

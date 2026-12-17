@@ -34,5 +34,5 @@ These are recorded here rather than fixed, because each one changes structure or
 - **Interface charter:** the Engine & API and Plugins & Adapters docs now link to the shared concern system charter. The Interface (Builder) doc still opens with its own, different version of it.
 - **Database doc title:** the file is named for the database, but its content is the Community Knowledge & Domain Panel System.
 - **Conversation leftovers:** several docs end with pasted conversation text. In the Validator doc it follows the "Everything after this is currently unimportant" marker, and the Engine & API tail holds unique determinism material worth keeping.
-- **Escaped Markdown:** the Validator doc, and parts of the Interface and Plugins docs, contain Markdown that was typed into Google Docs, so the export escaped it (`\#\#`, `` \`\`\` ``) and GitHub shows it as plain text.
+- **Escaped code blocks:** headings, lists, tables, bold and dividers typed into the Google Docs now render as Markdown here. Code fences and inline code are still escaped (`\`\`\``), mostly in the Validator doc, because the export wrapped many fences in bold, so fixing them changes formatting, not just backslashes.
 - **File names:** names carry export suffixes such as `(1)` and `(2)` and double spaces.

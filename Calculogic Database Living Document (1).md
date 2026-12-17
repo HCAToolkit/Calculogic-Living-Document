@@ -107,79 +107,79 @@ This is logical; physically all of this can live on a single shared DB cluster f
 ### **3.1 Community Artifacts**
 
 community\_artifacts  
-\- id  
-\- owner\_id  
-\- domain           (psych, story, ttrpg, cross\_domain, etc.)  
-\- kind             (form, quiz, config\_block, toolkit, project\_template, etc.)  
-\- visibility       (private, shared\_link, public, official)  
-\- status           (community, panel\_flagged, in\_discussion, resolved, panel\_moved, quarantined)  
-\- manifest\_json    (JSONB; compiled project/config snapshot at publish)  
-\- version  
-\- parent\_id        (for forks)  
-\- created\_at  
-\- updated\_at  
-\- pending\_action\_deadline (nullable)  
-\- last\_panel\_action\_at  
-\- last\_author\_response\_at  
-\- resolution\_summary (nullable)
+- id  
+- owner\_id  
+- domain           (psych, story, ttrpg, cross\_domain, etc.)  
+- kind             (form, quiz, config\_block, toolkit, project\_template, etc.)  
+- visibility       (private, shared\_link, public, official)  
+- status           (community, panel\_flagged, in\_discussion, resolved, panel\_moved, quarantined)  
+- manifest\_json    (JSONB; compiled project/config snapshot at publish)  
+- version  
+- parent\_id        (for forks)  
+- created\_at  
+- updated\_at  
+- pending\_action\_deadline (nullable)  
+- last\_panel\_action\_at  
+- last\_author\_response\_at  
+- resolution\_summary (nullable)
 
 ### **3.2 Community Knowledge**
 
 community\_knowledge  
-\- id  
-\- domain           (psych, story, ttrpg, etc.)  
-\- type             (trait, archetype, scale, mapping, taxonomy, etc.)  
-\- layer            (official, verified, community, proposed)  
-\- status           (same enum as artifacts)  
-\- data\_json        (JSONB; structured content)  
-\- provenance       (source info)  
-\- created\_at  
-\- updated\_at  
-\- pending\_action\_deadline (nullable)  
-\- last\_panel\_action\_at  
-\- last\_author\_response\_at  
-\- resolution\_summary (nullable)
+- id  
+- domain           (psych, story, ttrpg, etc.)  
+- type             (trait, archetype, scale, mapping, taxonomy, etc.)  
+- layer            (official, verified, community, proposed)  
+- status           (same enum as artifacts)  
+- data\_json        (JSONB; structured content)  
+- provenance       (source info)  
+- created\_at  
+- updated\_at  
+- pending\_action\_deadline (nullable)  
+- last\_panel\_action\_at  
+- last\_author\_response\_at  
+- resolution\_summary (nullable)
 
 ### **3.3 Social / Meta**
 
 community\_social  
-\- id  
-\- artifact\_id      (or knowledge\_id \+ kind)  
-\- user\_id  
-\- action           (favorite, rating, comment, nomination, etc.)  
-\- payload\_json     (rating value, comment text, etc.)  
-\- created\_at
+- id  
+- artifact\_id      (or knowledge\_id \+ kind)  
+- user\_id  
+- action           (favorite, rating, comment, nomination, etc.)  
+- payload\_json     (rating value, comment text, etc.)  
+- created\_at
 
 ### **3.4 Cross-Domain Links**
 
 cross\_domain\_links  
-\- id  
-\- from\_id  
-\- from\_domain  
-\- from\_type        (artifact, knowledge)  
-\- to\_id  
-\- to\_domain  
-\- to\_type  
-\- relation\_type    (maps\_to, implements, similar\_to, inspired\_by, etc.)  
-\- confidence       (0–1)  
-\- created\_at
+- id  
+- from\_id  
+- from\_domain  
+- from\_type        (artifact, knowledge)  
+- to\_id  
+- to\_domain  
+- to\_type  
+- relation\_type    (maps\_to, implements, similar\_to, inspired\_by, etc.)  
+- confidence       (0–1)  
+- created\_at
 
 ### **3.5 Search Index**
 
 search\_index  
-\- id               (artifact\_id or knowledge\_id)  
-\- domain  
-\- kind             (artifact, knowledge)  
-\- subtype          (form, quiz, trait, archetype, etc.)  
-\- title  
-\- summary  
-\- tags\_normalized  
-\- author\_display  
-\- visibility  
-\- status           (official, verified, community, flagged, quarantined)  
-\- popularity\_score  
-\- updated\_at  
-\- text\_for\_search  (fulltext column / vector)  
+- id               (artifact\_id or knowledge\_id)  
+- domain  
+- kind             (artifact, knowledge)  
+- subtype          (form, quiz, trait, archetype, etc.)  
+- title  
+- summary  
+- tags\_normalized  
+- author\_display  
+- visibility  
+- status           (official, verified, community, flagged, quarantined)  
+- popularity\_score  
+- updated\_at  
+- text\_for\_search  (fulltext column / vector)  
 ---
 
 ## **4\. Roles & Permissions**
@@ -381,20 +381,20 @@ Panel members can create proposals for their domain:
 Data:
 
 panel\_proposals  
-\- id  
-\- domain  
-\- proposer\_id  
-\- type (add\_member, change\_rule, override\_decision, etc.)  
-\- payload\_json  
-\- status (open, approved, rejected)  
-\- created\_at  
-\- closed\_at
+- id  
+- domain  
+- proposer\_id  
+- type (add\_member, change\_rule, override\_decision, etc.)  
+- payload\_json  
+- status (open, approved, rejected)  
+- created\_at  
+- closed\_at
 
 panel\_votes  
-\- proposal\_id  
-\- voter\_id  
-\- vote (yes, no, abstain)  
-\- created\_at
+- proposal\_id  
+- voter\_id  
+- vote (yes, no, abstain)  
+- created\_at
 
 ### **6.2 Rules**
 
