@@ -75,7 +75,7 @@ The first step is to encode Calculogic’s logic as a strict, machine-checkable 
 
    * BuildStyle      – styling / layout for the Build concern (Build/Style)
 
-   * logic          – the Logic (Workflow) concern
+   * logic          – the Logic concern
 
    * knowledge      – shared data, traits, constants, maps
 
