@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-labelledby="title desc" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="title">Where a design decision lives versus where shipped behavior is checked</title>
+  <desc id="desc">Three layers. The Google Docs are personal baselines and are not edited. The Calculogic-Living-Document repo is the editable design record where decisions live. The product repos hold the code and implemented docs where shipped behavior is checked. Decisions flow from the living docs into the product repos, and status notes flow back.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect width="880" height="360" fill="#ffffff"/>
+
+  <!-- Google Docs -->
+  <rect x="30" y="70" width="230" height="195" rx="12" fill="#f4f1fb" stroke="#7c6bb5" stroke-width="2"/>
+  <text x="145" y="104" text-anchor="middle" font-size="17" font-weight="600" fill="#3d2f73">Google Docs</text>
+  <text x="145" y="128" text-anchor="middle" font-size="14" fill="#3d2f73">Personal baselines</text>
+  <line x1="55" y1="144" x2="235" y2="144" stroke="#c9bfe6"/>
+  <text x="145" y="172" text-anchor="middle" font-size="13" fill="#2d3748">Original thinking,</text>
+  <text x="145" y="192" text-anchor="middle" font-size="13" fill="#2d3748">kept as written</text>
+  <text x="145" y="226" text-anchor="middle" font-size="13" font-weight="600" fill="#6b3f3f">Not edited here</text>
+
+  <!-- Living Document repo -->
+  <rect x="325" y="70" width="230" height="195" rx="12" fill="#eaf3fb" stroke="#3b78b0" stroke-width="2"/>
+  <text x="440" y="104" text-anchor="middle" font-size="17" font-weight="600" fill="#1d4f7a">Living Document repo</text>
+  <text x="440" y="128" text-anchor="middle" font-size="14" fill="#1d4f7a">Where a decision lives</text>
+  <line x1="350" y1="144" x2="530" y2="144" stroke="#b7d3ec"/>
+  <text x="440" y="172" text-anchor="middle" font-size="13" fill="#2d3748">Professional design record</text>
+  <text x="440" y="192" text-anchor="middle" font-size="13" fill="#2d3748">Edited freely on branches</text>
+  <text x="440" y="212" text-anchor="middle" font-size="13" fill="#2d3748">Revertible through Git</text>
+
+  <!-- Product repos -->
+  <rect x="620" y="70" width="230" height="195" rx="12" fill="#ebf7ef" stroke="#3c8d5a" stroke-width="2"/>
+  <text x="735" y="104" text-anchor="middle" font-size="17" font-weight="600" fill="#1f5c36">Product repos</text>
+  <text x="735" y="128" text-anchor="middle" font-size="14" fill="#1f5c36">Where behavior is checked</text>
+  <line x1="645" y1="144" x2="825" y2="144" stroke="#bfe3cc"/>
+  <text x="735" y="172" text-anchor="middle" font-size="13" fill="#2d3748">Code, tests and</text>
+  <text x="735" y="192" text-anchor="middle" font-size="13" fill="#2d3748">implemented docs</text>
+  <text x="735" y="226" text-anchor="middle" font-size="12" fill="#4a5568">calculogic-validator,</text>
+  <text x="735" y="244" text-anchor="middle" font-size="12" fill="#4a5568">Calculogic_React_App</text>
+
+  <!-- Arrows -->
+  <line x1="262" y1="160" x2="321" y2="160" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="291" y="150" text-anchor="middle" font-size="12" fill="#4a5568">seeds</text>
+
+  <line x1="557" y1="150" x2="616" y2="150" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="586" y="140" text-anchor="middle" font-size="12" fill="#4a5568">decides</text>
+
+  <line x1="616" y1="210" x2="557" y2="210" stroke="#4a5568" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="586" y="230" text-anchor="middle" font-size="12" fill="#4a5568">status</text>
+  <text x="586" y="245" text-anchor="middle" font-size="12" fill="#4a5568">notes</text>
+
+  <!-- Footer -->
+  <text x="440" y="36" text-anchor="middle" font-size="19" font-weight="600" fill="#1a202c">Where a decision lives, and where shipped behavior is checked</text>
+  <text x="440" y="312" text-anchor="middle" font-size="13" fill="#4a5568">When a living doc and a product repo disagree about what ships, the product repo is right.</text>
+  <text x="440" y="334" text-anchor="middle" font-size="13" fill="#4a5568">The living doc gets a status note, and the Google Doc stays as it was.</text>
+</svg>
