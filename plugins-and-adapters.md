@@ -4,9 +4,9 @@ The shared concern charter (Universal Foundation §0 through the Foundational Co
 
 This doc's copy of the charter called the Logic concern "Logic (Workflow)" throughout. The shared charter names it "Logic".
 
-## **Terminology and Boundaries (Contract Vocabulary)**
+## Terminology and Boundaries (Contract Vocabulary)
 
-### **Core Terms**
+### Core Terms
 
 * ### **IR (Intermediate Representation): Calculogic’s canonical program model. It is serialized as JSON for storage/transport, but “IR” refers to the semantic structure, not the file format.** 
 
@@ -20,7 +20,7 @@ This doc's copy of the charter called the Logic concern "Logic (Workflow)" throu
 
 * ### **Target Implementation: a plugin-provided mapping that teaches a host how to render/execute/emit specific atom types for a given target/runtime.** 
 
-### **Boundaries (Who loads what)**
+### Boundaries (Who loads what)
 
 * ### **Interface loads: *capabilities.ui* (editor widgets, inspector panels, preview renderers). Interface stays IR-agnostic.** 
 
@@ -28,7 +28,7 @@ This doc's copy of the charter called the Logic concern "Logic (Workflow)" throu
 
 * ### **A plugin may ship multiple surfaces (*ir*, *ui*, *adapters*), and hosts load only what they need.** 
 
-### **Vocabulary rule (to prevent confusion)**
+### Vocabulary rule (to prevent confusion)
 
 * ### **Use capability adapter for environment access (time/storage/network/etc.).** 
 
@@ -38,7 +38,7 @@ This doc's copy of the charter called the Logic concern "Logic (Workflow)" throu
 
 ### 
 
-### **Plugins & Adapters (Living)**
+### Plugins & Adapters (Living)
 
 * 1\. Plugin Manifest: name/version/type, targets, capabilities, compat ranges.
 
@@ -58,7 +58,7 @@ This doc's copy of the charter called the Logic concern "Logic (Workflow)" throu
 
 ---
 
-## **Boundaries between the docs**
+## Boundaries between the docs
 
 * Interface doc \= how authors build and what the editor guarantees.
 
@@ -70,7 +70,7 @@ This doc's copy of the charter called the Logic concern "Logic (Workflow)" throu
 
 ---
 
-## **Manifest field rename (in the manifest JSON example)**
+## Manifest field rename (in the manifest JSON example)
 
 Replace every instance of **compilerPath** with **implementationPath**.
 
@@ -88,11 +88,11 @@ Replace every instance of **compilerPath** with **implementationPath**.
 
 ---
 
-## **Engine-side adapters clarification (add under Repository Responsibilities → Engine-side adapters)**
+## Engine-side adapters clarification (add under Repository Responsibilities → Engine-side adapters)
 
 **Engine-side adapters may be** *runtime adapters* (IR → executable behavior bindings) **or** *export/codegen adapters* (IR → artifacts such as source code, platform packages, or integration payloads).
 
-## **Key points from Interface (Builder) Living Document**
+## Key points from Interface (Builder) Living Document
 
 ✅ **Container** \= cannot nest inside any other construct (**top-level only**)  
 ✅ **Subcontainer** \= can nest inside constructs (**nestable**)  
@@ -116,9 +116,9 @@ Configuration (Module)
 
 ---
 
-## **Terminology and Boundaries (Contract Vocabulary)**
+## Terminology and Boundaries (Contract Vocabulary)
 
-### **Core Terms**
+### Core Terms
 
 • **IR (Intermediate Representation):** Calculogic’s canonical program model. It is serialized as JSON for storage/transport, but “IR” refers to the **semantic structure**, not the file format.  
 • **Atomic Catalog:** the **type registry / instruction set** that defines allowed atom types (e.g., *ui.text*, *logic.state*) and their prop schemas.  
@@ -127,7 +127,7 @@ Configuration (Module)
 • **Capability Adapter:** a host-provided implementation of a **capability interface** (storage, time, network, filesystem, etc.). This is how runtime code touches the outside world.  
 • **Target Implementation:** a plugin-provided mapping that teaches a host how to **render / execute / emit** specific atom types for a given **runtime or exporter target**.
 
-### **Boundaries (Who loads what)**
+### Boundaries (Who loads what)
 
 • **Engine loads:** IR extensions \+ runtime handlers \+ capability requirements/adapters.  
 • **Interface loads:** UI surface mappings that render atoms and send events, staying IR-agnostic.  
@@ -135,9 +135,9 @@ Configuration (Module)
 
 ---
 
-## **What the Plugins & Adapters Doc Needs**
+## What the Plugins & Adapters Doc Needs
 
-### **1\) Container vs Subcontainer Classification Rules**
+### 1\) Container vs Subcontainer Classification Rules
 
 Plugin authors need to know:  
 • What makes something a **Container** vs **Subcontainer** (nesting capability)  
@@ -146,23 +146,23 @@ Plugin authors need to know:
 
 ---
 
-## **Container & Subcontainer Classification**
+## Container & Subcontainer Classification
 
 When defining new atomic components, you must classify constructs as either:
 
-### **Container (Top-Level Construct)**
+### Container (Top-Level Construct)
 
 * **Cannot be nested inside any other construct** (cannot appear inside *Container.sequence* or *Subcontainer.sequence*)  
 * Must appear only at a **Configuration concern’s top-level sequence**  
 * Examples: `function`, `class`, `section`, `namespace`, `report`
 
-### **Subcontainer (Nestable Construct)**
+### Subcontainer (Nestable Construct)
 
 * **Can be nested** inside Containers or other Subcontainers  
 * Can appear in **Container.sequence** or **Subcontainer.sequence**  
 * Examples: `if`, `for_loop`, `form`, `fieldset`, `map`, `summary_block`
 
-### **Decision Guide**
+### Decision Guide
 
 Ask: “In most target languages, can this construct appear inside another construct?”
 
@@ -175,7 +175,7 @@ If a construct is not nestable across most target languages, classify it as a **
 
 ---
 
-### **2\) Per-Concern Container/Subcontainer Lists**
+### 2\) Per-Concern Container/Subcontainer Lists
 
 Plugin authors need examples showing:  
 • Which Container types each concern typically has  
@@ -184,9 +184,9 @@ Plugin authors need examples showing:
 
 ---
 
-## **Standard Container & Subcontainer Types Per Concern**
+## Standard Container & Subcontainer Types Per Concern
 
-### **Build Concern**
+### Build Concern
 
 **Containers (top-level only):**
 
@@ -204,7 +204,7 @@ Plugin authors need examples showing:
 
 ---
 
-### **Logic Concern**
+### Logic Concern
 
 **Containers (top-level only):**
 
@@ -223,7 +223,7 @@ Plugin authors need examples showing:
 
 ---
 
-### **Knowledge Concern**
+### Knowledge Concern
 
 **Containers (top-level only):**
 
@@ -239,7 +239,7 @@ Plugin authors need examples showing:
 
 ---
 
-### **Results Concern**
+### Results Concern
 
 **Containers (top-level only):**
 
@@ -255,7 +255,7 @@ Plugin authors need examples showing:
 
 ---
 
-### **Style Concerns (Build/Results)**
+### Style Concerns (Build/Results)
 
 **Containers (top-level only):**
 
@@ -271,15 +271,15 @@ Plugin authors need examples showing:
 
 ---
 
-### **3\) How to Define New Container/Subcontainer Types in a Plugin**
+### 3\) How to Define New Container/Subcontainer Types in a Plugin
 
 Plugin authors need the manifest schema:
 
 ---
 
-## **Plugin Manifest: Defining Container & Subcontainer Types**
+## Plugin Manifest: Defining Container & Subcontainer Types
 
-### **Example: Python Plugin Adds New Logic Constructs**
+### Example: Python Plugin Adds New Logic Constructs
 
 {  
 "pluginId": "python-plugin",  
@@ -347,17 +347,17 @@ Engine validates nesting rules based on this classification.
 
 ---
 
-### **4\) Engine Validation Rules**
+### 4\) Engine Validation Rules
 
 Plugin authors need to understand what the Engine enforces:
 
 ---
 
-## **Engine Validation: Container/Subcontainer Nesting**
+## Engine Validation: Container/Subcontainer Nesting
 
 The Engine enforces these rules during IR validation:
 
-### **Rule 1: Configuration Top-Level**
+### Rule 1: Configuration Top-Level
 
 A Configuration concern’s **sequence** can only contain:
 
@@ -365,7 +365,7 @@ A Configuration concern’s **sequence** can only contain:
 * ❌ Subcontainers (ERROR: must be inside a Container)  
 * ❌ Atoms (ERROR: must be inside a Container or Subcontainer)
 
-### **Rule 2: Container Sequence**
+### Rule 2: Container Sequence
 
 A Container’s **sequence** can contain:
 
@@ -373,7 +373,7 @@ A Container’s **sequence** can contain:
 * ✅ Atoms  
 * ❌ Containers (ERROR: Containers cannot appear inside nested sequences)
 
-### **Rule 3: Subcontainer Sequence**
+### Rule 3: Subcontainer Sequence
 
 A Subcontainer’s **sequence** can contain:
 
@@ -381,15 +381,15 @@ A Subcontainer’s **sequence** can contain:
 * ✅ Atoms  
 * ❌ Containers (ERROR: Containers must be top-level)
 
-### **Rule 4: Atom Has No Children**
+### Rule 4: Atom Has No Children
 
 An Atom never has a **sequence** field.
 
 ---
 
-### **5\) Cross-Language Portability Considerations**
+### 5\) Cross-Language Portability Considerations
 
-## **Portability: Container vs Subcontainer Edge Cases**
+## Portability: Container vs Subcontainer Edge Cases
 
 Some constructs are nestable in some languages but not others.  
 For agnostic classification, use the **most restrictive** interpretation.
@@ -413,13 +413,13 @@ Rule of Thumb: If in doubt, classify as **Container** and create a nestable vari
 
 ---
 
-### **6\) Export/Codegen Adapter Implementation**
+### 6\) Export/Codegen Adapter Implementation
 
 Plugin authors need to know how to handle each classification:
 
-## **Export/Codegen Adapter Implementation**
+## Export/Codegen Adapter Implementation
 
-### **Emitting Containers**
+### Emitting Containers
 
 Containers typically emit to:
 
@@ -446,7 +446,7 @@ Python output:
 def calculate\_score(ratings):  
 \# ... emit compiled sequence contents
 
-### **Emitting Subcontainers**
+### Emitting Subcontainers
 
 Subcontainers typically emit to:
 
@@ -472,7 +472,7 @@ Python output:
 if x \> 0:  
 \# ... emit compiled sequence contents
 
-### **Nesting Depth Handling**
+### Nesting Depth Handling
 
 Your **export/codegen adapter** must:
 
@@ -506,7 +506,7 @@ return output
 
 ---
 
-## **Summary: Why This Belongs in Plugins & Adapters Doc**
+## Summary: Why This Belongs in Plugins & Adapters Doc
 
 Topic \| Why It’s Critical for Plugin Authors  
 • Classification Rules \| Must classify new constructs correctly  

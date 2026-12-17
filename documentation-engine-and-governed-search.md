@@ -1,4 +1,4 @@
-# **Calculogic Living Doc: Documentation Engine \+ Governed Search Ecosystem** 
+# Calculogic Living Doc: Documentation Engine \+ Governed Search Ecosystem
 
 **Status:** Living Document (draft)  
  **Last updated:** 2026-02-07  
@@ -6,7 +6,7 @@
 
 ---
 
-## **0\. Purpose**
+## 0\. Purpose
 
 Define a documentation engine for Calculogic that can start small (a doc modal/drawer and doc registry) and later grow into a unified, governed discovery system across:
 
@@ -26,9 +26,9 @@ The system must support: **trust tiers, visibility controls, facets/filters, det
 
 ---
 
-## **1\. Definitions**
+## 1\. Definitions
 
-### **1.1 Terms**
+### 1.1 Terms
 
 * **Artifact:** Any searchable object (doc page, config, form, knowledge entry, process log, etc.).
 
@@ -46,7 +46,7 @@ The system must support: **trust tiers, visibility controls, facets/filters, det
 
 ---
 
-## **2\. Non-Goals (Explicit)**
+## 2\. Non-Goals (Explicit)
 
 * No LLM assistance for retrieval, ranking, summarization, or interpretation.
 
@@ -58,7 +58,7 @@ The system must support: **trust tiers, visibility controls, facets/filters, det
 
 ---
 
-## **3\. Core Design Principles**
+## 3\. Core Design Principles
 
 1. **Stable IDs everywhere**  
     All doc/UI hooks point to stable `docId` \+ optional `anchorId`.
@@ -80,9 +80,9 @@ The system must support: **trust tiers, visibility controls, facets/filters, det
 
 ---
 
-## **4\. System Overview**
+## 4\. System Overview
 
-### **4.1 Components**
+### 4.1 Components
 
 * **Doc Registry**: maps `docId -> docNode(s)` with metadata
 
@@ -104,9 +104,9 @@ The system must support: **trust tiers, visibility controls, facets/filters, det
 
 ---
 
-## **5\. Data Model**
+## 5\. Data Model
 
-### **5.1 Common Artifact Metadata (applies to everything)**
+### 5.1 Common Artifact Metadata (applies to everything)
 
 `{`  
   `"artifactId": "string",`  
@@ -130,7 +130,7 @@ The system must support: **trust tiers, visibility controls, facets/filters, det
   `"updatedAt": "ISO"`  
 `}`
 
-### **5.2 Doc Node Structure**
+### 5.2 Doc Node Structure
 
 Doc nodes should be structured blocks (preferred) so you can index and boost specific parts later.
 
@@ -154,7 +154,7 @@ Doc nodes should be structured blocks (preferred) so you can index and boost spe
   `}`  
 `}`
 
-### **5.3 Glossary / Definitions (Concept System)**
+### 5.3 Glossary / Definitions (Concept System)
 
 `{`  
   `"conceptId": "concept:visibility",`  
@@ -176,9 +176,9 @@ Doc nodes should be structured blocks (preferred) so you can index and boost spe
 
 ---
 
-## **6\. Documentation UI Specification (MVP → Growth)**
+## 6\. Documentation UI Specification (MVP → Growth)
 
-### **6.1 MVP: Doc Drawer/Modal**
+### 6.1 MVP: Doc Drawer/Modal
 
 **Recommended default:** right-side drawer (builder-friendly).
 
@@ -204,7 +204,7 @@ Doc nodes should be structured blocks (preferred) so you can index and boost spe
 
 * Callout styles: note/warn/tip
 
-### **6.2 Context-Aware Opening**
+### 6.2 Context-Aware Opening
 
 When opening docs from a UI element, include context (for analytics \+ future routing):
 
@@ -221,9 +221,9 @@ When opening docs from a UI element, include context (for analytics \+ future ro
 
 ---
 
-## **7\. Search System (Later Add-On) — Still Non-AI**
+## 7\. Search System (Later Add-On) — Still Non-AI
 
-### **7.1 Retrieval Method**
+### 7.1 Retrieval Method
 
 * Classical IR: **inverted index \+ BM25**
 
@@ -239,7 +239,7 @@ When opening docs from a UI element, include context (for analytics \+ future ro
 
   * ranges: `date:2025-01-01..2026-01-01`
 
-### **7.2 Facets/Filters (First-Class)**
+### 7.2 Facets/Filters (First-Class)
 
 * artifactType (docs/configs/forms/results/knowledge/process)
 
@@ -261,7 +261,7 @@ When opening docs from a UI element, include context (for analytics \+ future ro
 
   * hasResourceList
 
-### **7.3 Deterministic Ranking Formula (Conceptual)**
+### 7.3 Deterministic Ranking Formula (Conceptual)
 
 Final score is a controlled blend:
 
@@ -291,9 +291,9 @@ Users can override defaults via facets like “include unreviewed,” “prefer 
 
 ---
 
-## **8\. Semantics \+ Pragmatics Without AI**
+## 8\. Semantics \+ Pragmatics Without AI
 
-### **8.1 Semantics: Controlled Vocabulary \+ Concepts**
+### 8.1 Semantics: Controlled Vocabulary \+ Concepts
 
 * Primary mechanism: query term → concept match (exact or alias)
 
@@ -301,7 +301,7 @@ Users can override defaults via facets like “include unreviewed,” “prefer 
 
 * No inference: if it’s not in the vocab, it’s just treated as text
 
-### **8.2 Pragmatics: Intent Routing via Rules**
+### 8.2 Pragmatics: Intent Routing via Rules
 
 Detect query cues deterministically:
 
@@ -317,9 +317,9 @@ This is routing \+ boosting, not “understanding.”
 
 ---
 
-## **9\. User Contributions (Keywords/Definitions) — Limits \+ Governance**
+## 9\. User Contributions (Keywords/Definitions) — Limits \+ Governance
 
-### **9.1 What Users May Add**
+### 9.1 What Users May Add
 
 * keywords/tags on their own artifacts
 
@@ -331,7 +331,7 @@ This is routing \+ boosting, not “understanding.”
 
 * relationships (optional; review-gated)
 
-### **9.2 What Users May NOT Add**
+### 9.2 What Users May NOT Add
 
 * numeric weights
 
@@ -341,7 +341,7 @@ This is routing \+ boosting, not “understanding.”
 
 * mass-alias injection without review
 
-### **9.3 Impact Scoping Rules (Recommended)**
+### 9.3 Impact Scoping Rules (Recommended)
 
 * **Personal scope (default):** affects only user’s own search and content
 
@@ -349,7 +349,7 @@ This is routing \+ boosting, not “understanding.”
 
 * **Public/global:** only after review or trusted status
 
-### **9.4 Promotion Without ML (Deterministic)**
+### 9.4 Promotion Without ML (Deterministic)
 
 A contribution can “graduate” based on rules:
 
@@ -365,9 +365,9 @@ A contribution can “graduate” based on rules:
 
 ---
 
-## **10\. Closed-Circuit Engagement Signals (Non-AI)**
+## 10\. Closed-Circuit Engagement Signals (Non-AI)
 
-### **10.1 Signals**
+### 10.1 Signals
 
 * view (unique \+ total)
 
@@ -379,7 +379,7 @@ A contribution can “graduate” based on rules:
 
 * share/link follow-through
 
-### **10.2 Anti-Gaming Rules**
+### 10.2 Anti-Gaming Rules
 
 * weight unique users \> repeated actions
 
@@ -391,7 +391,7 @@ A contribution can “graduate” based on rules:
 
 * ignore obviously automated bursts
 
-### **10.3 Trust-Aware Engagement**
+### 10.3 Trust-Aware Engagement
 
 Optionally track separate engagement by trust:
 
@@ -401,7 +401,7 @@ Optionally track separate engagement by trust:
 
 ---
 
-## **11\. Public Results Search (Safety Requirements)**
+## 11\. Public Results Search (Safety Requirements)
 
 If you index any public form/quiz results, enforce:
 
@@ -425,11 +425,11 @@ Search only what’s marked searchable.
 
 ---
 
-## **12\. “Process Discovery” as a First-Class Feature**
+## 12\. “Process Discovery” as a First-Class Feature
 
 To enable “find a story/game form that contains step-by-step problem-solving,” you must store and index process structure.
 
-### **12.1 Standard Process Block**
+### 12.1 Standard Process Block
 
 `{`  
   `"type": "process",`  
@@ -445,7 +445,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
   `"conceptIds": ["concept:naming", "concept:constraints"]`  
 `}`
 
-### **12.2 Facets Enabled by Structure**
+### 12.2 Facets Enabled by Structure
 
 * has steps
 
@@ -459,9 +459,9 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 ---
 
-## **13\. Phased Roadmap**
+## 13\. Phased Roadmap
 
-### **Phase 0 — Doc Hooks \+ Minimal Modal**
+### Phase 0 — Doc Hooks \+ Minimal Modal
 
 * Global doc actions: `openDoc/closeDoc`
 
@@ -471,7 +471,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 * Inline doc links
 
-### **Phase 1 — Structured Docs \+ Glossary Foundation**
+### Phase 1 — Structured Docs \+ Glossary Foundation
 
 * block-based docs
 
@@ -481,7 +481,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 * scope \+ trust metadata
 
-### **Phase 2 — Search MVP (Docs Only)**
+### Phase 2 — Search MVP (Docs Only)
 
 * BM25 index over docs
 
@@ -493,7 +493,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 * “Docs” vertical UI
 
-### **Phase 3 — Unified Artifact Search**
+### Phase 3 — Unified Artifact Search
 
 * configs \+ config docs
 
@@ -505,7 +505,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 * vertical presets (Docs/Configs/Knowledge/Forms/Processes)
 
-### **Phase 4 — Optional Public Results (Only if safe)**
+### Phase 4 — Optional Public Results (Only if safe)
 
 * opt-in public excerpt model
 
@@ -515,9 +515,9 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 ---
 
-## **14\. Implementation Checklist (MVP → Search-Ready)**
+## 14\. Implementation Checklist (MVP → Search-Ready)
 
-### **Must-have now (even before search)**
+### Must-have now (even before search)
 
 * stable `docId` \+ `anchorId`
 
@@ -527,7 +527,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 * `sourceTier`, `visibility`, `status`, `scope`
 
-### **Nice-to-have now**
+### Nice-to-have now
 
 * consistent heading IDs for anchors
 
@@ -535,7 +535,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 * doc-to-concept linking support (`glossaryRef` blocks)
 
-### **Avoid early**
+### Avoid early
 
 * committing to one rigid markdown format without a migration plan
 
@@ -543,7 +543,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 ---
 
-## **15\. Open Design Constraints (Keep Living)**
+## 15\. Open Design Constraints (Keep Living)
 
 * How deep should scope go? (user → workspace → project → global)
 
@@ -555,11 +555,11 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 ---
 
-## **16\. Appendix: Suggested Minimal API Surface**
+## 16\. Appendix: Suggested Minimal API Surface
 
 > **Status update (Dec 2026):** in the Calculogic_React_App repo, the docs surface shipped as a content drawer, not a modal. The global actions are `openContent({contentId, anchorId})` and `closeContent()`, and published content resolves through content providers. The names in this section are the original design terms.
 
-### **Doc system**
+### Doc system
 
 * `openDoc({docId, anchorId?, context?})`
 
@@ -567,7 +567,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 * `resolveDoc(docId, anchorId?, context?) -> DocNode | NotFound`
 
-### **Glossary system**
+### Glossary system
 
 * `lookupConcept(termOrAlias) -> conceptId?`
 
@@ -577,7 +577,7 @@ To enable “find a story/game form that contains step-by-step problem-solving,�
 
 * `suggestConcept(term, definition, scope) -> pending`
 
-### **Search (later)**
+### Search (later)
 
 * `search(query, filters, sort, page) -> results`
 

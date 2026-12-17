@@ -1,14 +1,14 @@
 
-# **Community Knowledge & Domain Panel System**
+# Community Knowledge & Domain Panel System
 
 Living Design Document — v0.1
 
 This document describes how community content, domain-specific databases, panels, moderation, analytics, and infra-cost rules work together in Calculogic/HCAT.  
 ---
 
-## **1\. Purpose & Goals**
+## 1\. Purpose & Goals
 
-### **1.1 Purpose**
+### 1.1 Purpose
 
 Design a community system where:
 
@@ -20,7 +20,7 @@ Design a community system where:
 
 * No one is charged money unless their usage actually pushes infra costs up in a meaningful, attributable way.
 
-### **1.2 Design Goals**
+### 1.2 Design Goals
 
 * Integrity: Domain databases are coherent, not “everything soup.”
 
@@ -36,9 +36,9 @@ Design a community system where:
 
 ---
 
-## **2\. Core Concepts**
+## 2\. Core Concepts
 
-### **2.1 Domains**
+### 2.1 Domains
 
 A Domain is a focused area of knowledge \+ artifacts, e.g.:
 
@@ -60,7 +60,7 @@ Each domain has:
 
 * Domain-level guidelines and ethics.
 
-### **2.2 Artifacts vs Knowledge vs Social vs Cross-Domain**
+### 2.2 Artifacts vs Knowledge vs Social vs Cross-Domain
 
 Artifacts \= things the user can run or clone:
 
@@ -100,11 +100,11 @@ Cross-Domain Layer:
 
 ---
 
-## **3\. Data Model (Logical)**
+## 3\. Data Model (Logical)
 
 This is logical; physically all of this can live on a single shared DB cluster for a long time.
 
-### **3.1 Community Artifacts**
+### 3.1 Community Artifacts
 
 community\_artifacts  
 - id  
@@ -123,7 +123,7 @@ community\_artifacts
 - last\_author\_response\_at  
 - resolution\_summary (nullable)
 
-### **3.2 Community Knowledge**
+### 3.2 Community Knowledge
 
 community\_knowledge  
 - id  
@@ -140,7 +140,7 @@ community\_knowledge
 - last\_author\_response\_at  
 - resolution\_summary (nullable)
 
-### **3.3 Social / Meta**
+### 3.3 Social / Meta
 
 community\_social  
 - id  
@@ -150,7 +150,7 @@ community\_social
 - payload\_json     (rating value, comment text, etc.)  
 - created\_at
 
-### **3.4 Cross-Domain Links**
+### 3.4 Cross-Domain Links
 
 cross\_domain\_links  
 - id  
@@ -164,7 +164,7 @@ cross\_domain\_links
 - confidence       (0–1)  
 - created\_at
 
-### **3.5 Search Index**
+### 3.5 Search Index
 
 search\_index  
 - id               (artifact\_id or knowledge\_id)  
@@ -182,9 +182,9 @@ search\_index
 - text\_for\_search  (fulltext column / vector)  
 ---
 
-## **4\. Roles & Permissions**
+## 4\. Roles & Permissions
 
-### **4.1 User Roles (Global)**
+### 4.1 User Roles (Global)
 
 * Regular User
 
@@ -222,7 +222,7 @@ search\_index
 
   * Handle abuse/spam and safety-critical cases.
 
-### **4.2 Panel Membership & Verification**
+### 4.2 Panel Membership & Verification
 
 Application:
 
@@ -260,9 +260,9 @@ Optional probation:
 
 ---
 
-## **5\. Moderation & Review Flows**
+## 5\. Moderation & Review Flows
 
-### **5.1 Flag Types**
+### 5.1 Flag Types
 
 Users and panelists can flag an item for:
 
@@ -276,7 +276,7 @@ Users and panelists can flag an item for:
 
 * Needs clarification / better labeling
 
-### **5.2 Item Status Lifecycle**
+### 5.2 Item Status Lifecycle
 
 States (for artifacts \+ knowledge):
 
@@ -292,7 +292,7 @@ States (for artifacts \+ knowledge):
 
 * quarantined – hidden or heavily restricted for safety reasons.
 
-### **5.3 Collaborative Review Flow**
+### 5.3 Collaborative Review Flow
 
 1. Flag & Panel Action
 
@@ -362,9 +362,9 @@ States (for artifacts \+ knowledge):
 
 ---
 
-## **6\. Panel Governance**
+## 6\. Panel Governance
 
-### **6.1 Panel Proposals & Voting**
+### 6.1 Panel Proposals & Voting
 
 Panel members can create proposals for their domain:
 
@@ -396,7 +396,7 @@ panel\_votes
 - vote (yes, no, abstain)  
 - created\_at
 
-### **6.2 Rules**
+### 6.2 Rules
 
 * Minimum quorum for a vote to count.
 
@@ -406,9 +406,9 @@ panel\_votes
 
 ---
 
-## **7\. Analytics & Notifications (Free)**
+## 7\. Analytics & Notifications (Free)
 
-### **7.1 Domain Health Analytics (for panel)**
+### 7.1 Domain Health Analytics (for panel)
 
 * New community entries per time period.
 
@@ -420,7 +420,7 @@ panel\_votes
 
 * Distribution of cross-domain links involving this domain.
 
-### **7.2 Panel Member Analytics (per member)**
+### 7.2 Panel Member Analytics (per member)
 
 * Reviews handled.
 
@@ -430,7 +430,7 @@ panel\_votes
 
 * Outcomes (how often their recommendations are followed/contested).
 
-### **7.3 Notifications**
+### 7.3 Notifications
 
 * New items flagged in their domain.
 
@@ -446,9 +446,9 @@ All of this remains free and runs within the shared infra footprint.
 
 ---
 
-## **8\. Infra & Cost Model**
+## 8\. Infra & Cost Model
 
-### **8.1 Infra-Neutral Zone (Free)**
+### 8.1 Infra-Neutral Zone (Free)
 
 * Single shared DB cluster (Postgres or similar).
 
@@ -484,7 +484,7 @@ As long as:
 
 …usage is considered free.
 
-### **8.2 Infra-Pressure Zone (Paid / Sponsored)**
+### 8.2 Infra-Pressure Zone (Paid / Sponsored)
 
 Charging is only considered if a specific user/org/domain:
 
@@ -510,9 +510,9 @@ At that point:
 
 ---
 
-## **9\. Modularity & Feature Flags**
+## 9\. Modularity & Feature Flags
 
-### **9.1 Modules**
+### 9.1 Modules
 
 Key system modules (logical):
 
@@ -532,7 +532,7 @@ Key system modules (logical):
 
 * Panel Analytics & Notifications
 
-### **9.2 Feature Flags**
+### 9.2 Feature Flags
 
 Each module or feature can be toggled via configuration:
 
@@ -556,7 +556,7 @@ This allows:
 
 ---
 
-## **10\. Open Questions / Future Iterations**
+## 10\. Open Questions / Future Iterations
 
 * How strict should domain boundaries be vs. allowing flexible multi-domain tagging?
 
@@ -582,13 +582,13 @@ I’ll rewrite the key bits with that flavor instead.
 
 ---
 
-## **1\. One-liner (updated)**
+## 1\. One-liner (updated)
 
 Good faith is the first step of the system, not the whole system.  
 We start with conversation and collaboration, and then we have clear roles, rules, logs, and safeguards for the situations that can’t be resolved by good faith alone.  
 ---
 
-## **2\. Short explanation (for talking to someone)**
+## 2\. Short explanation (for talking to someone)
 
 It’s not an honor system. Good faith is just the first step:
 
@@ -601,9 +601,9 @@ It’s not an honor system. Good faith is just the first step:
 So the experience begins from trust, but the system doesn’t depend on trust alone.  
 ---
 
-## **3\. Living-doc section (rewritten without “good faith failing”)**
+## 3\. Living-doc section (rewritten without “good faith failing”)
 
-### **Good Faith as the First Step, Not the Whole System**
+### Good Faith as the First Step, Not the Whole System
 
 This community isn’t built on a pure honor system.
 
@@ -611,7 +611,7 @@ Good faith is only the first step of the system, not the whole thing.
 
 We design around three layers:
 
-#### **Step 1 – Good Faith (How we start)**
+#### Step 1 – Good Faith (How we start)
 
 * We assume most people are trying to contribute, not harm.
 
@@ -633,7 +633,7 @@ We design around three layers:
 
 Good faith is the first step: we begin with conversation, not punishment.
 
-#### **Step 2 – Structure (How things actually move)**
+#### Step 2 – Structure (How things actually move)
 
 Underneath that, there is a structured layer that doesn’t rely on vibes:
 
@@ -663,7 +663,7 @@ Underneath that, there is a structured layer that doesn’t rely on vibes:
 
 This layer makes sure the system can still progress when the first-step conversation doesn’t fully settle things.
 
-#### **Step 3 – Safeguards and Accountability (When we need firmer handling)**
+#### Step 3 – Safeguards and Accountability (When we need firmer handling)
 
 Some situations need more than dialogue and structure:
 
@@ -697,7 +697,7 @@ This layer handles the cases where the first-step collaborative approach isn’t
 
 ---
 
-### **Put together**
+### Put together
 
 We begin from good faith, because that’s the healthiest first step for humans working together.  
 But we don’t depend on good faith alone: we add structure, time-bound processes, logs, guardrails, and oversight for everything that can’t be resolved by that first step.  
