@@ -18,6 +18,10 @@ The implemented documentation lives in each product repository (for example `cal
 
 Living documents that are still only in Google Docs: WordPress Integration & Identity Bridge, All forms, All Concepts, the Living AI Session & Development Handoff, and the Other Living Documents plan.
 
+## Shared files
+
+- [Concern system charter](shared/concern-system-charter.md): the concern-system charter that the Engine & API and Plugins & Adapters docs share and link to.
+
 ## Status notes
 
 Short blockquotes that start with **Status update (Dec 2026)** mark places where a product repository has moved past what a section describes. They point to the current authority and leave the original wording in place.
@@ -26,7 +30,7 @@ Short blockquotes that start with **Status update (Dec 2026)** mark places where
 
 These are recorded here rather than fixed, because each one changes structure or wording:
 
-- **Copied charter:** the Engine & API and Plugins & Adapters docs each open with a copy of the Interface doc's concern-system charter, including the line "Repository: Interface". The copies have drifted from the Interface version.
+- **Interface charter:** the Engine & API and Plugins & Adapters docs now link to the shared concern system charter. The Interface (Builder) doc still opens with its own, different version of it.
 - **Database doc title:** the file is named for the database, but its content is the Community Knowledge & Domain Panel System.
 - **Conversation leftovers:** several docs end with pasted conversation text. In the Validator doc it follows the "Everything after this is currently unimportant" marker, and the Engine & API tail holds unique determinism material worth keeping.
 - **Escaped Markdown:** the Validator doc, and parts of the Interface and Plugins docs, contain Markdown that was typed into Google Docs, so the export escaped it (`\#\#`, `` \`\`\` ``) and GitHub shows it as plain text.
