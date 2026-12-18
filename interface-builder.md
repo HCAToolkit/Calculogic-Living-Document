@@ -312,15 +312,17 @@ During export, each Configuration contributes its concern segments to the corres
 
 A Configuration JSON acts as a declarative blueprint describing how its contents map to concern files.
 
-{  
-"id": "core-motivations",  
-"build": { "containers": \[ ... \] },  
-"build\_style": { "styles": \[ ... \] },  
-"logic": { "rules": \[ ... \] },  
-"knowledge": { "references": \[ ... \] },  
-"results": { "outputs": \[ ... \] },  
-"results\_style": { "styles": \[ ... \] }  
+```json
+{
+"id": "core-motivations",
+"build": { "containers": [ ... ] },
+"build_style": { "styles": [ ... ] },
+"logic": { "rules": [ ... ] },
+"knowledge": { "references": [ ... ] },
+"results": { "outputs": [ ... ] },
+"results_style": { "styles": [ ... ] }
 }
+```
 
 Export Process
 
@@ -626,322 +628,332 @@ It is both a creative engine and a teaching system, where atomic thought becomes
 
 1\) Constants & Enums (recommended)
 
-{  
-"\$constants": {  
-"concerns": \["Build", "BuildStyle", "Logic", "Knowledge", "Results", "ResultsStyle"\],  
-"foundationalTypes": \["Primitive", "StyleUnit", "Computation", "Container", "Reference", "Result"\],  
-"containerTypes": \["layout", "function", "conditional", "loop", "evaluator", "group"\],  
-"visibility": \["public", "private", "official"\]  
-}  
+```json
+{
+"$constants": {
+"concerns": ["Build", "BuildStyle", "Logic", "Knowledge", "Results", "ResultsStyle"],
+"foundationalTypes": ["Primitive", "StyleUnit", "Computation", "Container", "Reference", "Result"],
+"containerTypes": ["layout", "function", "conditional", "loop", "evaluator", "group"],
+"visibility": ["public", "private", "official"]
 }
+}
+```
 
 # 2\) Base Shapes (composition contract)
 
 > Only the Configuration has concern tabs. Everything inside it is ordered exactly as it appears visually (per tab).
 
-{  
-"Configuration": {  
-"id": "cfg-uid",  
-"type": "Container",  
-"meta": {  
-"name": "Human Name",  
-"author": "System",  
-"visibility": "public",  
-"created": "2025-10-30T20:00:00Z",  
-"updated": "2025-10-30T20:00:00Z",  
-"description": "Purpose of this configuration"  
-},  
-"Build":    { "sequence": \[\] },  
-"BuildStyle":{ "sequence": \[\] },  
-"Logic": { "sequence": \[\] },  
-"Knowledge":{ "sequence": \[\] },  
-"Results":  { "sequence": \[\] },  
-"ResultsStyle": { "sequence": \[\] }  
+```json
+{
+"Configuration": {
+"id": "cfg-uid",
+"type": "Container",
+"meta": {
+"name": "Human Name",
+"author": "System",
+"visibility": "public",
+"created": "2025-10-30T20:00:00Z",
+"updated": "2025-10-30T20:00:00Z",
+"description": "Purpose of this configuration"
+},
+"Build":    { "sequence": [] },
+"BuildStyle":{ "sequence": [] },
+"Logic": { "sequence": [] },
+"Knowledge":{ "sequence": [] },
+"Results":  { "sequence": [] },
+"ResultsStyle": { "sequence": [] }
 },
 
-"Atomic": {  
-"id": "atom-uid",  
-"type": "AtomicComponent",  
-"meta": {  
-"foundationalType": "Primitive",  
-"label": "User-facing label or intent",  
-"notes": "Design/dev notes; becomes a comment on export"  
-},  
-"data": { }  
+"Atomic": {
+"id": "atom-uid",
+"type": "AtomicComponent",
+"meta": {
+"foundationalType": "Primitive",
+"label": "User-facing label or intent",
+"notes": "Design/dev notes; becomes a comment on export"
+},
+"data": { }
 },
 
-"ContainerNode": {  
-"id": "ctr-uid",  
-"type": "Container",  
-"meta": {  
-"foundationalType": "Container",  
-"containerType": "layout",  
-"name": "Group or Function Name",  
-"notes": "Why this group/function exists"  
-},  
-"sequence": \[\]  
-}  
+"ContainerNode": {
+"id": "ctr-uid",
+"type": "Container",
+"meta": {
+"foundationalType": "Container",
+"containerType": "layout",
+"name": "Group or Function Name",
+"notes": "Why this group/function exists"
+},
+"sequence": []
 }
+}
+```
 
 # 3\) Sequence Item Shapes per Concern
 
 Each entry inside a sequence is one of these shapes. Keep visual order.
 
-{  
-"SeqAtomic": {  
-"kind": "Atomic",  
-"ref": "atom-uid",  
-"meta": {  
-"role": "field\|style\|var\|op\|ref\|result",  
-"origin": "ui:dropdown:checkbox",  
-"lineage": \["cfg-uid", "ctr-uid?"\]  
-},  
-"props": { }  
+```json
+{
+"SeqAtomic": {
+"kind": "Atomic",
+"ref": "atom-uid",
+"meta": {
+"role": "field|style|var|op|ref|result",
+"origin": "ui:dropdown:checkbox",
+"lineage": ["cfg-uid", "ctr-uid?"]
+},
+"props": { }
 },
 
-"SeqContainer": {  
-"kind": "Container",  
-"ref": "ctr-uid",  
-"meta": {  
-"containerType": "layout\|function\|conditional\|loop\|evaluator\|group",  
-"origin": "ui:toggle:function"  
-},  
-"sequence": \[\]  
-}  
+"SeqContainer": {
+"kind": "Container",
+"ref": "ctr-uid",
+"meta": {
+"containerType": "layout|function|conditional|loop|evaluator|group",
+"origin": "ui:toggle:function"
+},
+"sequence": []
 }
+}
+```
 
 # 4\) Minimal, Valid Example (no subcontainers; two atomics in Build; single items elsewhere)
 
-{  
-"id": "cfg-001",  
-"type": "Container",  
-"meta": {  
-"name": "Enneagram Motivation Selector",  
-"author": "System",  
-"visibility": "public",  
-"created": "2025-10-30T20:00:00Z",  
-"updated": "2025-10-30T20:00:00Z",  
-"description": "Two checkboxes; one results display; synchronized across concerns"  
+```json
+{
+"id": "cfg-001",
+"type": "Container",
+"meta": {
+"name": "Enneagram Motivation Selector",
+"author": "System",
+"visibility": "public",
+"created": "2025-10-30T20:00:00Z",
+"updated": "2025-10-30T20:00:00Z",
+"description": "Two checkboxes; one results display; synchronized across concerns"
 },
 
-"Build": {  
-"sequence": \[  
-{  
-"kind": "Atomic",  
-"ref": "atom-001",  
-"meta": {  
-"role": "field",  
-"origin": "ui:dropdown:checkbox",  
-"lineage": \["cfg-001"\]  
-},  
-"props": {  
-"domType": "input",  
-"type": "checkbox",  
-"label": "I strive to be the best version of myself."  
-}  
-},  
-{  
-"kind": "Atomic",  
-"ref": "atom-002",  
-"meta": {  
-"role": "field",  
-"origin": "ui:dropdown:checkbox",  
-"lineage": \["cfg-001"\]  
-},  
-"props": {  
-"domType": "input",  
-"type": "checkbox",  
-"label": "Option 2"  
-}  
-}  
-\]  
+"Build": {
+"sequence": [
+{
+"kind": "Atomic",
+"ref": "atom-001",
+"meta": {
+"role": "field",
+"origin": "ui:dropdown:checkbox",
+"lineage": ["cfg-001"]
 },
-
-"BuildStyle": {  
-"sequence": \[  
-{  
-"kind": "Atomic",  
-"ref": "atom-001",  
-"meta": {  
-"role": "style",  
-"origin": "ui:style:accent-color",  
-"lineage": \["cfg-001"\]  
-},  
-"props": {  
-"selector": "\#atom-001",  
-"style": {  
-"accent-color": "\#4CAF50",  
-"margin": "6px"  
-}  
-}  
-},  
-{  
-"kind": "Atomic",  
-"ref": "atom-002",  
-"meta": {  
-"role": "style",  
-"origin": "ui:style:accent-color",  
-"lineage": \["cfg-001"\]  
-},  
-"props": {  
-"selector": "\#atom-002",  
-"style": {  
-"accent-color": "\#2196F3",  
-"margin": "6px"  
-}  
-}  
-}  
-\]  
-},
-
-"Logic": {  
-"sequence": \[  
-{  
-"kind": "Container",  
-"ref": "ctr-fn-001",  
-"meta": {  
-"containerType": "function",  
-"origin": "ui:toggle:function",  
-"lineage": \["cfg-001"\]  
-},  
-"sequence": \[  
-{  
-"kind": "Atomic",  
-"ref": "atom-001",  
-"meta": { "role": "event", "origin": "ui:logic:onChange", "lineage": \["cfg-001","ctr-fn-001"\] },  
-"props": {  
-"onChange": {  
-"if": "checked \== true",  
-"then": "incrementScore('Type3',1)",  
-"else": "decrementScore('Type3',1)"  
-}  
-}  
-},  
-{  
-"kind": "Atomic",  
-"ref": "atom-002",  
-"meta": { "role": "event", "origin": "ui:logic:onChange", "lineage": \["cfg-001","ctr-fn-001"\] },  
-"props": {  
-"onChange": {  
-"if": "checked \== true",  
-"then": "incrementScore('Type4',1)",  
-"else": "decrementScore('Type4',1)"  
-}  
-}  
-}  
-\]  
-}  
-\]  
-},
-
-"Knowledge": {  
-"sequence": \[  
-{  
-"kind": "Atomic",  
-"ref": "atom-001",  
-"meta": { "role": "reference", "origin": "ui:map:reference", "lineage": \["cfg-001"\] },  
-"props": { "reference": "Enneagram.Type3.Motivation" }  
-},  
-{  
-"kind": "Atomic",  
-"ref": "atom-002",  
-"meta": { "role": "reference", "origin": "ui:map:reference", "lineage": \["cfg-001"\] },  
-"props": { "reference": "Enneagram.Type4.Motivation" }  
-}  
-\]  
-},
-
-"Results": {  
-"sequence": \[  
-{  
-"kind": "Atomic",  
-"ref": "atom-res-001",  
-"meta": { "role": "result", "origin": "ui:results:calc", "lineage": \["cfg-001"\] },  
-"props": {  
-"outputKey": "topType",  
-"calculation": "argmax(scores)",  
-"dependsOn": \["Type3","Type4"\]  
-}  
-}  
-\]  
-},
-
-"ResultsStyle": {  
-"sequence": \[  
-{  
-"kind": "Atomic",  
-"ref": "atom-resview-001",  
-"meta": { "role": "render", "origin": "ui:view:text", "lineage": \["cfg-001"\] },  
-"props": {  
-"selector": "\#result-display",  
-"template": "Your top Enneagram type is: {{ topType }}"  
-}  
-}  
-\]  
-},
-
-"atoms": \[  
-{  
-"id": "atom-001",  
-"type": "AtomicComponent",  
-"meta": {  
-"foundationalType": "Primitive",  
-"label": "Motivation Checkbox — Type 3",  
-"notes": "Adds to Type3 when selected"  
-},  
-"data": { "dataType": "boolean", "defaultValue": false }  
-},  
-{  
-"id": "atom-002",  
-"type": "AtomicComponent",  
-"meta": {  
-"foundationalType": "Primitive",  
-"label": "Motivation Checkbox — Type 4",  
-"notes": "Adds to Type4 when selected"  
-},  
-"data": { "dataType": "boolean", "defaultValue": false }  
-}  
-\],
-
-"containers": \[  
-{  
-"id": "ctr-fn-001",  
-"type": "Container",  
-"meta": {  
-"foundationalType": "Container",  
-"containerType": "function",  
-"name": "MotivationScoreLogic",  
-"notes": "Event handlers for checkbox changes"  
-},  
-"sequence": \[\]  
-}  
-\]  
+"props": {
+"domType": "input",
+"type": "checkbox",
+"label": "I strive to be the best version of myself."
 }
+},
+{
+"kind": "Atomic",
+"ref": "atom-002",
+"meta": {
+"role": "field",
+"origin": "ui:dropdown:checkbox",
+"lineage": ["cfg-001"]
+},
+"props": {
+"domType": "input",
+"type": "checkbox",
+"label": "Option 2"
+}
+}
+]
+},
+
+"BuildStyle": {
+"sequence": [
+{
+"kind": "Atomic",
+"ref": "atom-001",
+"meta": {
+"role": "style",
+"origin": "ui:style:accent-color",
+"lineage": ["cfg-001"]
+},
+"props": {
+"selector": "#atom-001",
+"style": {
+"accent-color": "#4CAF50",
+"margin": "6px"
+}
+}
+},
+{
+"kind": "Atomic",
+"ref": "atom-002",
+"meta": {
+"role": "style",
+"origin": "ui:style:accent-color",
+"lineage": ["cfg-001"]
+},
+"props": {
+"selector": "#atom-002",
+"style": {
+"accent-color": "#2196F3",
+"margin": "6px"
+}
+}
+}
+]
+},
+
+"Logic": {
+"sequence": [
+{
+"kind": "Container",
+"ref": "ctr-fn-001",
+"meta": {
+"containerType": "function",
+"origin": "ui:toggle:function",
+"lineage": ["cfg-001"]
+},
+"sequence": [
+{
+"kind": "Atomic",
+"ref": "atom-001",
+"meta": { "role": "event", "origin": "ui:logic:onChange", "lineage": ["cfg-001","ctr-fn-001"] },
+"props": {
+"onChange": {
+"if": "checked == true",
+"then": "incrementScore('Type3',1)",
+"else": "decrementScore('Type3',1)"
+}
+}
+},
+{
+"kind": "Atomic",
+"ref": "atom-002",
+"meta": { "role": "event", "origin": "ui:logic:onChange", "lineage": ["cfg-001","ctr-fn-001"] },
+"props": {
+"onChange": {
+"if": "checked == true",
+"then": "incrementScore('Type4',1)",
+"else": "decrementScore('Type4',1)"
+}
+}
+}
+]
+}
+]
+},
+
+"Knowledge": {
+"sequence": [
+{
+"kind": "Atomic",
+"ref": "atom-001",
+"meta": { "role": "reference", "origin": "ui:map:reference", "lineage": ["cfg-001"] },
+"props": { "reference": "Enneagram.Type3.Motivation" }
+},
+{
+"kind": "Atomic",
+"ref": "atom-002",
+"meta": { "role": "reference", "origin": "ui:map:reference", "lineage": ["cfg-001"] },
+"props": { "reference": "Enneagram.Type4.Motivation" }
+}
+]
+},
+
+"Results": {
+"sequence": [
+{
+"kind": "Atomic",
+"ref": "atom-res-001",
+"meta": { "role": "result", "origin": "ui:results:calc", "lineage": ["cfg-001"] },
+"props": {
+"outputKey": "topType",
+"calculation": "argmax(scores)",
+"dependsOn": ["Type3","Type4"]
+}
+}
+]
+},
+
+"ResultsStyle": {
+"sequence": [
+{
+"kind": "Atomic",
+"ref": "atom-resview-001",
+"meta": { "role": "render", "origin": "ui:view:text", "lineage": ["cfg-001"] },
+"props": {
+"selector": "#result-display",
+"template": "Your top Enneagram type is: {{ topType }}"
+}
+}
+]
+},
+
+"atoms": [
+{
+"id": "atom-001",
+"type": "AtomicComponent",
+"meta": {
+"foundationalType": "Primitive",
+"label": "Motivation Checkbox — Type 3",
+"notes": "Adds to Type3 when selected"
+},
+"data": { "dataType": "boolean", "defaultValue": false }
+},
+{
+"id": "atom-002",
+"type": "AtomicComponent",
+"meta": {
+"foundationalType": "Primitive",
+"label": "Motivation Checkbox — Type 4",
+"notes": "Adds to Type4 when selected"
+},
+"data": { "dataType": "boolean", "defaultValue": false }
+}
+],
+
+"containers": [
+{
+"id": "ctr-fn-001",
+"type": "Container",
+"meta": {
+"foundationalType": "Container",
+"containerType": "function",
+"name": "MotivationScoreLogic",
+"notes": "Event handlers for checkbox changes"
+},
+"sequence": []
+}
+]
+}
+```
 
 # 5\) With Subcontainers (compact pattern)
 
-{  
-"Logic": {  
-"sequence": \[  
-{  
-"kind": "Container",  
-"ref": "ctr-fn-main",  
-"meta": { "containerType": "function", "lineage": \["cfg-002"\] },  
-"sequence": \[  
-{  
-"kind": "Container",  
-"ref": "ctr-if-teen",  
-"meta": { "containerType": "conditional", "lineage": \["cfg-002","ctr-fn-main"\] },  
-"sequence": \[  
-{ "kind": "Atomic", "ref": "atom-age", "meta": { "role": "var" }, "props": { "expression": "get('age')" } },  
-{ "kind": "Atomic", "ref": "atom-teen-branch", "meta": { "role": "op" }, "props": { "if": "age \>= 13 && age \<= 19", "then": "set('segment','teen')" } }  
-\]  
-}  
-\]  
-}  
-\]  
-}  
+```json
+{
+"Logic": {
+"sequence": [
+{
+"kind": "Container",
+"ref": "ctr-fn-main",
+"meta": { "containerType": "function", "lineage": ["cfg-002"] },
+"sequence": [
+{
+"kind": "Container",
+"ref": "ctr-if-teen",
+"meta": { "containerType": "conditional", "lineage": ["cfg-002","ctr-fn-main"] },
+"sequence": [
+{ "kind": "Atomic", "ref": "atom-age", "meta": { "role": "var" }, "props": { "expression": "get('age')" } },
+{ "kind": "Atomic", "ref": "atom-teen-branch", "meta": { "role": "op" }, "props": { "if": "age >= 13 && age <= 19", "then": "set('segment','teen')" } }
+]
 }
+]
+}
+]
+}
+}
+```
 
 # 6\) Lineage & Meta-to-Comment Rule (engine hint)
 
@@ -1019,33 +1031,37 @@ Configuration is not like a module in programming. It’s like a **concern-separ
 
 ## 3\. IR Envelope (per Configuration)
 
-{  
-  "irVersion": "1.2.0",  
-  "schema": { "id": "cl.ir", "ver": "1.2.0" },  
-  "compat": { "idSchema": "1.x", "logicAPI": "\>=2.0 \<3.0" },  
-  "migration": {  
-    "strategy": "auto \| semi-auto \| manual",  
-    "paths": { "1.1.0": "auto", "1.0.0": "migrations/1.0.0-\>1.1.0.js" }  
-  }  
-}  
+```json
+{
+  "irVersion": "1.2.0",
+  "schema": { "id": "cl.ir", "ver": "1.2.0" },
+  "compat": { "idSchema": "1.x", "logicAPI": ">=2.0 <3.0" },
+  "migration": {
+    "strategy": "auto | semi-auto | manual",
+    "paths": { "1.1.0": "auto", "1.0.0": "migrations/1.0.0->1.1.0.js" }
+  }
+}
+```
 ---
 
 ## 4\. IDs, Namespacing, Collisions
 
-{  
-  "idRules": {  
-    "atom":  "atom::{type}::{slug}",  
-    "node":  "node::{8charHash}",  
-    "ctr":   "ctr::{slug}",  
-    "sub":   "sub::{slug}::{8charHash}",  
-    "kb":    "kb::{scope}::{type}::{key}",  
-    "reservedPrefixes": \["sys::","engine::","plugin::"\]  
-  },  
-  "idPolicy": {  
-    "onImportCollision": "autoRename+audit",  
-    "onManualCollision": "block+explain"  
-  }  
-}  
+```json
+{
+  "idRules": {
+    "atom":  "atom::{type}::{slug}",
+    "node":  "node::{8charHash}",
+    "ctr":   "ctr::{slug}",
+    "sub":   "sub::{slug}::{8charHash}",
+    "kb":    "kb::{scope}::{type}::{key}",
+    "reservedPrefixes": ["sys::","engine::","plugin::"]
+  },
+  "idPolicy": {
+    "onImportCollision": "autoRename+audit",
+    "onManualCollision": "block+explain"
+  }
+}
+```
 ---
 
 ## 5\. Entity Definitions (Normative)
@@ -1058,20 +1074,22 @@ Examples: ui.slider, ui.input, logic.compare, style.rule, result.block, kb.ref.
 
 IR Shape (instance)
 
-{  
-  "id": "atom::ui.slider::empathy",  
-  "kind": "ui",  
-  "type": "ui.slider",  
-  "props": {  
-    "label": "Empathy",  
-    "min": 0,  
-    "max": 10,  
-    "step": 1,  
-    "valueBinding": "state.empathy"  
-  },  
-  "a11y": { "role": "slider", "ariaLabel": "Empathy" },  
-  "meta": { "originId": "template::ui.slider@1.3.0", "desc": "User empathy rating" }  
+```json
+{
+  "id": "atom::ui.slider::empathy",
+  "kind": "ui",
+  "type": "ui.slider",
+  "props": {
+    "label": "Empathy",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "valueBinding": "state.empathy"
+  },
+  "a11y": { "role": "slider", "ariaLabel": "Empathy" },
+  "meta": { "originId": "template::ui.slider@1.3.0", "desc": "User empathy rating" }
 }
+```
 
 Rules
 
@@ -1091,15 +1109,17 @@ Intent: Structural and semantic scope; owns order and child references.
 
 IR Shape
 
-{  
-  "id": "ctr::coreMotivations",  
-  "type": "container",  
-  "children": \["sub::intro::a1b2c3", "atom::ui.slider::empathy"\],  
-  "bindings": {  
-    "state": { "segment": "derived.segment" }  
-  },  
-  "meta": { "anchor": "core-motivations", "desc": "Primary section" }  
+```json
+{
+  "id": "ctr::coreMotivations",
+  "type": "container",
+  "children": ["sub::intro::a1b2c3", "atom::ui.slider::empathy"],
+  "bindings": {
+    "state": { "segment": "derived.segment" }
+  },
+  "meta": { "anchor": "core-motivations", "desc": "Primary section" }
 }
+```
 
 Rules
 
@@ -1117,13 +1137,15 @@ Intent: Inner scope with local overrides; inherits parent bindings.
 
 IR Shape
 
-{  
-  "id": "sub::intro::a1b2c3",  
-  "type": "subcontainer",  
-  "children": \["atom::ui.text::introCopy"\],  
-  "overrides": { "layout": { "gap": 8 } },  
-  "meta": { "anchor": "intro" }  
+```json
+{
+  "id": "sub::intro::a1b2c3",
+  "type": "subcontainer",
+  "children": ["atom::ui.text::introCopy"],
+  "overrides": { "layout": { "gap": 8 } },
+  "meta": { "anchor": "intro" }
 }
+```
 
 Rules
 
@@ -1135,49 +1157,53 @@ Rules
 
 ## 6\. Cross-Concern Organization (per Configuration)
 
-{  
-  "build": {  
-    "root": "ctr::coreMotivations",  
-    "nodes": \["ctr::coreMotivations","sub::intro::a1b2c3","atom::ui.slider::empathy"\]  
-  },  
-  "build\_view": {  
-    "styles": \[  
-      { "select": "\[data-anchor='core-motivations'\]", "props": { "padding": "16px" } }  
-    \]  
-  },  
-  "logic": {  
-    "rules": \[  
-      {  
-        "id": "rule::presence::empathyRequired",  
-        "if": { "exists": "atom::ui.slider::empathy" },  
-        "then": \[{ "validate": { "target": "atom::ui.slider::empathy", "type": "required" } }\],  
-        "origin": "auto"  // link from build.required  
-      }  
-    \]  
-  },  
-  "knowledge": {  
-    "refs": \[{ "id": "kb::global::traits::empathy", "type": "number", "ver": "2.3.0" }\]  
-  },  
-  "results": {  
-    "blocks": \[{ "id": "result::summary", "from": "state.empathy", "render": "score" }\]  
-  },  
-  "results\_view": {  
-    "styles": \[{ "select": "\[data-result='summary'\]", "props": { "fontWeight": 700 } }\]  
-  }  
-}  
+```jsonc
+{
+  "build": {
+    "root": "ctr::coreMotivations",
+    "nodes": ["ctr::coreMotivations","sub::intro::a1b2c3","atom::ui.slider::empathy"]
+  },
+  "build_view": {
+    "styles": [
+      { "select": "[data-anchor='core-motivations']", "props": { "padding": "16px" } }
+    ]
+  },
+  "logic": {
+    "rules": [
+      {
+        "id": "rule::presence::empathyRequired",
+        "if": { "exists": "atom::ui.slider::empathy" },
+        "then": [{ "validate": { "target": "atom::ui.slider::empathy", "type": "required" } }],
+        "origin": "auto"  // link from build.required
+      }
+    ]
+  },
+  "knowledge": {
+    "refs": [{ "id": "kb::global::traits::empathy", "type": "number", "ver": "2.3.0" }]
+  },
+  "results": {
+    "blocks": [{ "id": "result::summary", "from": "state.empathy", "render": "score" }]
+  },
+  "results_view": {
+    "styles": [{ "select": "[data-result='summary']", "props": { "fontWeight": 700 } }]
+  }
+}
+```
 ---
 
 ## 7\. Cross-Concern Links (Declarative & Bi-Directional)
 
 Link Contract Example (Required → Validation)
 
-{  
-  "link": "build.required \-\> logic.validation.presence",  
-  "forward":  "toggle(required:true) adds rule {origin:auto}",  
-  "reverse":  "delete(rule where origin=auto) toggles required:false",  
-  "conflict": "if manual rule exists: prompt replace \| keep-both \| cancel",  
-  "ui": { "autoIcon": "🔗", "manualIcon": "⛓", "conflictIcon": "⚠️" }  
+```json
+{
+  "link": "build.required -> logic.validation.presence",
+  "forward":  "toggle(required:true) adds rule {origin:auto}",
+  "reverse":  "delete(rule where origin=auto) toggles required:false",
+  "conflict": "if manual rule exists: prompt replace | keep-both | cancel",
+  "ui": { "autoIcon": "🔗", "manualIcon": "⛓", "conflictIcon": "⚠️" }
 }
+```
 
 Properties
 
@@ -1207,14 +1233,16 @@ Properties
 
 ## 9\. Validation (Draft / Strict / Import)
 
-{  
-  "validation": {  
-    "mode": "draft\|strict\|import",  
-    "rules": \["schema","crossRef","perfLimits","security","deps","a11y"\],  
-    "severity": { "info": true, "warn": true, "error": true },  
-    "publishBlocksOn": \["error"\]  
-  }  
+```json
+{
+  "validation": {
+    "mode": "draft|strict|import",
+    "rules": ["schema","crossRef","perfLimits","security","deps","a11y"],
+    "severity": { "info": true, "warn": true, "error": true },
+    "publishBlocksOn": ["error"]
+  }
 }
+```
 
 * Draft: debounced, async; never blocks.
 
@@ -1226,14 +1254,16 @@ Properties
 
 ## 10\. Performance Budgets
 
-{  
-  "complexityLimits": {  
-    "base": { "maxComponentsPerContainer": 50, "maxNestingDepth": 5 },  
-    "profiles": { "mobile": { "maxComponentsPerContainer": 20 } },  
-    "warnAtPercent": \[80,90,100\],  
-    "degradation": "virtualize \| warn"  
-  }  
+```json
+{
+  "complexityLimits": {
+    "base": { "maxComponentsPerContainer": 50, "maxNestingDepth": 5 },
+    "profiles": { "mobile": { "maxComponentsPerContainer": 20 } },
+    "warnAtPercent": [80,90,100],
+    "degradation": "virtualize | warn"
+  }
 }
+```
 
 UI shows a live complexity meter; telemetry (opt-in) samples perf beacons.
 
@@ -1241,22 +1271,24 @@ UI shows a live complexity meter; telemetry (opt-in) samples perf beacons.
 
 ## 11\. Security & A11y (Baseline)
 
-{  
-  "security": {  
-    "sandbox": { "runner": "webworker", "allow": \["timers","math"\], "deny": \["fetch","eval","dom","storage"\] },  
-    "templateEscaping": "auto-escape-html",  
-    "sanitizers": { "html": "DOMPurify", "style": "strict", "logic": "op-allowlist" },  
-    "csp": "default-src 'none'; img-src data:; style-src 'self'; script-src 'self' 'strict-dynamic'",  
-    "sri": true  
-  },  
-  "a11y": {  
-    "rolesRequired": true,  
-    "labelsRequired": true,  
-    "minContrast": 4.5,  
-    "keyboardParity": true,  
-    "minTouchTargetPx": 44  
-  }  
-}  
+```json
+{
+  "security": {
+    "sandbox": { "runner": "webworker", "allow": ["timers","math"], "deny": ["fetch","eval","dom","storage"] },
+    "templateEscaping": "auto-escape-html",
+    "sanitizers": { "html": "DOMPurify", "style": "strict", "logic": "op-allowlist" },
+    "csp": "default-src 'none'; img-src data:; style-src 'self'; script-src 'self' 'strict-dynamic'",
+    "sri": true
+  },
+  "a11y": {
+    "rolesRequired": true,
+    "labelsRequired": true,
+    "minContrast": 4.5,
+    "keyboardParity": true,
+    "minTouchTargetPx": 44
+  }
+}
+```
 ---
 
 ## 12\. Export Shape (Deterministic)
@@ -1277,18 +1309,20 @@ UI shows a live complexity meter; telemetry (opt-in) samples perf beacons.
 
 ## 13\. Testing & Goldens
 
-{  
-  "testSuite": {  
-    "name": "EmpathyRequired",  
-    "target": "ctr::coreMotivations",  
-    "assertions": \[  
-      "exists(atom::ui.slider::empathy)",  
-      "link(build.required \-\> logic.validation.presence)"  
-    \],  
-    "goldenExports": \["build.tsx","logic.ts","results.tsx"\],  
-    "perfBudgets": { "previewRenderMs\_p50": 12, "publishMs\_p95": 800 }  
-  }  
+```json
+{
+  "testSuite": {
+    "name": "EmpathyRequired",
+    "target": "ctr::coreMotivations",
+    "assertions": [
+      "exists(atom::ui.slider::empathy)",
+      "link(build.required -> logic.validation.presence)"
+    ],
+    "goldenExports": ["build.tsx","logic.ts","results.tsx"],
+    "perfBudgets": { "previewRenderMs_p50": 12, "publishMs_p95": 800 }
+  }
 }
+```
 
 * Round-trip: IR → Export → Parse → IR′ must preserve structure/order/IDs.
 
@@ -1300,10 +1334,12 @@ UI shows a live complexity meter; telemetry (opt-in) samples perf beacons.
 
 Build
 
-{  
-  "id": "ctr::coreMotivations",  
-  "children": \["atom::ui.slider::empathy"\]  
+```json
+{
+  "id": "ctr::coreMotivations",
+  "children": ["atom::ui.slider::empathy"]
 }
+```
 
 BuildStyle
 
@@ -1311,13 +1347,15 @@ BuildStyle
 
 Logic (via link from required)
 
-{  
-  "rules": \[{  
-    "id":"rule::presence::empathyRequired",  
-    "validate": { "target":"atom::ui.slider::empathy", "type":"required" },  
-    "origin":"auto"  
-  }\]  
+```json
+{
+  "rules": [{
+    "id":"rule::presence::empathyRequired",
+    "validate": { "target":"atom::ui.slider::empathy", "type":"required" },
+    "origin":"auto"
+  }]
 }
+```
 
 Results
 
@@ -1347,181 +1385,183 @@ Outcome: With this section, Atoms and (Sub)Containers are formally defined as pr
 
 # Potentially for later
 
-{  
-  "catalogVersion": "1.2.0",  
-  "atoms": \[  
-    /\* ───────────── UI (HTML primitives) ───────────── \*/  
-    { "id": "ui.text",     "kind": "ui",  
-      "props": { "value":{"type":"string"}, "as":{"type":"enum","values":\["p","span","h1","h2","h3","h4","h5","h6"\],"default":"p"} },  
+```json
+{
+  "catalogVersion": "1.2.0",
+  "atoms": [
+    /* ───────────── UI (HTML primitives) ───────────── */
+    { "id": "ui.text",     "kind": "ui",
+      "props": { "value":{"type":"string"}, "as":{"type":"enum","values":["p","span","h1","h2","h3","h4","h5","h6"],"default":"p"} },
       "a11y": { "labelRequired": false } },
 
-    { "id": "ui.input",    "kind": "ui",  
-      "props": { "type":{"type":"enum","values":\["text","number","email","password"\],"default":"text"},  
-                 "label":{"type":"string"}, "placeholder":{"type":"string"},  
-                 "min":{"type":"number"}, "max":{"type":"number"}, "step":{"type":"number"},  
-                 "valueBinding":{"type":"string"} },  
-      "events": \["onChange","onBlur"\], "a11y": { "labelRequired": true } },
+    { "id": "ui.input",    "kind": "ui",
+      "props": { "type":{"type":"enum","values":["text","number","email","password"],"default":"text"},
+                 "label":{"type":"string"}, "placeholder":{"type":"string"},
+                 "min":{"type":"number"}, "max":{"type":"number"}, "step":{"type":"number"},
+                 "valueBinding":{"type":"string"} },
+      "events": ["onChange","onBlur"], "a11y": { "labelRequired": true } },
 
-    { "id": "ui.checkbox", "kind": "ui",  
-      "props": { "label":{"type":"string"}, "checked":{"type":"boolean"}, "valueBinding":{"type":"string"} },  
-      "events": \["onChange"\], "a11y": { "labelRequired": true } },
+    { "id": "ui.checkbox", "kind": "ui",
+      "props": { "label":{"type":"string"}, "checked":{"type":"boolean"}, "valueBinding":{"type":"string"} },
+      "events": ["onChange"], "a11y": { "labelRequired": true } },
 
-    { "id": "ui.select",   "kind": "ui",  
-      "props": { "label":{"type":"string"},  
-                 "options":{"type":"list","items":{"type":"object","props":{"value":"string","label":"string"}}},  
-                 "valueBinding":{"type":"string"} },  
-      "events": \["onChange"\], "a11y": { "labelRequired": true } },
+    { "id": "ui.select",   "kind": "ui",
+      "props": { "label":{"type":"string"},
+                 "options":{"type":"list","items":{"type":"object","props":{"value":"string","label":"string"}}},
+                 "valueBinding":{"type":"string"} },
+      "events": ["onChange"], "a11y": { "labelRequired": true } },
 
-    { "id": "ui.button",   "kind": "ui",  
-      "props": { "label":{"type":"string"}, "variant":{"type":"enum","values":\["solid","ghost","link"\],"default":"solid"} },  
-      "events": \["onClick"\], "a11y": {} },
+    { "id": "ui.button",   "kind": "ui",
+      "props": { "label":{"type":"string"}, "variant":{"type":"enum","values":["solid","ghost","link"],"default":"solid"} },
+      "events": ["onClick"], "a11y": {} },
 
-    { "id": "ui.image",    "kind": "ui",  
-      "props": { "src":{"type":"string"}, "alt":{"type":"string"}, "width":{"type":"number"}, "height":{"type":"number"}, "fit":{"type":"enum","values":\["cover","contain","fill","none","scale-down"\]} },  
+    { "id": "ui.image",    "kind": "ui",
+      "props": { "src":{"type":"string"}, "alt":{"type":"string"}, "width":{"type":"number"}, "height":{"type":"number"}, "fit":{"type":"enum","values":["cover","contain","fill","none","scale-down"]} },
       "a11y": { "altRequired": true } },
 
-    { "id": "ui.link",     "kind": "ui",  
-      "props": { "href":{"type":"string"}, "label":{"type":"string"}, "target":{"type":"enum","values":\["\_self","\_blank"\],"default":"\_self"}, "rel":{"type":"string"} },  
-      "events": \["onClick"\], "a11y": {} },
+    { "id": "ui.link",     "kind": "ui",
+      "props": { "href":{"type":"string"}, "label":{"type":"string"}, "target":{"type":"enum","values":["_self","_blank"],"default":"_self"}, "rel":{"type":"string"} },
+      "events": ["onClick"], "a11y": {} },
 
-    { "id": "ui.form",     "kind": "ui",  
-      "props": { "method":{"type":"enum","values":\["get","post"\],"default":"get"}, "action":{"type":"string"} },  
-      "events": \["onSubmit"\], "a11y": {} },
+    { "id": "ui.form",     "kind": "ui",
+      "props": { "method":{"type":"enum","values":["get","post"],"default":"get"}, "action":{"type":"string"} },
+      "events": ["onSubmit"], "a11y": {} },
 
-    { "id": "ui.icon",     "kind": "ui",  
-      "props": { "name":{"type":"string"}, "title":{"type":"string"}, "ariaHidden":{"type":"boolean","default":false} },  
+    { "id": "ui.icon",     "kind": "ui",
+      "props": { "name":{"type":"string"}, "title":{"type":"string"}, "ariaHidden":{"type":"boolean","default":false} },
       "a11y": {} },
 
-    { "id": "ui.progress", "kind": "ui",  
-      "props": { "value":{"type":"number"}, "max":{"type":"number","default":100}, "label":{"type":"string"} },  
+    { "id": "ui.progress", "kind": "ui",
+      "props": { "value":{"type":"number"}, "max":{"type":"number","default":100}, "label":{"type":"string"} },
       "a11y": { "labelRequired": false } },
 
-    { "id": "ui.details",  "kind": "ui",  
-      "props": { "summary":{"type":"string"}, "open":{"type":"boolean","default":false} },  
+    { "id": "ui.details",  "kind": "ui",
+      "props": { "summary":{"type":"string"}, "open":{"type":"boolean","default":false} },
       "a11y": {} },
 
-    /\* ───────────── Layout (constructs/scopes) ───────────── \*/  
-    { "id": "layout.stack","kind":"layout",  
-      "props": { "direction":{"type":"enum","values":\["row","column"\],"default":"column"},  
-                 "gap":{"type":"number","default":8},  
-                 "align":{"type":"enum","values":\["start","center","end","stretch"\],"default":"start"},  
-                 "justify":{"type":"enum","values":\["start","center","end","between"\],"default":"start"},  
+    /* ───────────── Layout (constructs/scopes) ───────────── */
+    { "id": "layout.stack","kind":"layout",
+      "props": { "direction":{"type":"enum","values":["row","column"],"default":"column"},
+                 "gap":{"type":"number","default":8},
+                 "align":{"type":"enum","values":["start","center","end","stretch"],"default":"start"},
+                 "justify":{"type":"enum","values":["start","center","end","between"],"default":"start"},
                  "wrap":{"type":"boolean","default":false} } },
 
-    { "id": "layout.grid", "kind":"layout",  
+    { "id": "layout.grid", "kind":"layout",
       "props": { "columns":{"type":"number","default":2}, "rows":{"type":"number"}, "gap":{"type":"number","default":8}, "min":{"type":"number","default":250} } },
 
-    { "id": "layout.group","kind":"layout",  
-      "props": { "as":{"type":"enum","values":\["div","section","fieldset"\],"default":"div"}, "legend":{"type":"string"} } },
+    { "id": "layout.group","kind":"layout",
+      "props": { "as":{"type":"enum","values":["div","section","fieldset"],"default":"div"}, "legend":{"type":"string"} } },
 
-    { "id": "layout.repeat","kind":"layout",  
+    { "id": "layout.repeat","kind":"layout",
       "props": { "from":{"type":"expression"}, "itemName":{"type":"string"} } },
 
-    /\* ───────────── Style (CSS primitives) ───────────── \*/  
-    { "id": "style.rule",  "kind":"style",  
+    /* ───────────── Style (CSS primitives) ───────────── */
+    { "id": "style.rule",  "kind":"style",
       "props": { "select":{"type":"selector"}, "props":{"type":"object"} } },
 
-    { "id": "style.var",   "kind":"style",  
+    { "id": "style.var",   "kind":"style",
       "props": { "name":{"type":"string"}, "value":{"type":"string"} } },
 
-    { "id": "style.query", "kind":"style",  
-      "props": { "type":{"type":"enum","values":\["container","media"\],"default":"container"}, "when":{"type":"string"} } },
+    { "id": "style.query", "kind":"style",
+      "props": { "type":{"type":"enum","values":["container","media"],"default":"container"}, "when":{"type":"string"} } },
 
-    { "id": "style.flex",  "kind":"style",  
-      "props": { "select":{"type":"selector"}, "direction":{"type":"enum","values":\["row","column"\]}, "gap":{"type":"number"}, "justify":{"type":"string"}, "align":{"type":"string"}, "wrap":{"type":"boolean"} } },
+    { "id": "style.flex",  "kind":"style",
+      "props": { "select":{"type":"selector"}, "direction":{"type":"enum","values":["row","column"]}, "gap":{"type":"number"}, "justify":{"type":"string"}, "align":{"type":"string"}, "wrap":{"type":"boolean"} } },
 
-    { "id": "style.grid-template","kind":"style",  
+    { "id": "style.grid-template","kind":"style",
       "props": { "select":{"type":"selector"}, "cols":{"type":"string"}, "rows":{"type":"string"}, "areas":{"type":"array"} } },
 
-    { "id": "style.motion","kind":"style",  
+    { "id": "style.motion","kind":"style",
       "props": { "select":{"type":"selector"}, "transition":{"type":"string"}, "duration":{"type":"number"}, "easing":{"type":"string"} } },
 
-    /\* ───────────── Logic (TS primitives) ───────────── \*/  
-    { "id": "logic.state",   "kind":"logic",  
-      "props": { "name":{"type":"string"}, "type":{"type":"enum","values":\["number","string","boolean","object"\],"default":"number"}, "initial":{"type":"any"} } },
+    /* ───────────── Logic (TS primitives) ───────────── */
+    { "id": "logic.state",   "kind":"logic",
+      "props": { "name":{"type":"string"}, "type":{"type":"enum","values":["number","string","boolean","object"],"default":"number"}, "initial":{"type":"any"} } },
 
-    { "id": "logic.compute", "kind":"logic",  
+    { "id": "logic.compute", "kind":"logic",
       "props": { "expr":{"type":"expression"} } },
 
-    { "id": "logic.if",      "kind":"logic",  
+    { "id": "logic.if",      "kind":"logic",
       "props": { "cond":{"type":"expression"} } },
 
-    { "id": "logic.on",      "kind":"logic",  
-      "props": { "event":{"type":"enum","values":\["onChange","onClick","onSubmit"\]}, "target":{"type":"ref"}, "do":{"type":"actionList"} } },
+    { "id": "logic.on",      "kind":"logic",
+      "props": { "event":{"type":"enum","values":["onChange","onClick","onSubmit"]}, "target":{"type":"ref"}, "do":{"type":"actionList"} } },
 
-    { "id": "logic.validate","kind":"logic",  
-      "props": { "target":{"type":"ref"}, "rule":{"type":"enum","values":\["required","range","pattern"\]}, "args":{"type":"object"} } },
+    { "id": "logic.validate","kind":"logic",
+      "props": { "target":{"type":"ref"}, "rule":{"type":"enum","values":["required","range","pattern"]}, "args":{"type":"object"} } },
 
-    { "id": "logic.validateGroup","kind":"logic",  
-      "props": { "group":{"type":"ref"}, "rule":{"type":"enum","values":\["maxSelected"\]}, "args":{"type":"object"} } },
+    { "id": "logic.validateGroup","kind":"logic",
+      "props": { "group":{"type":"ref"}, "rule":{"type":"enum","values":["maxSelected"]}, "args":{"type":"object"} } },
 
-    { "id": "logic.showHide","kind":"logic",  
+    { "id": "logic.showHide","kind":"logic",
       "props": { "target":{"type":"ref"}, "when":{"type":"expression"} } },
 
-    { "id": "logic.repeat",  "kind":"logic",  
-      "props": { "list":{"type":"ref\|array"}, "itemName":{"type":"string"} } },
+    { "id": "logic.repeat",  "kind":"logic",
+      "props": { "list":{"type":"ref|array"}, "itemName":{"type":"string"} } },
 
-    { "id": "logic.toggle",  "kind":"logic",  
+    { "id": "logic.toggle",  "kind":"logic",
       "props": { "target":{"type":"ref"}, "default":{"type":"boolean","default":false}, "onTrue":{"type":"actionList"}, "onFalse":{"type":"actionList"} } },
 
-    { "id": "logic.delay",   "kind":"logic",  
+    { "id": "logic.delay",   "kind":"logic",
       "props": { "ms":{"type":"number"}, "then":{"type":"actionList"} } },
 
-    { "id": "logic.bind",    "kind":"logic",  
+    { "id": "logic.bind",    "kind":"logic",
       "props": { "from":{"type":"expression"}, "to":{"type":"ref.prop"} } },
 
-    { "id": "logic.route",   "kind":"logic",  
+    { "id": "logic.route",   "kind":"logic",
       "props": { "path":{"type":"string"}, "when":{"type":"expression"} } },
 
-    /\* ───────────── Knowledge (data primitives) ───────────── \*/  
-    { "id": "kb.const",   "kind":"kb",  
+    /* ───────────── Knowledge (data primitives) ───────────── */
+    { "id": "kb.const",   "kind":"kb",
       "props": { "key":{"type":"string"}, "value":{"type":"any"} } },
 
-    { "id": "kb.list",    "kind":"kb",  
+    { "id": "kb.list",    "kind":"kb",
       "props": { "key":{"type":"string"}, "items":{"type":"array"} } },
 
-    { "id": "kb.map",     "kind":"kb",  
+    { "id": "kb.map",     "kind":"kb",
       "props": { "key":{"type":"string"}, "entries":{"type":"object"} } },
 
-    { "id": "kb.enum",    "kind":"kb",  
+    { "id": "kb.enum",    "kind":"kb",
       "props": { "key":{"type":"string"}, "values":{"type":"array"} } },
 
-    { "id": "kb.schema",  "kind":"kb",  
+    { "id": "kb.schema",  "kind":"kb",
       "props": { "name":{"type":"string"}, "fields":{"type":"object"} } },
 
-    { "id": "kb.ref",     "kind":"kb",  
-      "props": { "key":{"type":"string"}, "scope":{"type":"enum","values":\["local","project","global"\],"default":"local"}, "fallback":{"type":"any"} } },
+    { "id": "kb.ref",     "kind":"kb",
+      "props": { "key":{"type":"string"}, "scope":{"type":"enum","values":["local","project","global"],"default":"local"}, "fallback":{"type":"any"} } },
 
-    /\* ───────────── Results (output primitives) ───────────── \*/  
-    { "id": "result.text",  "kind":"result",  
-      "props": { "value":{"type":"expression"}, "as":{"type":"enum","values":\["p","span","h3"\],"default":"p"} } },
+    /* ───────────── Results (output primitives) ───────────── */
+    { "id": "result.text",  "kind":"result",
+      "props": { "value":{"type":"expression"}, "as":{"type":"enum","values":["p","span","h3"],"default":"p"} } },
 
-    { "id": "result.block", "kind":"result",  
-      "props": { "from":{"type":"expression"}, "renderer":{"type":"enum","values":\["score","json","list"\],"default":"score"} } },
+    { "id": "result.block", "kind":"result",
+      "props": { "from":{"type":"expression"}, "renderer":{"type":"enum","values":["score","json","list"],"default":"score"} } },
 
-    { "id": "result.list",  "kind":"result",  
-      "props": { "from":{"type":"expression"},  
-                 "sortBy":{"type":"string"},  
-                 "order":{"type":"enum","values":\["asc","desc"\],"default":"desc"},  
-                 "itemTemplate":{"type":"enum","values":\["text","json","score"\],"default":"score"} } },
+    { "id": "result.list",  "kind":"result",
+      "props": { "from":{"type":"expression"},
+                 "sortBy":{"type":"string"},
+                 "order":{"type":"enum","values":["asc","desc"],"default":"desc"},
+                 "itemTemplate":{"type":"enum","values":["text","json","score"],"default":"score"} } },
 
-    /\* ───────────── Meta/System (educational & tooling) ───────────── \*/  
-    { "id": "meta.comment", "kind":"meta",  
-      "props": { "text":{"type":"string"}, "author":{"type":"string"}, "concern":{"type":"enum","values":\["Build","BuildStyle","Logic","Knowledge","Results","ResultsStyle"\]} } },
+    /* ───────────── Meta/System (educational & tooling) ───────────── */
+    { "id": "meta.comment", "kind":"meta",
+      "props": { "text":{"type":"string"}, "author":{"type":"string"}, "concern":{"type":"enum","values":["Build","BuildStyle","Logic","Knowledge","Results","ResultsStyle"]} } },
 
-    { "id": "meta.example", "kind":"meta",  
+    { "id": "meta.example", "kind":"meta",
       "props": { "of":{"type":"ref"}, "text":{"type":"string"} } },
 
-    { "id": "system.anchor","kind":"system",  
-      "props": { "ref":{"type":"string"}, "targetConcern":{"type":"enum","values":\["Build","BuildStyle","Logic","Knowledge","Results","ResultsStyle"\]} } },
+    { "id": "system.anchor","kind":"system",
+      "props": { "ref":{"type":"string"}, "targetConcern":{"type":"enum","values":["Build","BuildStyle","Logic","Knowledge","Results","ResultsStyle"]} } },
 
-    { "id": "system.debug", "kind":"system",  
+    { "id": "system.debug", "kind":"system",
       "props": { "expr":{"type":"expression"}, "label":{"type":"string"} } },
 
-    { "id": "system.doc-block","kind":"system",  
-      "props": { "title":{"type":"string"}, "body":{"type":"string"} } }  
-  \]  
+    { "id": "system.doc-block","kind":"system",
+      "props": { "title":{"type":"string"}, "body":{"type":"string"} } }
+  ]
 }
+```
 
 Notes
 
@@ -1621,296 +1661,298 @@ This is the **minimal set** you need to represent:
 
 * The structured results view
 
-{  
-  "catalogVersion": "1.0.0",  
-  "atoms": \[
+```json
+{
+  "catalogVersion": "1.0.0",
+  "atoms": [
 
-    /\* ───────────── UI (HTML primitives used) ───────────── \*/
+    /* ───────────── UI (HTML primitives used) ───────────── */
 
-    {  
-      "id": "ui.text",  
-      "kind": "ui",  
-      "props": {  
-        "value": { "type": "string" },  
-        "as": {  
-          "type": "enum",  
-          "values": \["p", "span", "h1", "h2", "h3", "h4", "h5", "h6"\],  
-          "default": "p"  
-        }  
-      },  
-      "a11y": { "labelRequired": false }  
+    {
+      "id": "ui.text",
+      "kind": "ui",
+      "props": {
+        "value": { "type": "string" },
+        "as": {
+          "type": "enum",
+          "values": ["p", "span", "h1", "h2", "h3", "h4", "h5", "h6"],
+          "default": "p"
+        }
+      },
+      "a11y": { "labelRequired": false }
     },
 
-    {  
-      "id": "ui.form",  
-      "kind": "ui",  
-      "props": {  
-        "method": { "type": "enum", "values": \["get", "post"\], "default": "get" },  
-        "action": { "type": "string" }  
-      },  
-      "events": \["onSubmit"\],  
-      "a11y": {}  
+    {
+      "id": "ui.form",
+      "kind": "ui",
+      "props": {
+        "method": { "type": "enum", "values": ["get", "post"], "default": "get" },
+        "action": { "type": "string" }
+      },
+      "events": ["onSubmit"],
+      "a11y": {}
     },
 
-    {  
-      "id": "ui.checkbox",  
-      "kind": "ui",  
-      "props": {  
-        "label": { "type": "string" },  
-        "checked": { "type": "boolean" },  
-        "valueBinding": { "type": "string" }  /\* e.g. ratings\["M1"\] \*/  
-      },  
-      "events": \["onChange"\],  
-      "a11y": { "labelRequired": true }  
+    {
+      "id": "ui.checkbox",
+      "kind": "ui",
+      "props": {
+        "label": { "type": "string" },
+        "checked": { "type": "boolean" },
+        "valueBinding": { "type": "string" }  /* e.g. ratings["M1"] */
+      },
+      "events": ["onChange"],
+      "a11y": { "labelRequired": true }
     },
 
-    {  
-      "id": "ui.select",  
-      "kind": "ui",  
-      "props": {  
-        "label": { "type": "string" },  
-        "options": {  
-          "type": "list",  
-          "items": {  
-            "type": "object",  
-            "props": { "value": "string", "label": "string" }  
-          }  
-        },  
-        "valueBinding": { "type": "string" }  
-      },  
-      "events": \["onChange"\],  
-      "a11y": { "labelRequired": true }  
+    {
+      "id": "ui.select",
+      "kind": "ui",
+      "props": {
+        "label": { "type": "string" },
+        "options": {
+          "type": "list",
+          "items": {
+            "type": "object",
+            "props": { "value": "string", "label": "string" }
+          }
+        },
+        "valueBinding": { "type": "string" }
+      },
+      "events": ["onChange"],
+      "a11y": { "labelRequired": true }
     },
 
-    {  
-      "id": "ui.button",  
-      "kind": "ui",  
-      "props": {  
-        "label": { "type": "string" },  
-        "variant": {  
-          "type": "enum",  
-          "values": \["solid", "ghost", "link"\],  
-          "default": "solid"  
-        }  
-      },  
-      "events": \["onClick"\],  
-      "a11y": {}  
+    {
+      "id": "ui.button",
+      "kind": "ui",
+      "props": {
+        "label": { "type": "string" },
+        "variant": {
+          "type": "enum",
+          "values": ["solid", "ghost", "link"],
+          "default": "solid"
+        }
+      },
+      "events": ["onClick"],
+      "a11y": {}
     },
 
-    {  
-      "id": "ui.details",  
-      "kind": "ui",  
-      "props": {  
-        "summary": { "type": "string" },  
-        "open": { "type": "boolean", "default": false }  
-      },  
-      "a11y": {}  
+    {
+      "id": "ui.details",
+      "kind": "ui",
+      "props": {
+        "summary": { "type": "string" },
+        "open": { "type": "boolean", "default": false }
+      },
+      "a11y": {}
     },
 
-    /\* ───────────── Layout (sections / containers) ───────────── \*/
+    /* ───────────── Layout (sections / containers) ───────────── */
 
-    {  
-      "id": "layout.group",  
-      "kind": "layout",  
-      "props": {  
-        "as": {  
-          "type": "enum",  
-          "values": \["div", "section", "fieldset"\],  
-          "default": "div"  
-        },  
-        "legend": { "type": "string" }  
-      }  
+    {
+      "id": "layout.group",
+      "kind": "layout",
+      "props": {
+        "as": {
+          "type": "enum",
+          "values": ["div", "section", "fieldset"],
+          "default": "div"
+        },
+        "legend": { "type": "string" }
+      }
     },
 
-    {  
-      "id": "layout.stack",  
-      "kind": "layout",  
-      "props": {  
-        "direction": {  
-          "type": "enum",  
-          "values": \["row", "column"\],  
-          "default": "column"  
-        },  
-        "gap": { "type": "number", "default": 8 },  
-        "align": {  
-          "type": "enum",  
-          "values": \["start", "center", "end", "stretch"\],  
-          "default": "start"  
-        },  
-        "justify": {  
-          "type": "enum",  
-          "values": \["start", "center", "end", "between"\],  
-          "default": "start"  
-        },  
-        "wrap": { "type": "boolean", "default": false }  
-      }  
+    {
+      "id": "layout.stack",
+      "kind": "layout",
+      "props": {
+        "direction": {
+          "type": "enum",
+          "values": ["row", "column"],
+          "default": "column"
+        },
+        "gap": { "type": "number", "default": 8 },
+        "align": {
+          "type": "enum",
+          "values": ["start", "center", "end", "stretch"],
+          "default": "start"
+        },
+        "justify": {
+          "type": "enum",
+          "values": ["start", "center", "end", "between"],
+          "default": "start"
+        },
+        "wrap": { "type": "boolean", "default": false }
+      }
     },
 
-    {  
-      "id": "layout.repeat",  
-      "kind": "layout",  
-      "props": {  
-        "from": { "type": "expression" },   /\* e.g. kb.map('motivations').entries \*/  
-        "itemName": { "type": "string" }    /\* e.g. "option" \*/  
-      }  
+    {
+      "id": "layout.repeat",
+      "kind": "layout",
+      "props": {
+        "from": { "type": "expression" },   /* e.g. kb.map('motivations').entries */
+        "itemName": { "type": "string" }    /* e.g. "option" */
+      }
     },
 
-    /\* ───────────── Style (CSS primitives actually needed) ───────────── \*/
+    /* ───────────── Style (CSS primitives actually needed) ───────────── */
 
-    {  
-      "id": "style.rule",  
-      "kind": "style",  
-      "props": {  
-        "select": { "type": "selector" },  
-        "props": { "type": "object" }       /\* { margin: "0", padding: "0", ... } \*/  
-      }  
+    {
+      "id": "style.rule",
+      "kind": "style",
+      "props": {
+        "select": { "type": "selector" },
+        "props": { "type": "object" }       /* { margin: "0", padding: "0", ... } */
+      }
     },
 
-    {  
-      "id": "style.flex",  
-      "kind": "style",  
-      "props": {  
-        "select": { "type": "selector" },  
-        "direction": {  
-          "type": "enum",  
-          "values": \["row", "column"\],  
-          "default": "row"  
-        },  
-        "gap": { "type": "number" },  
-        "justify": { "type": "string" },  /\* e.g. "space-between" \*/  
-        "align": { "type": "string" },    /\* e.g. "center" \*/  
-        "wrap": { "type": "boolean" }  
-      }  
+    {
+      "id": "style.flex",
+      "kind": "style",
+      "props": {
+        "select": { "type": "selector" },
+        "direction": {
+          "type": "enum",
+          "values": ["row", "column"],
+          "default": "row"
+        },
+        "gap": { "type": "number" },
+        "justify": { "type": "string" },  /* e.g. "space-between" */
+        "align": { "type": "string" },    /* e.g. "center" */
+        "wrap": { "type": "boolean" }
+      }
     },
 
-    /\* (You \*can\* implement collapsible transitions with style.rule only;  
-       style.motion is nice-to-have and listed later.) \*/
+    /* (You *can* implement collapsible transitions with style.rule only;
+       style.motion is nice-to-have and listed later.) */
 
-    /\* ───────────── Logic (Workflow – used by Enneagram) ───────────── \*/
+    /* ───────────── Logic (Workflow – used by Enneagram) ───────────── */
 
-    {  
-      "id": "logic.state",  
-      "kind": "logic",  
-      "props": {  
-        "name": { "type": "string" },       /\* e.g. "ratings", "selectedCount" \*/  
-        "type": {  
-          "type": "enum",  
-          "values": \["number", "string", "boolean", "object"\],  
-          "default": "object"  
-        },  
-        "initial": { "type": "any" }  
-      }  
+    {
+      "id": "logic.state",
+      "kind": "logic",
+      "props": {
+        "name": { "type": "string" },       /* e.g. "ratings", "selectedCount" */
+        "type": {
+          "type": "enum",
+          "values": ["number", "string", "boolean", "object"],
+          "default": "object"
+        },
+        "initial": { "type": "any" }
+      }
     },
 
-    {  
-      "id": "logic.if",  
-      "kind": "logic",  
-      "props": {  
-        "cond": { "type": "expression" }    /\* e.g. selectedCount\["Motivations"\] \> 4 \*/  
-      }  
+    {
+      "id": "logic.if",
+      "kind": "logic",
+      "props": {
+        "cond": { "type": "expression" }    /* e.g. selectedCount["Motivations"] > 4 */
+      }
     },
 
-    {  
-      "id": "logic.compute",  
-      "kind": "logic",  
-      "props": {  
-        "expr": { "type": "expression" }    /\* scoring, sorting, wings, etc. \*/  
-      }  
+    {
+      "id": "logic.compute",
+      "kind": "logic",
+      "props": {
+        "expr": { "type": "expression" }    /* scoring, sorting, wings, etc. */
+      }
     },
 
-    {  
-      "id": "logic.on",  
-      "kind": "logic",  
-      "props": {  
-        "event": {  
-          "type": "enum",  
-          "values": \["onChange", "onClick", "onSubmit"\],  
-          "default": "onClick"  
-        },  
-        "target": { "type": "ref" },        /\* e.g. ref("calculate-button") \*/  
-        "do": { "type": "actionList" }      /\* engine-specific: sequence of logic actions \*/  
-      }  
+    {
+      "id": "logic.on",
+      "kind": "logic",
+      "props": {
+        "event": {
+          "type": "enum",
+          "values": ["onChange", "onClick", "onSubmit"],
+          "default": "onClick"
+        },
+        "target": { "type": "ref" },        /* e.g. ref("calculate-button") */
+        "do": { "type": "actionList" }      /* engine-specific: sequence of logic actions */
+      }
     },
 
-    {  
-      "id": "logic.validateGroup",  
-      "kind": "logic",  
-      "props": {  
-        "group": { "type": "ref" },         /\* e.g. group of checkboxes \*/  
-        "rule": {  
-          "type": "enum",  
-          "values": \["maxSelected"\],  
-          "default": "maxSelected"  
-        },  
-        "args": { "type": "object" }        /\* { max: 4 } \*/  
-      }  
+    {
+      "id": "logic.validateGroup",
+      "kind": "logic",
+      "props": {
+        "group": { "type": "ref" },         /* e.g. group of checkboxes */
+        "rule": {
+          "type": "enum",
+          "values": ["maxSelected"],
+          "default": "maxSelected"
+        },
+        "args": { "type": "object" }        /* { max: 4 } */
+      }
     },
 
-    /\* ───────────── Knowledge (data tables \+ constants) ───────────── \*/
+    /* ───────────── Knowledge (data tables + constants) ───────────── */
 
-    {  
-      "id": "kb.const",  
-      "kind": "kb",  
-      "props": {  
-        "key": { "type": "string" },        /\* e.g. "categories", "categoryNames" \*/  
-        "value": { "type": "any" }  
-      }  
+    {
+      "id": "kb.const",
+      "kind": "kb",
+      "props": {
+        "key": { "type": "string" },        /* e.g. "categories", "categoryNames" */
+        "value": { "type": "any" }
+      }
     },
 
-    {  
-      "id": "kb.list",  
-      "kind": "kb",  
-      "props": {  
-        "key": { "type": "string" },  
-        "items": { "type": "array" }        /\* e.g. \["M","F","D","W","S"\] \*/  
-      }  
+    {
+      "id": "kb.list",
+      "kind": "kb",
+      "props": {
+        "key": { "type": "string" },
+        "items": { "type": "array" }        /* e.g. ["M","F","D","W","S"] */
+      }
     },
 
-    {  
-      "id": "kb.map",  
-      "kind": "kb",  
-      "props": {  
-        "key": { "type": "string" },        /\* "motivations", "fears", etc. \*/  
-        "entries": { "type": "object" }     /\* M1..M9, F1..F9: description, type, function \*/  
-      }  
+    {
+      "id": "kb.map",
+      "kind": "kb",
+      "props": {
+        "key": { "type": "string" },        /* "motivations", "fears", etc. */
+        "entries": { "type": "object" }     /* M1..M9, F1..F9: description, type, function */
+      }
     },
 
-    /\* ───────────── Results (output primitives actually used) ───────────── \*/
+    /* ───────────── Results (output primitives actually used) ───────────── */
 
-    {  
-      "id": "result.text",  
-      "kind": "result",  
-      "props": {  
-        "value": { "type": "expression" },  /\* e.g. "Dominant: " \+ type \+ " (score …)" \*/  
-        "as": {  
-          "type": "enum",  
-          "values": \["p", "span", "h3"\],  
-          "default": "p"  
-        }  
-      }  
+    {
+      "id": "result.text",
+      "kind": "result",
+      "props": {
+        "value": { "type": "expression" },  /* e.g. "Dominant: " + type + " (score …)" */
+        "as": {
+          "type": "enum",
+          "values": ["p", "span", "h3"],
+          "default": "p"
+        }
+      }
     },
 
-    {  
-      "id": "result.list",  
-      "kind": "result",  
-      "props": {  
-        "from": { "type": "expression" },   /\* e.g. enneagramTypeRatings, sortedJungianFunctions \*/  
-        "sortBy": { "type": "string" },     /\* e.g. "rating" \*/  
-        "order": {  
-          "type": "enum",  
-          "values": \["asc", "desc"\],  
-          "default": "desc"  
-        },  
-        "itemTemplate": {  
-          "type": "enum",  
-          "values": \["text", "score", "json"\],  
-          "default": "score"  
-        }  
-      }  
+    {
+      "id": "result.list",
+      "kind": "result",
+      "props": {
+        "from": { "type": "expression" },   /* e.g. enneagramTypeRatings, sortedJungianFunctions */
+        "sortBy": { "type": "string" },     /* e.g. "rating" */
+        "order": {
+          "type": "enum",
+          "values": ["asc", "desc"],
+          "default": "desc"
+        },
+        "itemTemplate": {
+          "type": "enum",
+          "values": ["text", "score", "json"],
+          "default": "score"
+        }
+      }
     }
 
-  \]  
+  ]
 }
+```
 
 That’s the **true MVP**: if you had **only those atoms**, you could implement:
 
@@ -2027,12 +2069,14 @@ Rules:
 
 Example:
 
-{  
-"id": "atomic::slider",  
-"type": "slider",  
-"props": { "min": 1, "max": 10 },  
-"defaults": { "label": "New Slider", "step": 1 }  
+```json
+{
+"id": "atomic::slider",
+"type": "slider",
+"props": { "min": 1, "max": 10 },
+"defaults": { "label": "New Slider", "step": 1 }
 }
+```
 
 ## 2\. 🧬 Cloning Behavior & ID Conflict Prevention
 
@@ -2057,11 +2101,13 @@ Validation:
 
 Example:
 
-{  
-"id": "empathySlider\_82h4",  
-"originId": "atomic::slider",  
-"type": "slider"  
+```json
+{
+"id": "empathySlider_82h4",
+"originId": "atomic::slider",
+"type": "slider"
 }
+```
 
 ## 3\. 📤 Configuration Sharing & Import Rules
 
@@ -2095,10 +2141,12 @@ kb::form\_98::narrative::climaxTypes
 
 Optional version locking:
 
-{  
-"reference": "kb::global::traits::empathy",  
-"lockedVersion": "v1.0"  
+```json
+{
+"reference": "kb::global::traits::empathy",
+"lockedVersion": "v1.0"
 }
+```
 
 Knowledge references must match an existing entry in the Knowledge tab JSON (knowledge.json).
 
@@ -2123,11 +2171,13 @@ Eventually, Configuration and Knowledge objects may link across Projects or Coll
 Example declaration:
 
 "dependencies": \[  
-{  
-"ref": "configuration::user\_542::shared\_slider\_pack",  
-"usage": "read",  
-"onConflict": "prompt"  
-}  
+```json
+{
+"ref": "configuration::user_542::shared_slider_pack",
+"usage": "read",
+"onConflict": "prompt"
+}
+```
 \]
 
 Enables:
@@ -2330,10 +2380,12 @@ Conceptual Mapping:
 
 Flow Diagram:
 
-graph LR  
-A\[Build Tab\] \-- required=true \--\> B\[Auto-Create Required Rule\]  
-B \--\> C\[Logic Tab\]  
-D\[Logic Tab\] \-- Delete Rule \--\> E\[Build Tab required=false\]
+```mermaid
+graph LR
+A[Build Tab] -- required=true --> B[Auto-Create Required Rule]
+B --> C[Logic Tab]
+D[Logic Tab] -- Delete Rule --> E[Build Tab required=false]
+```
 
 Auto-manifested rules are *always visible* in the Logic tab and tagged as “auto-linked.”  
 Manual rules take precedence but do not delete auto-linked ones unless explicitly removed by the user.
@@ -2348,14 +2400,8 @@ Principle:
 | ----- | ----- | ----- |
 | **Auto-Creation** | Enabling a property in Build or Knowledge silently generates the linked rule or reference in the target tab. | The linked element appears with a 🔗 icon and metadata noting its origin. |
 | **Manual Creation** | User manually adds logic, style, or result entries. | Appears with a ⛓️ icon and “Unlinked” indicator until explicitly connected. |
-| **Duplicate Attempt** | Adding a second instance of the same linkage triggers a modal. |  |
-
-⚠ "Component already has \[rule\]"  
-▸ Replace existing  
-▸ Add as exception  
-▸ Cancel  
-\`\`\` \|  
-\| **Deletion** \| Removing a linked rule or style disables its source property. \| Source checkbox toggles off automatically, preventing stale links. \|
+| **Duplicate Attempt** | Adding a second instance of the same linkage triggers a modal. | ⚠ "Component already has [rule]"<br>▸ Replace existing<br>▸ Add as exception<br>▸ Cancel |
+| **Deletion** | Removing a linked rule or style disables its source property. | Source checkbox toggles off automatically, preventing stale links. |
 
 **Conflict Priority:**  
 When conflicting edits occur across tabs, the **Build tab** is authoritative for structure.  
@@ -2393,13 +2439,15 @@ SubB --> Atomic2[Slider]
   * The UI visually marks inherited rules with an inherited-rule class.  
 * JSON Representation:
 
-{  
-"id": "container\_personalInfo",  
-"inheritRules": true,  
-"children": \[  
-{ "id": "nameInput", "overrides": \["required"\] }  
-\]  
+```json
+{
+"id": "container_personalInfo",
+"inheritRules": true,
+"children": [
+{ "id": "nameInput", "overrides": ["required"] }
+]
 }
+```
 
 ## 4\. Conflict Resolution System
 
@@ -2407,30 +2455,36 @@ Every Project stores preferences controlling how rule or link conflicts are hand
 
 User Preferences Schema:
 
-{  
-"ruleConflictResolution": "ask",      // \[ask \| auto-replace \| allow-duplicates\]  
-"containerAutoWrap": true,  
-"defaultRuleScope": "component"       // \[component \| sub-container \| configuration\]  
+```jsonc
+{
+"ruleConflictResolution": "ask",      // [ask | auto-replace | allow-duplicates]
+"containerAutoWrap": true,
+"defaultRuleScope": "component"       // [component | sub-container | configuration]
 }
+```
 
 Exception Handling Flow:
 
-graph TB  
-A\[Conflict Detected\] \--\> B{User Preference}  
-B \--\>\|ask\| C\[Show Resolution Modal\]  
-B \--\>\|auto-replace\| D\[Replace Existing\]  
-B \--\>\|allow-duplicates\| E\[Add With Warning\]  
-C \--\> F\[User Chooses Action\]
+```mermaid
+graph TB
+A[Conflict Detected] --> B{User Preference}
+B -->|ask| C[Show Resolution Modal]
+B -->|auto-replace| D[Replace Existing]
+B -->|allow-duplicates| E[Add With Warning]
+C --> F[User Chooses Action]
+```
 
 Modal Example:
 
-⚠ Duplicate Validation Rule  
-\----------------------------------  
-Field "UserEmail" already has:  
+```text
+⚠ Duplicate Validation Rule
+----------------------------------
+Field "UserEmail" already has:
 • Required Rule (added automatically)
 
-\[Replace Existing\] \[Add Anyway\] \[Cancel\]  
-\[ \] Remember this choice for all validations
+[Replace Existing] [Add Anyway] [Cancel]
+[ ] Remember this choice for all validations
+```
 
 ## 5\. Dual-Canvas Styling (Results-Aware View System)
 
@@ -2445,12 +2499,14 @@ Both follow the same structural scope rules but apply separate contextual style 
 
 View Rule Declaration Example:
 
-{  
-"type": "width",  
-"target": "text-email",  
-"value": "100%",  
-"scope": "build"     // or "results"  
+```jsonc
+{
+"type": "width",
+"target": "text-email",
+"value": "100%",
+"scope": "build"     // or "results"
 }
+```
 
 ## 6\. Documentation Integration Points
 
@@ -2604,25 +2660,18 @@ All six concern files are compiled from the same JSON manifest.
 
 Example:
 
+```json
 {
-
 "id": "coreMotivations",
-
 "type": "configuration",
-
-"build": { "containers": \[ ... \] },
-
-"build\_view": { "styles": \[ ... \] },
-
-"logic": { "rules": \[ ... \] },
-
-"knowledge": { "references": \[ ... \] },
-
-"results": { "outputs": \[ ... \] },
-
-"results\_view": { "styles": \[ ... \] }
-
+"build": { "containers": [ ... ] },
+"build_view": { "styles": [ ... ] },
+"logic": { "rules": [ ... ] },
+"knowledge": { "references": [ ... ] },
+"results": { "outputs": [ ... ] },
+"results_view": { "styles": [ ... ] }
 }
+```
 
 During export, each section compiles to its respective concern file.  
  Visual order in the builder determines compilation order.
@@ -2761,11 +2810,13 @@ Three synchronized views, one manifest:
 
 Example (logic block JSON):
 
-{  
-"type": "logicBlock",  
-"condition": "sortedCategoryRatings.length \> 0",  
-"action": "console.log(\`Sorted ratings for category \${categoryNames\[category\]}: \`, sortedCategoryRatings)"  
+```json
+{
+"type": "logicBlock",
+"condition": "sortedCategoryRatings.length > 0",
+"action": "console.log(`Sorted ratings for category ${categoryNames[category]}: `, sortedCategoryRatings)"
 }
+```
 
 ## 🔹 Templates, Cloning, Favorites, Nominations
 
@@ -5831,255 +5882,138 @@ I’ll show representative configs fully and indicate “same pattern” where i
 
 ### Configuration 1 – `cfg-intro` (Build-owned)
 
+```jsonc
 {
-
   "id": "cfg-intro",
-
   "type": "Container",
-
   "meta": {
-
     "name": "Intro Section",
-
     "author": "System",
-
     "visibility": "public",
-
-    "description": "Intro title \+ explanation of the Enneagram test"
-
+    "description": "Intro title + explanation of the Enneagram test"
   },
-
   "Build": {
-
-    "sequence": \[
-
+    "sequence": [
       "IntroRoot(section.intro)",
-
-      "Title(H1: 'Welcome to my Holistic Character Assessment Toolkit: Enneagram\!')",
-
+      "Title(H1: 'Welcome to my Holistic Character Assessment Toolkit: Enneagram!')",
       "Heading(H2: 'Introduction:')",
-
       "BodyText(P: 'The enneagram test helps you understand your character’s core motivations, fears…')"
-
-    \]
-
+    ]
   },
-
   "BuildStyle": {
-
-    "sequence": \[
-
+    "sequence": [
       "use-style(body.base-reset)",
-
       "use-style(container.card)",
-
       "use-style(h1.centered)",
-
       "use-style(intro.bodyText)"
-
-    \]
-
+    ]
   },
-
   "Workflow": {
-
-    "sequence": \[
-
+    "sequence": [
       // no dynamic behavior for intro
-
-    \]
-
+    ]
   },
-
   "Knowledge": {
-
-    "sequence": \[
-
-      "ref(knowledge\_introCopy)"   // optional: intro text lives in Knowledge too
-
-    \]
-
+    "sequence": [
+      "ref(knowledge_introCopy)"   // optional: intro text lives in Knowledge too
+    ]
   },
-
   "Results": {
-
-    "sequence": \[\]
-
+    "sequence": []
   },
-
   "ResultsStyle": {
-
-    "sequence": \[\]
-
+    "sequence": []
   }
-
 }
+```
 
 ---
 
 ### Configuration 2 – `cfg-q-motivations` (Build-owned)
 
+```jsonc
 {
-
   "id": "cfg-q-motivations",
-
   "type": "Container",
-
   "meta": {
-
-    "name": "Question 1 \- Motivations",
-
+    "name": "Question 1 - Motivations",
     "author": "System",
-
     "visibility": "public",
-
-    "description": "Motivations question: 9 options with checkbox \+ rating"
-
+    "description": "Motivations question: 9 options with checkbox + rating"
   },
-
   "Build": {
-
-    "sequence": \[
-
+    "sequence": [
       "Q1Root(section.question-container.motivations)",
-
       "Prompt(H2: 'Does your character relate to any of these core motivations? Choose only 3 unless you can’t narrow it down.')",
-
       // Sub-container per option
-
-      "SubContainer(M1, 'option-row', atoms: \[
-
+      "SubContainer(M1, 'option-row', atoms: [
          Checkbox(name='motivations'),
-
          RatingDropdown(1..5),
-
          Label('Motivated to do what is right and just')
-
-       \])",
-
-      "SubContainer(M2, 'option-row', atoms: \[
-
+       ])",
+      "SubContainer(M2, 'option-row', atoms: [
          Checkbox(name='motivations'),
-
          RatingDropdown(1..5),
-
          Label('Motivated to be loved and needed')
-
-       \])",
-
+       ])",
       // … same pattern for M3..M9 …
-
-      "SubContainer(M9, 'option-row', atoms: \[
-
+      "SubContainer(M9, 'option-row', atoms: [
          Checkbox(name='motivations'),
-
          RatingDropdown(1..5),
-
          Label('Motivated to maintain inner peace and harmony')
-
-       \])"
-
-    \]
-
+       ])"
+    ]
   },
-
   "BuildStyle": {
-
-    "sequence": \[
-
+    "sequence": [
       "use-style(form.standard)",
-
       "use-style(.question-container)",
-
       "use-style(.question)",
-
-      "use-style(\#enneagram-form p)",
-
-      "use-style(input\[type='checkbox'\])",
-
+      "use-style(#enneagram-form p)",
+      "use-style(input[type='checkbox'])",
       "use-style(.rating-scale)",
-
       "use-style(label.block)",
-
       "use-style(button.primary)"  // shared button style on page 1
-
-    \]
-
+    ]
   },
-
   "Workflow": {
-
-    "sequence": \[
-
-      "state(maxSelections \= 4)",
-
-      "state(selectedCount\['Motivations'\] \= 0)",
-
+    "sequence": [
+      "state(maxSelections = 4)",
+      "state(selectedCount['Motivations'] = 0)",
       "rule(onCheckboxChange for group='Motivations': {
-
          if checked:
-
-           selectedCount\['Motivations'\]++,
-
+           selectedCount['Motivations']++,
            setAssociatedRating(1),
-
            logEvent('check', optionKey, 'Motivations')
-
          else:
-
-           selectedCount\['Motivations'\]--,
-
+           selectedCount['Motivations']--,
            logEvent('uncheck', optionKey, 'Motivations')
-
-         if selectedCount\['Motivations'\] \> maxSelections:
-
+         if selectedCount['Motivations'] > maxSelections:
            showAlert('You can select only 4 options in this group.'),
-
            uncheck(),
-
-           selectedCount\['Motivations'\]--
-
+           selectedCount['Motivations']--
        })",
-
       "rule(onRatingChange for group='Motivations': {
-
          if associatedCheckboxIsChecked:
-
            logEvent('select', optionKey, 'Motivations', ratingValue)
-
        })",
-
       "rule(renderLabelWithBlueWords: uses Workflow.blueWords to color specific tokens)"
-
-    \]
-
+    ]
   },
-
   "Knowledge": {
-
-    "sequence": \[
-
-      "ref(knowledge\_questionsAndCores.Q1Prompt)",
-
-      "ref(knowledge\_motivations.options)"  // M1..M9 data
-
-    \]
-
+    "sequence": [
+      "ref(knowledge_questionsAndCores.Q1Prompt)",
+      "ref(knowledge_motivations.options)"  // M1..M9 data
+    ]
   },
-
   "Results": {
-
-    "sequence": \[\]
-
+    "sequence": []
   },
-
   "ResultsStyle": {
-
-    "sequence": \[\]
-
+    "sequence": []
   }
-
 }
+```
 
 ---
 
@@ -6097,63 +6031,37 @@ Each looks like `cfg-q-motivations` with:
 
 I’ll show one compactly; the others are “same pattern”.
 
+```json
 {
-
   "id": "cfg-q-fears",
-
   "type": "Container",
-
   "meta": {
-
-    "name": "Question 2 \- Fears",
-
+    "name": "Question 2 - Fears",
     "author": "System",
-
     "visibility": "public",
-
-    "description": "Fears question: 9 options with checkbox \+ rating"
-
+    "description": "Fears question: 9 options with checkbox + rating"
   },
-
-  "Build":    { "sequence": \[ /\* Q2Root \+ 9 fear option-rows \*/ \] },
-
-  "BuildStyle":{ "sequence": \[ same styles as cfg-q-motivations \] },
-
+  "Build":    { "sequence": [ /* Q2Root + 9 fear option-rows */ ] },
+  "BuildStyle":{ "sequence": [ same styles as cfg-q-motivations ] },
   "Workflow": {
-
-    "sequence": \[
-
-      "state(maxSelections \= 4)",
-
-      "state(selectedCount\['Fears'\] \= 0)",
-
+    "sequence": [
+      "state(maxSelections = 4)",
+      "state(selectedCount['Fears'] = 0)",
       "rule(onCheckboxChange group='Fears' …)",
-
       "rule(onRatingChange group='Fears' …)",
-
       "rule(renderLabelWithBlueWords shared)"
-
-    \]
-
+    ]
   },
-
   "Knowledge": {
-
-    "sequence": \[
-
-      "ref(knowledge\_questionsAndCores.Q2Prompt)",
-
-      "ref(knowledge\_fears.options)"
-
-    \]
-
+    "sequence": [
+      "ref(knowledge_questionsAndCores.Q2Prompt)",
+      "ref(knowledge_fears.options)"
+    ]
   },
-
-  "Results":     { "sequence": \[\] },
-
-  "ResultsStyle": { "sequence": \[\] }
-
+  "Results":     { "sequence": [] },
+  "ResultsStyle": { "sequence": [] }
 }
+```
 
 > `cfg-q-desires`, `cfg-q-weaknesses`, `cfg-q-strengths` follow the same meta-pattern.
 
@@ -6161,89 +6069,50 @@ I’ll show one compactly; the others are “same pattern”.
 
 ### Configuration 7 – `cfg-calculateButton` (Build-owned)
 
+```json
 {
-
   "id": "cfg-calculateButton",
-
   "type": "Container",
-
   "meta": {
-
     "name": "Calculate Button",
-
     "author": "System",
-
     "visibility": "public",
-
     "description": "Triggers evaluation and navigates to the Results page"
-
   },
-
   "Build": {
-
-    "sequence": \[
-
+    "sequence": [
       "CalculateRoot(section.actions)",
-
       "Button(id='calculate-button', label='Calculate')"
-
-    \]
-
+    ]
   },
-
   "BuildStyle": {
-
-    "sequence": \[
-
+    "sequence": [
       "use-style(button.primary)"
-
-    \]
-
+    ]
   },
-
   "Workflow": {
-
-    "sequence": \[
-
+    "sequence": [
       "rule(onClick 'calculate-button': {
-
-         ratings \= collectRatingsFrom(\[
-
+         ratings = collectRatingsFrom([
            cfg-q-motivations,
-
            cfg-q-fears,
-
            cfg-q-desires,
-
            cfg-q-weaknesses,
-
            cfg-q-strengths
-
-         \]),
-
-         engineOutput \= call(Workflow.cfg-enneagramEngine.evaluate, ratings),
-
+         ]),
+         engineOutput = call(Workflow.cfg-enneagramEngine.evaluate, ratings),
          store(engineOutput, key='enneagramResults'),
-
-         navigateTo(page\_2)
-
+         navigateTo(page_2)
        })"
-
-    \]
-
+    ]
   },
-
   "Knowledge": {
-
-    "sequence": \[\]
-
+    "sequence": []
   },
-
-  "Results":     { "sequence": \[\] },
-
-  "ResultsStyle": { "sequence": \[\] }
-
+  "Results":     { "sequence": [] },
+  "ResultsStyle": { "sequence": [] }
 }
+```
 
 ---
 
@@ -6255,139 +6124,80 @@ These come **after** the Build-owned ones.
 
 ### Configuration 8 – `cfg-enneagramEngine` (Workflow-owned)
 
+```jsonc
 {
-
   "id": "cfg-enneagramEngine",
-
   "type": "Container",
-
   "meta": {
-
     "name": "Enneagram Engine",
-
     "author": "System",
-
     "visibility": "internal",
-
     "description": "Pure computation: scoring, sorting, wing logic"
-
   },
-
-  "Build":     { "sequence": \[\] },
-
-  "BuildStyle": { "sequence": \[\] },
-
+  "Build":     { "sequence": [] },
+  "BuildStyle": { "sequence": [] },
   "Workflow": {
-
-    "sequence": \[
-
-      "state(categories \= \['M','F','D','W','S'\])",
-
-      "state(categoryNames \= { M:'Motivations', F:'Fears', D:'Desires', W:'Weaknesses', S:'Strengths' })",
-
-      "constant(wingTypeAssociations \= \[...\])",
-
+    "sequence": [
+      "state(categories = ['M','F','D','W','S'])",
+      "state(categoryNames = { M:'Motivations', F:'Fears', D:'Desires', W:'Weaknesses', S:'Strengths' })",
+      "constant(wingTypeAssociations = [...])",
       "fn(isDirectWing(typeA, typeB))",
-
-      "fn(areDirectWings(types\[\]))",
-
+      "fn(areDirectWings(types[]))",
       "fn(calculateDistance(a, b))",
-
       "fn(evaluate(ratings): {
-
          // accumulate enneagramType(...) and jungianFunction(...),
-
          // compute per-category sorted lists,
-
          // compute enneagramTypeRatings sorted,
-
          // compute sortedJungianFunctions,
-
          // return { categoryBreakdowns, enneagramTypeRatings, sortedJungianFunctions }
-
        })"
-
-    \]
-
+    ]
   },
-
   "Knowledge": {
-
-    "sequence": \[
-
-      "ref(knowledge\_motivations)",
-
-      "ref(knowledge\_fears)",
-
-      "ref(knowledge\_desires)",
-
-      "ref(knowledge\_weaknesses)",
-
-      "ref(knowledge\_strengths)",
-
-      "ref(knowledge\_enneagramTypes)",
-
-      "ref(knowledge\_jungianFunctions)"
-
-    \]
-
+    "sequence": [
+      "ref(knowledge_motivations)",
+      "ref(knowledge_fears)",
+      "ref(knowledge_desires)",
+      "ref(knowledge_weaknesses)",
+      "ref(knowledge_strengths)",
+      "ref(knowledge_enneagramTypes)",
+      "ref(knowledge_jungianFunctions)"
+    ]
   },
-
-  "Results":     { "sequence": \[\] },
-
-  "ResultsStyle": { "sequence": \[\] }
-
+  "Results":     { "sequence": [] },
+  "ResultsStyle": { "sequence": [] }
 }
+```
 
 ---
 
 ### Configuration 9 – `cfg-collapsibleBehavior` (Workflow-owned, optional)
 
+```json
 {
-
   "id": "cfg-collapsibleBehavior",
-
   "type": "Container",
-
   "meta": {
-
     "name": "Collapsible Toggles",
-
     "author": "System",
-
     "visibility": "public",
-
     "description": "Shared behavior for collapsible sections in results"
-
   },
-
-  "Build":     { "sequence": \[\] },
-
-  "BuildStyle": { "sequence": \[\] },
-
+  "Build":     { "sequence": [] },
+  "BuildStyle": { "sequence": [] },
   "Workflow": {
-
-    "sequence": \[
-
+    "sequence": [
       "rule(onClick .collapsible-toggle: {
-
-         content \= nextSibling('.collapsible-content'),
-
+         content = nextSibling('.collapsible-content'),
          toggle(content.display between 'none' and 'block')
-
        })"
-
-    \]
-
+    ]
   },
-
-  "Knowledge":  { "sequence": \[\] },
-
-  "Results":    { "sequence": \[\] },
-
-  "ResultsStyle":{ "sequence": \[\] }
-
+  "Knowledge":  { "sequence": [] },
+  "Results":    { "sequence": [] },
+  "ResultsStyle":{ "sequence": [] }
 }
+```
 
 ---
 
@@ -6401,101 +6211,61 @@ After Workflow-owned configs.
 
 ### Configuration 10 – `knowledge_questionsAndCores` (Knowledge-owned)
 
+```json
 {
-
-  "id": "knowledge\_questionsAndCores",
-
+  "id": "knowledge_questionsAndCores",
   "type": "Container",
-
   "meta": {
-
     "name": "Questions and Cores",
-
     "author": "System",
-
     "visibility": "internal",
-
     "description": "Q1–Q5 prompts for motivations, fears, desires, weaknesses, strengths"
-
   },
-
-  "Build":     { "sequence": \[\] },
-
-  "BuildStyle": { "sequence": \[\] },
-
-  "Workflow":  { "sequence": \[\] },
-
+  "Build":     { "sequence": [] },
+  "BuildStyle": { "sequence": [] },
+  "Workflow":  { "sequence": [] },
   "Knowledge": {
-
-    "sequence": \[
-
+    "sequence": [
       "Q1: 'Does your character relate to any of these core motivations? …'",
-
       "Q2: 'Does your character relate to any of these core fears? …'",
-
       "Q3: 'Does your character relate to any of these core desires? …'",
-
       "Q4: 'Does your character relate to any of these core weaknesses? …'",
-
       "Q5: 'Does your character relate to any of these core strengths? …'"
-
-    \]
-
+    ]
   },
-
-  "Results":     { "sequence": \[\] },
-
-  "ResultsStyle": { "sequence": \[\] }
-
+  "Results":     { "sequence": [] },
+  "ResultsStyle": { "sequence": [] }
 }
+```
 
 ---
 
 ### Configuration 11 – `knowledge_motivations` (Knowledge-owned)
 
+```jsonc
 {
-
-  "id": "knowledge\_motivations",
-
+  "id": "knowledge_motivations",
   "type": "Container",
-
   "meta": {
-
     "name": "Motivations Options",
-
     "author": "System",
-
     "visibility": "internal",
-
     "description": "M1–M9 motivations mapping to Enneagram types and functions"
-
   },
-
-  "Build":     { "sequence": \[\] },
-
-  "BuildStyle": { "sequence": \[\] },
-
-  "Workflow":  { "sequence": \[\] },
-
+  "Build":     { "sequence": [] },
+  "BuildStyle": { "sequence": [] },
+  "Workflow":  { "sequence": [] },
   "Knowledge": {
-
-    "sequence": \[
-
+    "sequence": [
       "M1: { description: 'Motivated to do what is right and just', enneagramType:'1', … }",
-
       "M2: { description: 'Motivated to be loved and needed', enneagramType:'2', … }",
-
       // … M3..M9 …
-
-    \]
-
+    ]
   },
-
-  "Results":     { "sequence": \[\] },
-
-  "ResultsStyle": { "sequence": \[\] }
-
+  "Results":     { "sequence": [] },
+  "ResultsStyle": { "sequence": [] }
 }
+```
 
 > `knowledge_fears`, `knowledge_desires`, `knowledge_weaknesses`,  
 >  `knowledge_strengths`, `knowledge_enneagramTypes`, `knowledge_jungianFunctions`, `knowledge_introCopy` all follow the same meta-pattern:  
@@ -6511,223 +6281,127 @@ These come last in the project.
 
 ### Configuration 18 – `cfg-results_header` (Results-owned)
 
+```jsonc
 {
-
-  "id": "cfg-results\_header",
-
+  "id": "cfg-results_header",
   "type": "Container",
-
   "meta": {
-
     "name": "Results Header",
-
     "author": "System",
-
     "visibility": "public",
-
     "description": "Top-level heading for the Results page"
-
   },
-
-  "Build":      { "sequence": \[\] },
-
-  "BuildStyle":  { "sequence": \[\] },
-
-  "Workflow":   { "sequence": \[\] },
-
-  "Knowledge":  { "sequence": \[\] },
-
+  "Build":      { "sequence": [] },
+  "BuildStyle":  { "sequence": [] },
+  "Workflow":   { "sequence": [] },
+  "Knowledge":  { "sequence": [] },
   "Results": {
-
-    "sequence": \[
-
+    "sequence": [
       "ResultsHeader(section.results-header)",
-
       "H1('Results')"
-
-    \]
-
+    ]
   },
-
   "ResultsStyle": {
-
-    "sequence": \[
-
+    "sequence": [
       "use-style(resultsHeader.h1)",
-
-      "use-style(\#resultsContainer.base)"   // if shared
-
-    \]
-
+      "use-style(#resultsContainer.base)"   // if shared
+    ]
   }
-
 }
+```
 
 ---
 
 ### Configuration 19 – `cfg-results_enneagramSummary` (Results-owned)
 
+```json
 {
-
-  "id": "cfg-results\_enneagramSummary",
-
+  "id": "cfg-results_enneagramSummary",
   "type": "Container",
-
   "meta": {
-
     "name": "Enneagram Type Breakdown",
-
     "author": "System",
-
     "visibility": "public",
-
     "description": "Dominant/Aux/Tertiary/Inferior Enneagram types summary"
-
   },
-
-  "Build":      { "sequence": \[\] },
-
-  "BuildStyle":  { "sequence": \[\] },
-
-  "Workflow":   { "sequence": \[\] },
-
+  "Build":      { "sequence": [] },
+  "BuildStyle":  { "sequence": [] },
+  "Workflow":   { "sequence": [] },
   "Knowledge": {
-
-    "sequence": \[
-
-      "ref(knowledge\_enneagramTypes)"
-
-    \]
-
+    "sequence": [
+      "ref(knowledge_enneagramTypes)"
+    ]
   },
-
   "Results": {
-
-    "sequence": \[
-
-      "EnneagramSummaryRoot(section\#enneagram-summary)",
-
+    "sequence": [
+      "EnneagramSummaryRoot(section#enneagram-summary)",
       "H2('Enneagram Type Breakdown')",
-
-      "DominantType(article, binds engineOutput.enneagramTypeRatings\[0\])",
-
-      "AuxType(article, binds engineOutput.enneagramTypeRatings\[1\])",
-
-      "TertType(article, binds engineOutput.enneagramTypeRatings\[2\])",
-
-      "InferiorType(article, binds engineOutput.enneagramTypeRatings\[3\])"
-
-    \]
-
+      "DominantType(article, binds engineOutput.enneagramTypeRatings[0])",
+      "AuxType(article, binds engineOutput.enneagramTypeRatings[1])",
+      "TertType(article, binds engineOutput.enneagramTypeRatings[2])",
+      "InferiorType(article, binds engineOutput.enneagramTypeRatings[3])"
+    ]
   },
-
   "ResultsStyle": {
-
-    "sequence": \[
-
-      "use-style(\#result)",
-
+    "sequence": [
+      "use-style(#result)",
       "use-style(details.summaryBlocks)",
-
       "use-style(collapsible.blocks)"
-
-    \]
-
+    ]
   }
-
 }
+```
 
 ---
 
 ### Configuration 20 – `cfg-results_deepBreakdown` (Results-owned)
 
+```json
 {
-
-  "id": "cfg-results\_deepBreakdown",
-
+  "id": "cfg-results_deepBreakdown",
   "type": "Container",
-
   "meta": {
-
     "name": "Deep Breakdown & Functions",
-
     "author": "System",
-
     "visibility": "public",
-
     "description": "Category-level Dominant/Aux/Tert/Inferior plus Jungian functions overview"
-
   },
-
-  "Build":      { "sequence": \[\] },
-
-  "BuildStyle":  { "sequence": \[\] },
-
-  "Workflow":   { "sequence": \[\] },
-
+  "Build":      { "sequence": [] },
+  "BuildStyle":  { "sequence": [] },
+  "Workflow":   { "sequence": [] },
   "Knowledge": {
-
-    "sequence": \[
-
-      "ref(knowledge\_motivations)",
-
-      "ref(knowledge\_fears)",
-
-      "ref(knowledge\_desires)",
-
-      "ref(knowledge\_weaknesses)",
-
-      "ref(knowledge\_strengths)",
-
-      "ref(knowledge\_jungianFunctions)"
-
-    \]
-
+    "sequence": [
+      "ref(knowledge_motivations)",
+      "ref(knowledge_fears)",
+      "ref(knowledge_desires)",
+      "ref(knowledge_weaknesses)",
+      "ref(knowledge_strengths)",
+      "ref(knowledge_jungianFunctions)"
+    ]
   },
-
   "Results": {
-
-    "sequence": \[
-
-      "DeepBreakdownRoot(section\#results-deep)",
-
-      "Category\_Motivations(block, binds engineOutput.categoryBreakdowns\['M'\])",
-
-      "Category\_Fears(block, binds engineOutput.categoryBreakdowns\['F'\])",
-
-      "Category\_Desires(block, binds engineOutput.categoryBreakdowns\['D'\])",
-
-      "Category\_Weaknesses(block, binds engineOutput.categoryBreakdowns\['W'\])",
-
-      "Category\_Strengths(block, binds engineOutput.categoryBreakdowns\['S'\])",
-
+    "sequence": [
+      "DeepBreakdownRoot(section#results-deep)",
+      "Category_Motivations(block, binds engineOutput.categoryBreakdowns['M'])",
+      "Category_Fears(block, binds engineOutput.categoryBreakdowns['F'])",
+      "Category_Desires(block, binds engineOutput.categoryBreakdowns['D'])",
+      "Category_Weaknesses(block, binds engineOutput.categoryBreakdowns['W'])",
+      "Category_Strengths(block, binds engineOutput.categoryBreakdowns['S'])",
       "JungianFunctionsOverview(block, binds engineOutput.sortedJungianFunctions)"
-
-    \]
-
+    ]
   },
-
   "ResultsStyle": {
-
-    "sequence": \[
-
-      "use-style(\#resultsContainer)",
-
+    "sequence": [
+      "use-style(#resultsContainer)",
       "use-style(.category h2)",
-
       "use-style(.details)",
-
-      "use-style(details \> summary)",
-
+      "use-style(details > summary)",
       "use-style(.collapsible)",
-
       "use-style(.collapsible-content)",
-
       "use-style(.content p)"
-
-    \]
-
+    ]
   }
+```
 
 That’s the Enneagram Test project laid out in your **Project JSON meta-pattern**:
 
