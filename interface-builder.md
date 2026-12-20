@@ -1,5 +1,7 @@
 # Foundational and Repo-Specific Concern System
 
+The full shared concern charter (Universal Foundation §0 through the Foundational Consistency Clause §11) lives in one file: [Concern system charter](shared/concern-system-charter.md). The Engine & API and Plugins & Adapters docs link to it. The version below is this doc's own condensed one. It differs from the shared charter in places and adds Interface-only rules, such as the fixed tab order and the export mapping, so it stays here as written for now.
+
 This document governs all front-end and interaction logic across Calculogic's ecosystem. It treats the interface as its own concern layer within the larger Calculogic Repository collection.
 
 ## 0\. Universal Foundation (Applies to every repo)
@@ -139,6 +141,8 @@ DnD Flow
 ## 4\. Acceptance Checklists
 
 (same as before, still valid — omitted for brevity)
+
+The full checklists are in the shared charter: [§4 Acceptance Checklists](shared/concern-system-charter.md#4-acceptance-checklists).
 
 ## 5\. Versioning & Provenance
 
@@ -6401,6 +6405,7 @@ These come last in the project.
       "use-style(.content p)"
     ]
   }
+}
 ```
 
 That’s the Enneagram Test project laid out in your **Project JSON meta-pattern**:
