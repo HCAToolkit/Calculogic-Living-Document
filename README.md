@@ -35,6 +35,5 @@ Short blockquotes that start with **Status update (Dec 2026)** mark places where
 
 These are recorded here rather than fixed, because each one changes structure or wording:
 
-- **Interface charter:** the Engine & API and Plugins & Adapters docs now link to the shared concern system charter. The Interface (Builder) doc still opens with its own, different version of it.
+- **Interface charter:** the Engine & API and Plugins & Adapters docs link to the shared concern system charter instead of keeping a copy. The Interface (Builder) doc links to it too, but still opens with its own condensed version, which differs in places and adds Interface-only rules. Merging the two is a later decision.
 - **Conversation leftovers:** several docs end with pasted conversation text. In the Validator doc it follows the "Everything after this is currently unimportant" marker, and the Engine & API tail holds unique determinism material worth keeping.
-- **Incomplete JSON example:** the Configuration 20 (`cfg-results_deepBreakdown`) example in the Interface (Builder) doc ends one closing brace short, as it does in the Google Doc. It is in a code block but left as written.
